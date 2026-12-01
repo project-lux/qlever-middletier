@@ -1,7 +1,6 @@
 psycopg2-binary
 psycopg[binary]
 ujson
-ply
 fastapi
 requests
 hypercorn
