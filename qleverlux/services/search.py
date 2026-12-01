@@ -54,6 +54,8 @@ class SearchService:
         except Exception:
             # fall back to trying to parse simple text query
             qp = self.query_parser.parse(q)
+            if qp is None:
+                raise BadQuery(f"Could not parse query: {q}") from None
             qjs = qp.to_json()
             k = list(qjs.keys())[0]
             jq = {"_scope": scope}
