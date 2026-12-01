@@ -749,7 +749,11 @@ class SparqlTranslator:
                 "similarRecords with a query rather than ids has to be resolved against QLever first"
             )
         seeds = list(dict.fromkeys(str(seed).strip() for seed in seeds))
-        if not all(seed.startswith(("http://", "https://")) for seed in seeds):
+        # URI-HERE is the HAL catalogue's placeholder for the record itself,
+        # compiled as <URI-HERE> and replaced in the SPARQL text per record.
+        if not all(
+            seed == "URI-HERE" or seed.startswith(("http://", "https://")) for seed in seeds
+        ):
             raise ValueError("similarRecords ids must be record URIs")
         if len(seeds) > MAX_SEED_RECORDS:
             raise ValueError(
