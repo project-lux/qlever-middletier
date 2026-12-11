@@ -31,6 +31,8 @@ class FailingQLever:
 
 
 class FailingCache:
+    serves_bytes = False
+
     async def fetch(self, identifier, scope):
         raise OSError(SECRET)
 

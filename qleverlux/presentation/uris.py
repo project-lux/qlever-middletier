@@ -17,6 +17,7 @@ works, because the class is in the URI being rewritten.
 
 from __future__ import annotations
 
+import json as stdlib_json
 import re
 
 import ujson as json
@@ -41,6 +42,8 @@ class UriRewriter:
             prefix = record_path.split("{class}", 1)[0]
             self.data_records = f"{data_uri}{prefix}"
             self.mt_records = f"{mt_uri}data/"
+            self._data_records_bytes = self.data_records.encode("utf-8")
+            self._mt_records_bytes = self.mt_records.encode("utf-8")
         self.data_pattern = self._pattern(data_uri, record_path)
         self.mt_pattern = self._pattern(mt_uri, "data/{class}/{id}")
 
@@ -86,6 +89,22 @@ class UriRewriter:
         if m is None or cls is None:
             return uri
         return self.mt_record(cls, m["id"])
+
+    def outbound_bytes(self, raw: bytes) -> bytes:
+        """Rewrite every record URI in serialized JSON. Only where the data URI carries the
+        class (``classed``), and only for text whose slashes are not escaped as ``\\/``."""
+        return raw.replace(self._data_records_bytes, self._mt_records_bytes)
+
+    def outbound_json_bytes(self, obj) -> bytes:
+        """``outbound_json`` as the response body. Where the rewrite is a prefix swap it is done
+        on the serialized text, which is the body: ``outbound_json`` parses that text again, for
+        the response to serialize a second time."""
+        if self.classed:
+            jstr = json.dumps(obj, escape_forward_slashes=False, ensure_ascii=False)
+            return jstr.replace(self.data_records, self.mt_records).encode("utf-8")
+        return stdlib_json.dumps(
+            self._outbound_typed(obj), ensure_ascii=False, allow_nan=False, separators=(",", ":")
+        ).encode("utf-8")
 
     def outbound_json(self, obj):
         """Rewrite every record URI inside a whole document."""

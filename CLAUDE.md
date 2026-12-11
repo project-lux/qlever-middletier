@@ -510,6 +510,14 @@ Placeholders used across the templates: `URI-HERE`, `V_TARGET_URI`, `V_FROM_URI`
   from the class in the URL, and the character from the store's own `types` table. The same format decides
   what the record route accepts as an identifier (`normalise_identifier`): a non-UUID on a `uuid` instance is
   a 422.
+  A full record is served without parsing it where it can be: the store is LMDB alone
+  (`RecordCache.serves_bytes`: no PostgreSQL table, no `QLMT_LMDB_JSON_PATH`) and the data URI has the class
+  in it. `_links` is written into the stored text before its closing brace and the URIs are swapped in the
+  bytes (`RecordService._full_record_from_bytes`, `UriRewriter.outbound_bytes`). Parsed, a record was read,
+  written, read and written again on the event loop. So the body keeps the store's own key order, spacing
+  and escaping. Text that cannot be edited safely (`spliceable`: not one non-empty object, a `_links` of its
+  own, or slashes escaped as `\/`, which would hide a URI from the swap) is parsed as before, as are the
+  `name` and `results` profiles, which are then serialized once (`outbound_json_bytes`) rather than twice.
 - HAL links: disk (`hal_cache/*.json`, default) or PostgreSQL `hal_data_cache`, behind `HalCache`. Computing
   them is expensive — one query per candidate relation — so a cache miss is a slow request. A block is cached
   only if every query it needed answered: a probe that timed out or was shed says nothing about the link, so

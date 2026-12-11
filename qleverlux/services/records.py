@@ -8,7 +8,8 @@ deployment's.
 
 from __future__ import annotations
 
-from fastapi.responses import JSONResponse
+import ujson as json
+from fastapi.responses import JSONResponse, Response
 
 from qleverlux.clients.lmdb_store import normalise_identifier
 from qleverlux.errors import error_content
@@ -34,6 +35,20 @@ RESULTS_FIELDS = [
     "timespan",
     "carried_out_by",
 ]
+
+
+def spliceable(raw: bytes) -> bool:
+    """Whether stored JSON text can be served by editing the text: one object with something in
+    it, no ``_links`` of its own for ours to replace (anywhere - a parse would be needed to say
+    where), and no ``\\/``, which would hide a URI from the rewrite. Anything else is parsed."""
+    body = raw.strip()
+    return (
+        body.startswith(b"{")
+        and body.endswith(b"}")
+        and bool(body[1:-1].strip())
+        and b'"_links"' not in body
+        and b"\\/" not in body
+    )
 
 
 def get_primary_name(names):
@@ -111,19 +126,29 @@ class RecordService:
         except ValueError as e:
             return JSONResponse(content={"error": str(e)}, status_code=422)
 
+        cache_links = {}
+        js = None
+        text = None  # the record as stored, when it can be served without parsing it
         try:
-            res = await self.cache.fetch(identifier, scope)
+            if self.uris.classed and self.cache.serves_bytes:
+                raw = self.cache.fetch_bytes(identifier, scope)
+                if raw is not None and not profile and spliceable(raw):
+                    text = raw
+                elif raw is not None:
+                    js = json.loads(raw)
+            else:
+                res = await self.cache.fetch(identifier, scope)
+                if res:
+                    js = res[0]
+                    if len(res) > 1:
+                        cache_links = res[1]
         except Exception as e:  # a cache failure: its text can name paths and hosts
             print(f"Record cache failed for {scope}/{identifier}: {e!r}")
             return JSONResponse(content=error_content(self.settings, "The record could not be read.", repr(e)),
                                 status_code=500)
 
-        cache_links = {}
-        js = None
-        if res:
-            js = res[0]
-            if len(res) > 1:
-                cache_links = res[1]
+        if text is not None:
+            return await self._full_record_from_bytes(text, scope, identifier)
 
         if not js:
             return JSONResponse(
@@ -134,16 +159,27 @@ class RecordService:
         # js = self.fix_broken_record(js)
 
         if not profile:
-            links = {
-                "curies": self._curies(),
-                "self": {"href": self.uris.mt_record(scope, identifier)},
-            }
-            if cache_links:
-                links.update(cache_links)
-            else:
-                links.update(await self.hal.links(scope, identifier))
-            js["_links"] = links
+            js["_links"] = await self._links(scope, identifier, cache_links)
         else:
             js = self.project(js, profile)
 
-        return JSONResponse(content=self.uris.outbound_json(js))
+        return Response(content=self.uris.outbound_json_bytes(js), media_type="application/json")
+
+    async def _links(self, scope, identifier, cache_links=None):
+        """The ``_links`` block: ours, then the HAL links that came with the record or, failing
+        that, from the HAL service."""
+        links = {
+            "curies": self._curies(),
+            "self": {"href": self.uris.mt_record(scope, identifier)},
+        }
+        links.update(cache_links or await self.hal.links(scope, identifier))
+        return links
+
+    async def _full_record_from_bytes(self, raw, scope, identifier):
+        """The full record without parsing it: the links are written into the stored text and
+        the URIs rewritten in it. Parsed, the same record was read, written, read and written
+        again on the event loop, which for a large record was most of the request."""
+        links = await self._links(scope, identifier)
+        links = json.dumps(links, escape_forward_slashes=False, ensure_ascii=False).encode("utf-8")
+        body = b"".join((raw.rstrip()[:-1].rstrip(), b',"_links":', links, b"}"))
+        return Response(content=self.uris.outbound_bytes(body), media_type="application/json")
