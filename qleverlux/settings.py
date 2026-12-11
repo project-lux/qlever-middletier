@@ -149,6 +149,9 @@ class Settings(BaseSettings):
     #: a client gets a plain message and the detail goes to the log: QLever's message can quote
     #: the whole query and internal addresses (the vector sidecar's, a SERVICE's).
     debug_errors: Bool = False
+    #: Print the SPARQL each search compiles to. It was printed always, with every result row
+    #: after it: a few thousand characters of blocking stdout per search, on the event loop.
+    log_queries: Bool = False
 
     # -- URI rewriting: data URIs in, this deployment's URIs out
     data_uri: str = Field(

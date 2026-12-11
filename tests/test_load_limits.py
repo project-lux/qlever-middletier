@@ -435,3 +435,32 @@ def test_a_facet_page_below_one_is_rejected(page):
     with TestClient(create_app(middletier=mt)) as client:
         response = client.get(f"/api/facets/item?name=itemTypeId&q=%7B%7D&page={page}")
     assert response.status_code == 422
+
+
+# -- stdout on the request path -----------------------------------------------
+
+
+def test_a_search_prints_nothing_unless_asked_for_its_sparql(settings, capsys):
+    """Every search printed its whole SPARQL and then each result row: blocking writes on the
+    event loop, a few thousand characters a request."""
+    from qleverlux.enums import scopeEnum
+    from qleverlux.query.catalogue import QueryCatalogue
+    from qleverlux.services.search import SearchService
+
+    class Rows:
+        async def query(self, sparql, sheddable=True, fmt=None):
+            if "COUNT" in sparql.split("WHERE")[0]:
+                return {"results": [[1]], "total": 1, "time": "1ms", "variables": ["?n"]}
+            row = ["https://lux.collections.yale.edu/data/person/x", "https://linked.art/ns/terms/Person"]
+            return {"results": [row], "total": 1, "time": "1ms", "variables": ["?uri", "?type"]}
+
+    def search(settings):
+        catalogue = QueryCatalogue(settings)
+        capsys.readouterr()  # what building the catalogue says is startup, not a request
+        service = SearchService(settings, catalogue, Rows(), UriRewriter(settings.data_uri, settings.mt_uri))
+        response = asyncio.run(service.search(scopeEnum.AGENT, '{"name": "rembrandt"}'))
+        assert b"data/person/x" in response.body
+        return capsys.readouterr().out
+
+    assert search(settings) == ""
+    assert "ql:has-word" in search(settings.model_copy(update={"log_queries": True}))
