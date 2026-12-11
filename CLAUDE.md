@@ -616,6 +616,17 @@ For the request path, `create_app(middletier=mt)` takes a `MiddleTier` whose `ql
 replaced with a stub, so every route can be exercised through `fastapi.testclient.TestClient` with no QLever,
 PostgreSQL or network.
 
+For a change that must leave every response as it was (the record path, caching, load shedding), record a
+running instance and replay against the changed one: `files/golden_responses.py record|check <url> <file>`,
+or `QLMT_GOLDEN_URL=… QLMT_GOLDEN_FILE=… python -m pytest tests/test_golden_responses.py`. It asks a fixed
+spread over every route (never `ai-translate`), then follows the data: records from search results and a
+random LMDB sample (full, twice, and both profiles) and a sample of the links in their `_links`. Bodies are
+compared as parsed JSON, plus status and caching headers; `_timing` is ignored and the deployment's URI is a
+placeholder, so the port may differ. Record with an empty HAL cache directory and check with it both empty
+and filled, and with `--concurrency`. Keep `similar` out of an `AND` in its fixed queries: as `vec:mode
+"constrained"` it is a 504 or a 200 depending on what QLever's cache holds. The golden file belongs with the
+instance whose index and record store it was taken from, not in this repo.
+
 ## Notes
 
 - `qleverlux/sparql-orig.py` is an untracked pre-materialized-view snapshot of the old flat `sparql.py`, kept
