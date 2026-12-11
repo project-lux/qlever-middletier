@@ -11,6 +11,7 @@
 """
 
 import asyncio
+import os
 import threading
 from types import SimpleNamespace
 
@@ -29,6 +30,80 @@ def settings():
 
 
 # -- QLever client -----------------------------------------------------------
+
+
+class CountingHttp:
+    """An httpx stand-in that answers at once, counting the queries it was sent."""
+
+    def __init__(self):
+        self.sent = []
+
+    async def post(self, endpoint, data, headers):
+        self.sent.append(data["query"])
+        return SimpleNamespace(status_code=200, text='{"head":{"vars":[]},"results":{"bindings":[]}}')
+
+
+def test_the_result_cache_is_as_large_as_the_settings_say(settings):
+    """It was fixed at 500 by a decorator, when one search and one record's HAL links are over
+    400 distinct queries: results were evicted before they could be asked for again."""
+    assert settings.qlever_cache_size == 10000
+    assert QLeverClient(settings)._fetch.cache_parameters()["maxsize"] == 10000
+
+    async def run(size):
+        qlever = QLeverClient(settings.model_copy(update={"qlever_cache_size": size}))
+        qlever.client = http = CountingHttp()
+        for q in ("SELECT 1 {}", "SELECT 2 {}", "SELECT 3 {}", "SELECT 1 {}"):
+            await qlever.query(q)
+        return len(http.sent)
+
+    assert asyncio.run(run(3)) == 3  # the first is still held
+    assert asyncio.run(run(2)) == 4  # evicted by the third
+    assert asyncio.run(run(0)) == 4  # no cache
+
+
+def test_each_client_has_its_own_cache(settings):
+    async def run():
+        one, two = QLeverClient(settings), QLeverClient(settings)
+        one.client, two.client = CountingHttp(), CountingHttp()
+        await one.query("SELECT 1 {}")
+        await two.query("SELECT 1 {}")
+        return len(one.client.sent), len(two.client.sent)
+
+    assert asyncio.run(run()) == (1, 1)
+
+
+def test_a_worker_process_takes_its_share_of_the_qlever_limits(settings, monkeypatch):
+    """The limits protect one QLever, but each worker applied them in full: four workers sent it
+    four times the open requests and connections the settings allowed."""
+    from qleverlux.settings import WORKER_PROCESSES_ENV
+
+    monkeypatch.delenv(WORKER_PROCESSES_ENV, raising=False)
+    alone = QLeverClient(settings)
+    assert (alone.max_open, alone.max_connections) == (settings.max_qlever_requests, settings.max_qlever_connections)
+
+    monkeypatch.setenv(WORKER_PROCESSES_ENV, "4")
+    worker = QLeverClient(settings)
+    assert (worker.max_open, worker.max_connections) == (256 // 4, 20 // 4)
+
+    monkeypatch.setenv(WORKER_PROCESSES_ENV, "100")  # more workers than connections: one each
+    assert QLeverClient(settings).max_connections == 1
+    monkeypatch.setenv(WORKER_PROCESSES_ENV, "nonsense")
+    assert QLeverClient(settings).max_open == settings.max_qlever_requests
+
+
+def test_run_workers_tells_its_workers_how_many_they_are(settings, monkeypatch):
+    import hypercorn.run
+
+    from qleverlux import server
+    from qleverlux.settings import WORKER_PROCESSES_ENV
+
+    monkeypatch.delenv(WORKER_PROCESSES_ENV, raising=False)
+    seen = {}
+    monkeypatch.setattr(hypercorn.run, "run", lambda config: seen.update(env=os.environ.get(WORKER_PROCESSES_ENV), workers=config.workers))
+    monkeypatch.setattr(server.uvloop, "install", lambda: None)
+    server.run_workers(settings.model_copy(update={"workers": 3}))
+    monkeypatch.delenv(WORKER_PROCESSES_ENV, raising=False)  # run_workers set it for good
+    assert seen == {"env": "3", "workers": 3}
 
 
 class HangingHttp:

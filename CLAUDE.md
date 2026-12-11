@@ -101,11 +101,20 @@ reach it with `mt=Depends(get_middletier)` (`api/deps.py`). Importing `qleverlux
 To add an endpoint: a route in `api/`, included from `api/__init__.py`, delegating to a method on a service.
 
 Every SPARQL round-trip goes through `QLeverClient.query` (`clients/qlever.py`), which dispatches to an httpx
-(HTTP/2, default) or aiohttp implementation. Both are wrapped in `@alru_cache(maxsize=500)` keyed on query text,
+(HTTP/2, default) or aiohttp implementation. Either is wrapped in an `alru_cache` keyed on query text, one per
+client and `QLMT_QLEVER_CACHE_SIZE` entries (10,000 per process; it was a decorator fixed at 500, when one
+search and one uncached record's HAL links are over 400 distinct queries),
 which caches successes only: a failure (timeout, QLever error, failed SERVICE) is raised out of the cached call
 and turned back into an error dict outside it. Caching failures once made a single slow first attempt fail
 that query instantly until evicted. Requests are shed with a 504-ish stub when
-`open_requests > max_qlever_requests`, decided per call and outside the cache, unless called with
+`open_requests` passes the limit, decided per call and outside the cache. `QLMT_MAX_OPEN_REQUESTS` (256) and
+`QLMT_MAX_QLEVER_CONNECTIONS` (20) are for the whole deployment: `run_workers` exports the worker count
+(`QLEVERLUX_WORKER_PROCESSES`) and each process takes its share (`Settings.per_process`), where each once
+applied both in full. Measured on four workers replaying the golden file, 20 connections in total cost
+nothing against 80 (QLever has 20 threads), but 64 open requests in total shed 5% of requests at 32
+concurrent and 17% at 64, since a search is two queries and the workers' load is uneven; hence 256, which
+is what four workers at the old 64 allowed. A deployed `.env` that still says 64 needs raising with it.
+A query is not shed when called with
 `sheddable=False`, which nothing uses now: HAL generation once did, so every uncached record pushed 6-25 queries
 past the limit. `open_requests` is decremented in `finally`, because a cancelled request (async-lru cancels a
 shared call once every caller has gone) raises `CancelledError`, which `except Exception` misses, and each miss
@@ -523,7 +532,9 @@ Placeholders used across the templates: `URI-HERE`, `V_TARGET_URI`, `V_FROM_URI`
   only if every query it needed answered: a probe that timed out or was shed says nothing about the link, so
   that block is served but not kept, and the next request tries again. Caching it once made a moment of
   overload permanent for those records.
-- SPARQL responses: in-process `alru_cache` on `QLeverClient`.
+- SPARQL responses: in-process `alru_cache` on `QLeverClient`, `QLMT_QLEVER_CACHE_SIZE` entries per process.
+  Workers do not share it; what they share is QLever's own result cache behind it and, in production, the
+  Varnish cache in front.
 
 ### URI rewriting
 

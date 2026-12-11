@@ -70,6 +70,11 @@ NO_CLI = frozenset(
 #: Flags whose spelling does not follow from the field name.
 CLI_ALIASES = {"use_pg_hal_cache": "--use-postgres-hal-cache"}
 
+#: Set by ``server.run_workers`` to the number of worker processes, for those workers to read:
+#: each loads its own settings and has no other way to know it is one of several. Not a QLMT_
+#: setting: a process must not be told it is a worker by a .env.
+WORKER_PROCESSES_ENV = "QLEVERLUX_WORKER_PROCESSES"
+
 
 class Settings(BaseSettings):
     """Every knob the middle tier has. Pure data - no I/O beyond reading env."""
@@ -122,8 +127,15 @@ class Settings(BaseSettings):
     qlport: int = 7010
     qlpath: str = "sparql"
     qlever_timeout: int = 30
+    #: Both limits are for the whole deployment: under run_workers each process takes its share
+    #: (``per_process``). They were per process, so four workers opened 80 connections to a
+    #: QLever with 20 threads. 256 open requests is what four workers at the old 64 each allowed:
+    #: one search is two queries, and 64 between four workers shed 5% of requests at 32 concurrent.
     max_qlever_connections: int = 20
-    max_qlever_requests: int = Field(default=64, alias="QLMT_MAX_OPEN_REQUESTS")
+    max_qlever_requests: int = Field(default=256, alias="QLMT_MAX_OPEN_REQUESTS")
+    #: Successful SPARQL results kept, per process; 0 keeps none. It was fixed at 500, when one
+    #: search and one uncached record's HAL links are over 400 distinct queries.
+    qlever_cache_size: int = Field(default=10000, ge=0)
     use_httpx: Bool = Field(default=True, alias="QLMT_USEHTTPX")
 
     # -- where the middle tier listens
@@ -283,6 +295,19 @@ class Settings(BaseSettings):
 
     # -- reporting --------------------------------------------------------
 
+    @property
+    def worker_processes(self) -> int:
+        """How many processes are serving this configuration: QLMT_WORKERS under
+        ``run_workers``, which says so in the environment its workers inherit, otherwise 1."""
+        try:
+            return max(1, int(os.environ.get(WORKER_PROCESSES_ENV, "1")))
+        except ValueError:
+            return 1
+
+    def per_process(self, limit: int) -> int:
+        """This process's share of a limit that is for the whole deployment, at least 1."""
+        return max(1, limit // self.worker_processes)
+
     def print_config(self):
         print("---- Middletier Configuration ----")
         print()
@@ -303,8 +328,10 @@ class Settings(BaseSettings):
         print(f"Read timeout:   {self.read_timeout}")
         print(f"SPARQL timeout: {self.qlever_timeout}")
         print(f"Workers:        {self.workers}")
-        print(f"Max QLever conns:{self.max_qlever_connections}")
-        print(f"Max QLever reqs: {self.max_qlever_requests}")
+        share = f" ({self.worker_processes} processes sharing them)" if self.worker_processes > 1 else ""
+        print(f"Max QLever conns:{self.max_qlever_connections}{share}")
+        print(f"Max QLever reqs: {self.max_qlever_requests}{share}")
+        print(f"QLever cache:    {self.qlever_cache_size} results per process")
         if self.portal:
             print(f"Portal:         {self.portal}")
         print()
