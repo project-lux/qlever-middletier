@@ -482,3 +482,11 @@ def test_a_row_is_a_link_and_no_row_is_none_whatever_the_row_holds(settings):
     assert "lux:agentWorkAbout" in links(hal)
     hal, _, _ = service(settings, {"about": NONE})
     assert "lux:agentWorkAbout" not in links(hal)
+
+
+def test_a_related_list_missing_from_the_catalogue_is_reported_once_not_per_record(settings, capsys):
+    hal, _, _ = service(settings, {})
+    hal.catalogue.hal_related_list_tests = {}
+    for _ in range(3):
+        assert "lux:agentRelatedPlaces" not in links(hal)
+    assert capsys.readouterr().out.count("Missing related list for place and relatedToAgent") == 1

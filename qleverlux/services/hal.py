@@ -57,6 +57,7 @@ class HalService:
         self._store_lock = asyncio.Lock()
         self._store_tried = 0.0
         self._href_templates = {}
+        self._missing_lists = set()
         #: HAL relation -> scope, for the relations that only ask for records similar to this
         #: one: they have results exactly when the record has a vector in that scope.
         self.vector_links = {}
@@ -95,9 +96,11 @@ class HalService:
                 entry["relatedList"]
             ]
         except KeyError:
-            print(
-                f"Missing related list for {entry['scope']} and {entry['relatedList']}"
-            )
+            # a gap in hal_links.json, the same for every record: said once, not per request
+            missing = (entry["scope"], entry["relatedList"])
+            if missing not in self._missing_lists:
+                self._missing_lists.add(missing)
+                print(f"Missing related list for {missing[0]} and {missing[1]}: that HAL link is never emitted")
             return False, True
         complete = True
         for qt in probes:

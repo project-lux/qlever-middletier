@@ -160,6 +160,13 @@ class HalStore:
             for k in sorted(batch):
                 txn.put(k, batch[k])
 
+    def stored(self):
+        """(generation, records) as the store holds them, before ``prepare`` has looked; the
+        generation as the text ``prepare`` was given, or None for a new store."""
+        with self.env.begin() as txn:
+            generation = txn.get(b"generation", db=self._meta)
+            return (None if generation is None else bytes(generation).decode("utf-8")), txn.stat(self._links)["entries"]
+
     def count(self) -> int:
         with self.env.begin() as txn:
             return txn.stat(self._links)["entries"]

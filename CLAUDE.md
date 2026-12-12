@@ -550,6 +550,15 @@ Placeholders used across the templates: `URI-HERE`, `V_TARGET_URI`, `V_FROM_URI`
   the vector store's metadata - and empties itself when that differs, so a data load or a config change
   needs no manual wipe. Until QLever has said what index it holds, nothing is read from it or kept. It must
   be on a local disk (LMDB's locks do not work over NFS).
+  `python -m qleverlux.preload [--top 5000]` computes the most linked-to records' links into that store
+  after a data load: hubs (concepts like "Books", places like "United States") cost about five times a
+  random record (270 against 45 ms), and on first view they are the records most likely to be asked for.
+  One query ranks every object in the index by incoming links (10 s; filtering it to record URIs in SPARQL
+  timed out at 60 s, so literals and vocabulary are dropped in Python). It runs alone, so it runs flat out:
+  8 records at once (32 queries in flight) kept 12 of QLever's cores busy and did the top 5,000 in 180 s;
+  more in flight was slower. A second run skips what is stored (11 s). Run it from the instance directory
+  with the server's configuration: a store computed from another index, HAL config or vector store would be
+  emptied, so the script refuses one that holds links unless given `--replace`.
   A "more like this" relation (a HAL query that is only `similarRecords` of the record itself; four in the
   LUX instance's config) is not asked of QLever when `QLMT_VECTOR_STORE` names the vector store: it has
   results exactly when the record has a vector, which `clients/vector_index.py` reads from the store's
