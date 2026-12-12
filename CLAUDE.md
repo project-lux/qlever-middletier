@@ -161,7 +161,7 @@ Three layers, outermost first:
 1. **luxql** (external package) — `QueryParser` turns a simple string query into an AST; `JsonReader` validates a
    LUX JSON query against `LuxConfig` and returns a tree of `LuxBoolean` / `LuxRelationship` / `LuxLeaf`.
 2. `qleverlux/query/translator.py` — `SparqlTranslator` walks that tree and emits a query object. Entry
-   points: `translate_search`, `translate_search_count` (wraps in `COUNT(*)`, used for HAL estimates),
+   points: `translate_search`, `translate_search_exists` (the pattern as `SELECT ?uri … LIMIT 1`, for HAL),
    `translate_facet`, `translate_facet_count`, `translate_search_related`. Free-text clauses are delegated to
    `query/text.py`.
 3. `qleverlux/sparql/` (`builder.py` + `terms.py`) — a vendored/modified SPARQL Burger. Objects
@@ -230,8 +230,8 @@ nested `_scope` would not be honoured anyway. It does not need to: every branch 
 query, so `read_multi_branches` (`query/catalogue.py`) reads each one in its own scope and hands the translator
 `[(scope, parsed), ...]`. `translate_multi_search` emits one UNION alternative per branch, each carrying its own
 `?uri a lux:<Scope>` (and portal filter) instead of a shared one, with the clause counter running across
-branches so their per-clause variables cannot collide. `translate_multi_search_count` is the `COUNT(*)` form
-used for HAL.
+branches so their per-clause variables cannot collide. `translate_multi_search_exists` is the
+`LIMIT 1` form used for HAL.
 
 Sorting is optional. There is no `sorts.json` entry for `multi`; instead `SearchService.resolve_sort` looks the
 sort key up in each branch's own scope. If every branch maps it to the *same* predicate the sort is used as-is
@@ -378,8 +378,7 @@ SERVICE <http://127.0.0.1:8081/sparql> {
 Pagination is deliberately coarse: SPARQL is issued at offsets rounded down to multiples of 60, for a 60-row
 window (`LIMIT`; wider only when a page would cross its end), so the alru cache hits across nearby pages, and the
 exact page is sliced out of the window in Python. The total is a separate `COUNT(*)` over the same pattern and
-(`?uri`, `?type`) grouping (`translate_search_total`; HAL's `translate_search_count` counts bare URIs and can
-differ), run alongside the window and shared by every page, sort order and search-estimate. It cannot come from
+(`?uri`, `?type`) grouping (`translate_search_total`; HAL's `translate_search_exists` asks only for one bare URI), run alongside the window and shared by every page, sort order and search-estimate. It cannot come from
 the window: QLever counts the rows after `OFFSET` and, with a `LIMIT`, only the rows it returns. Before the window
 had a `LIMIT`, every page fetched every row from its offset to the end: 40 MB for concepts `broader+` "art", and
 26 s for items `text: "sculpture"` sorted by name, against 1.7 s for the window.
@@ -483,8 +482,12 @@ so runtime work is string substitution:
 
 - `queries/*.json` — ~90 named LUX JSON queries with `URI-HERE` placeholders. Generated from the Node.js middle
   tier's `lib/build-query/` by `files/derive_from_upstream.py`.
-- `config/hal_links.json` — HAL relation → `{queryName, template, scope}`. Each becomes a count query;
-  a non-zero count means the link is emitted on the record.
+- `config/hal_links.json` — HAL relation → `{queryName, template, scope}`. Each becomes an existence query,
+  `SELECT ?uri … LIMIT 1` with no `GROUP BY`; any row means the link is emitted on the record (its `_estimate`
+  is always 1, so a count was never used). It was a `COUNT(*)` over the grouped URIs, which made QLever find
+  every result: on the biggest hubs 4.2 s against 0.9 s for a record's whole set, median 547 against 254 ms
+  over ten hubs, with every query cold. `ASK` timed the same as `LIMIT 1` and needs its own result format, so
+  it is not used.
 - `config/related_list_scopes.json` — for each scope/related-list, `from-to` field-path → result scope. A
   relation naming a term with no QLever predicate is skipped — from both the SPARQL and the JSON side, which
   have to stay in step — and reported once at startup rather than stopping the server; that is a safety net for

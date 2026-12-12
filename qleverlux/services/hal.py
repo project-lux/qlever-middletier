@@ -108,27 +108,14 @@ class HalService:
                 complete = False
         return False, complete
 
-    async def _count(self, qt, uri):
-        """(count, complete): the count a HAL relation's query reports, or 0,
-        and False for ``complete`` when the query failed."""
+    async def _exists(self, qt, uri):
+        """(hit, complete): whether a HAL relation's query has any row, and False for
+        ``complete`` when the query failed."""
         res = await self._probe(qt.replace("URI-HERE", uri))
         if "error" in res:
             # the sidecar refusing a seed it has no vector for is an answer: nothing is similar
-            return 0, NO_VECTOR in str(res["error"])
-        try:
-            res_array = res["results"][0]
-            if len(res_array) == 1:
-                ttl = res_array[0]
-            elif len(res_array):
-                ttl = res_array[1]
-            else:
-                ttl = 0
-        except Exception as e:
-            print(f"Failed to find total: {e}\n{res}")
-            ttl = 0
-        if type(ttl) is not int:
-            ttl = res["total"]
-        return ttl, True
+            return False, NO_VECTOR in str(res["error"])
+        return bool(res["results"]), True
 
     def _search_href(self, hal, uri):
         """The search URL a HAL relation points at, with the record filled in. The query is
@@ -193,8 +180,7 @@ class HalService:
         if has_vector is not None:
             return has_vector, True
         async with limit:
-            count, answered = await self._count(qt, uri)
-        return count > 0, answered
+            return await self._exists(qt, uri)
 
     async def links(self, scope, identifier):
         """The ``_links`` block for one record, from cache or freshly computed."""

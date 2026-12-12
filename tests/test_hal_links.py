@@ -21,8 +21,8 @@ from qleverlux.settings import load_settings
 DATA = "https://lux.collections.yale.edu/"
 UUID = "00000000-0000-4000-8000-000000000001"
 URI = f"{DATA}data/person/{UUID}"
-FOUND = {"results": [[3]], "total": 1}
-NONE = {"results": [[0]], "total": 1}
+FOUND = {"results": [["https://lux.collections.yale.edu/data/text/x"]], "total": 1}
+NONE = {"results": [], "total": 0}  # HAL queries ask for one row: none is no link
 SHED = {"results": [], "total": 0, "error": "Too many open requests", "status": 504}
 NO_VECTOR_ERROR = {
     "results": [], "total": 0, "status": 400,
@@ -49,8 +49,7 @@ class ScriptedQLever:
         for fragment, answer in self.answers.items():
             if fragment in sparql:
                 return dict(answer)
-        # a count of nothing, or for a related-list probe no rows at all
-        return {"results": [], "total": 0} if "probe" in sparql else dict(NONE)
+        return dict(NONE)
 
 
 class MemoryHalCache:
@@ -460,3 +459,26 @@ def test_a_related_lists_probes_are_still_tried_in_order_and_stop_at_the_first_h
     hal, qlever, _ = service(settings.model_copy(update={"hal_concurrency": 8}), {"probe1": FOUND})
     assert "lux:agentRelatedPlaces" in links(hal)
     assert [q for q in qlever.asked if "probe" in q] == [f"ASK probe1 {URI}"]
+
+
+# -- asking for one row, not a count ------------------------------------------
+
+
+def test_a_hal_query_asks_for_one_row_not_a_count():
+    """A COUNT made QLever find every result: 449 ms against 87 ms for "items", a hub."""
+    from qleverlux.query.catalogue import QueryCatalogue
+
+    cat = QueryCatalogue(load_settings([]))
+    compiled = [q for by_scope in cat.sparql_hal_queries.values() for q in by_scope.values() if isinstance(q, str)]
+    assert compiled
+    for sparql in compiled:
+        assert "COUNT" not in sparql and "GROUP BY" not in sparql, sparql
+        assert sparql.rstrip().endswith("LIMIT 1"), sparql[-200:]
+        assert "SELECT ?uri" in sparql and "URI-HERE" in sparql
+
+
+def test_a_row_is_a_link_and_no_row_is_none_whatever_the_row_holds(settings):
+    hal, _, _ = service(settings, {"about": {"results": [[None]], "total": 1}})
+    assert "lux:agentWorkAbout" in links(hal)
+    hal, _, _ = service(settings, {"about": NONE})
+    assert "lux:agentWorkAbout" not in links(hal)
