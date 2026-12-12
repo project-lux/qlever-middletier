@@ -81,7 +81,28 @@ class MiddleTier:
         await self.record_cache.connect()
         self.vectors.connect()
         self.hal_store.open()
-        await self.hal.ready_store()  # if QLever is not up yet, the first record asks again
+        store = await self.hal.ready_store()  # if QLever is not up yet, the first record asks again
+        self.check_preload(store)
+
+    def check_preload(self, store):
+        """Say, last thing at startup, whether ``preload.py`` has run for the index being served:
+        without it every hub's links are worked out on its first view. Nothing to say without a
+        HAL store, which is where the preload puts them. Flushed, so that under a service
+        manager it is not held back until after the server's own startup lines."""
+        if not self.hal_store.enabled:
+            return
+        if store is None:
+            print(f"\n *** HAL store not ready (is QLever answering?): cannot tell whether preload.py "
+                  f"has run for this index *** \n", flush=True)
+            return
+        done = store.preloaded()
+        if done is None:
+            print("\n *** WARNING: preload.py has not run for this index and HAL configuration. "
+                  "Hub records' links will be computed on first view, at several hundred ms each. "
+                  "After each data load run, from this directory: python preload.py *** \n", flush=True)
+        else:
+            print(f"HAL preload: top {done['top']:,} records, finished {done['finished']}; "
+                  f"{store.count():,} records' links stored", flush=True)
 
     async def aclose(self):
         await self.hal_store.aclose()

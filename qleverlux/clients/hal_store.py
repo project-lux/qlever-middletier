@@ -8,6 +8,7 @@ was learned from QLever is only *which* relations have results. That is a bit a
 relation: 14 bytes a record, about 2 GB for all of them.
 
     meta       b"generation" -> what the bitmaps were computed from
+               b"preloaded"  -> JSON, written when qleverlux.preload finishes
     relations  relation name -> u16 big-endian bit number
     links      record key (16 UUID bytes, else UTF-8) -> bitmap, bit n = relation n
 
@@ -30,6 +31,7 @@ PostgreSQL HAL table.
 from __future__ import annotations
 
 import asyncio
+import json
 from uuid import UUID
 
 import lmdb
@@ -95,6 +97,7 @@ class HalStore:
             if stored != generation:
                 txn.drop(self._links, delete=False)
                 txn.drop(self._relations, delete=False)
+                txn.delete(b"preloaded", db=self._meta)  # a preload of what is gone says nothing now
                 for bit, name in enumerate(relations):
                     txn.put(name.encode("utf-8"), bit.to_bytes(2, "big"), db=self._relations)
                 txn.put(b"generation", generation, db=self._meta)
@@ -166,6 +169,22 @@ class HalStore:
         with self.env.begin() as txn:
             generation = txn.get(b"generation", db=self._meta)
             return (None if generation is None else bytes(generation).decode("utf-8")), txn.stat(self._links)["entries"]
+
+    def mark_preloaded(self, info: dict):
+        """Record that ``python -m qleverlux.preload`` finished for this generation."""
+        record = dict(info, generation=self.generation.decode("utf-8"))
+        with self.env.begin(write=True) as txn:
+            txn.put(b"preloaded", json.dumps(record).encode("utf-8"), db=self._meta)
+
+    def preloaded(self):
+        """What the last preload of this generation recorded, or None if none has finished since
+        the store was last emptied (by a data load, or a change to the HAL configuration)."""
+        with self.env.begin() as txn:
+            raw = txn.get(b"preloaded", db=self._meta)
+        if raw is None:
+            return None
+        record = json.loads(bytes(raw))
+        return record if record.get("generation") == self.generation.decode("utf-8") else None
 
     def count(self) -> int:
         with self.env.begin() as txn:

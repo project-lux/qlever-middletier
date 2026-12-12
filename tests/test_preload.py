@@ -119,3 +119,50 @@ def test_a_store_computed_from_another_index_is_not_emptied_without_replace(sett
 def test_without_a_store_there_is_nothing_to_preload_into(settings, capsys):
     assert run_preload(settings.model_copy(update={"hal_store": ""}), FakeQLever())[0] == 2
     assert "QLMT_HAL_STORE" in capsys.readouterr().out
+
+
+# -- startup says whether the preload has run ---------------------------------
+
+
+def started(settings, qlever, capsys):
+    """What MiddleTier prints at startup, from the end of the catalogue's own output."""
+    from qleverlux.app import MiddleTier
+
+    async def go():
+        mt = MiddleTier(settings)
+        mt.qlever = mt.hal.qlever = qlever
+        capsys.readouterr()
+        await mt.start()
+        await mt.aclose()
+
+    asyncio.run(go())
+    return capsys.readouterr().out
+
+
+def test_startup_warns_until_the_preload_has_run_for_this_index(settings, capsys):
+    assert "WARNING: preload.py has not run" in started(settings, FakeQLever(), capsys)
+    assert run_preload(settings, FakeQLever())[0] == 0
+    out = started(settings, FakeQLever(), capsys)
+    assert "WARNING" not in out and "HAL preload: top 10 records" in out
+    # a data load empties the store, and the preload has to run again
+    out = started(settings, FakeQLever(triples=11), capsys)
+    assert "emptied" in out and "WARNING: preload.py has not run" in out
+
+
+def test_the_warning_is_the_last_thing_startup_says(settings, capsys):
+    out = started(settings, FakeQLever(), capsys).strip()
+    assert out.splitlines()[-1].startswith(" *** WARNING: preload.py has not run")
+
+
+def test_startup_cannot_tell_when_qlever_does_not_answer(settings, capsys):
+    class Down(FakeQLever):
+        async def index_identity(self):
+            raise ConnectionError("refused")
+
+    out = started(settings, Down(), capsys)
+    assert "cannot tell whether preload.py has run" in out and "WARNING" not in out
+
+
+def test_nothing_is_said_without_a_hal_store(settings, capsys):
+    out = started(settings.model_copy(update={"hal_store": ""}), FakeQLever(), capsys)
+    assert "preload" not in out

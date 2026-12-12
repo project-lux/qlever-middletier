@@ -560,7 +560,11 @@ Placeholders used across the templates: `URI-HERE`, `V_TARGET_URI`, `V_FROM_URI`
   8 records at once (32 queries in flight) kept 12 of QLever's cores busy and did the top 5,000 in 180 s;
   more in flight was slower. A second run skips what is stored (11 s). Run it from the instance directory
   with the server's configuration: a store computed from another index, HAL config or vector store would be
-  emptied, so the script refuses one that holds links unless given `--replace`.
+  emptied, so the script refuses one that holds links unless given `--replace`. A finished run records itself
+  in the store (`HalStore.mark_preloaded`), and the record goes when the store is emptied, so a data load or
+  HAL config change needs the preload again. The middle tier checks it as the last thing it does at startup
+  (`MiddleTier.check_preload`): a `WARNING` banner if it has not run for the index being served, a one-line
+  summary if it has, and nothing without a HAL store.
   A "more like this" relation (a HAL query that is only `similarRecords` of the record itself; four in the
   LUX instance's config) is not asked of QLever when `QLMT_VECTOR_STORE` names the vector store: it has
   results exactly when the record has a vector, which `clients/vector_index.py` reads from the store's

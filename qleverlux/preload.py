@@ -163,6 +163,9 @@ async def preload(mt, top, concurrency, stop_below, replace) -> int:
     await asyncio.gather(*tasks)
     await store.flush()
     _summary(results, started, ranked, known, stopped_at)
+    store.mark_preloaded({"top": top, "ranked": len(ranked), "computed": len(results),
+                          "stored": store.count(), "stopped_at": stopped_at,
+                          "finished": time.strftime("%Y-%m-%dT%H:%M:%S")})
     return 0
 
 
