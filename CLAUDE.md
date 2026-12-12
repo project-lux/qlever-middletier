@@ -533,6 +533,15 @@ Placeholders used across the templates: `URI-HERE`, `V_TARGET_URI`, `V_FROM_URI`
   only if every query it needed answered: a probe that timed out or was shed says nothing about the link, so
   that block is served but not kept, and the next request tries again. Caching it once made a moment of
   overload permanent for those records.
+  A "more like this" relation (a HAL query that is only `similarRecords` of the record itself; four in the
+  LUX instance's config) is not asked of QLever when `QLMT_VECTOR_STORE` names the vector store: it has
+  results exactly when the record has a vector, which `clients/vector_index.py` reads from the store's
+  `{scope}.iri_to_id` table with `lmdb` alone (it must not import `qleverlux.vectors`). Through QLever each
+  was a top-100 similarity search just to be counted, 45-125 ms and 58% of the time of building a record's
+  links. The path is as the middle tier sees it, so this only works where it can read the file; without it,
+  or with a cosine cutoff set (a record with a vector may then have no neighbours), QLever is asked. Either
+  way a record with no vector is a definite "no link": the sidecar's 400 for such a seed (`NO_VECTOR`) once
+  read as a failed probe, so those records' links were never cached (12 of 50 agents sampled).
 - SPARQL responses: in-process `alru_cache` on `QLeverClient`, `QLMT_QLEVER_CACHE_SIZE` entries per process.
   Workers do not share it; what they share is QLever's own result cache behind it and, in production, the
   Varnish cache in front.

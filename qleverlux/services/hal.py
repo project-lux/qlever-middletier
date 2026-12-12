@@ -31,13 +31,39 @@ import ujson as json
 from qleverlux.enums import scope_for_class
 
 
+#: How the sidecar (sparql_service/app.py) refuses a similarRecords seed it has no vector for.
+#: QLever passes on the first 100 bytes of its answer, which is enough to hold this.
+NO_VECTOR = "no vector in the index for"
+
+
 class HalService:
-    def __init__(self, settings, catalogue, qlever, hal_cache, uris):
+    def __init__(self, settings, catalogue, qlever, hal_cache, uris, vectors=None):
         self.settings = settings
         self.catalogue = catalogue
         self.qlever = qlever
         self.hal_cache = hal_cache
         self.uris = uris
+        self.vectors = vectors
+        #: HAL relation -> scope, for the relations that only ask for records similar to this
+        #: one: they have results exactly when the record has a vector in that scope.
+        self.vector_links = {}
+        for hal, info in getattr(catalogue, "hal_queries", {}).items():
+            query = getattr(catalogue, "queries", {}).get(info.get("queryName"))
+            if isinstance(query, dict) and {k: v for k, v in query.items() if k != "_scope"} == {
+                "similarRecords": {"id": "URI-HERE"}
+            }:
+                self.vector_links[hal] = query.get("_scope") or info.get("scope")
+
+    def _has_vector(self, hal, uri):
+        """Whether a "more like this" relation has results, from the vector store alone; None
+        when it has to be asked of QLever: not that kind of relation, no store to read, or a
+        cosine cutoff set, which can leave a record that has a vector with no neighbours."""
+        scope = self.vector_links.get(hal)
+        if scope is None or self.vectors is None:
+            return None
+        if getattr(self.settings, "vector_min_score", 0) or getattr(self.settings, "vector_max_gap", 0):
+            return None
+        return self.vectors.has(scope, uri)
 
     async def _probe(self, qt):
         """Run one candidate query. A failure comes back as a result with no
@@ -74,7 +100,8 @@ class HalService:
         and False for ``complete`` when the query failed."""
         res = await self._probe(qt.replace("URI-HERE", uri))
         if "error" in res:
-            return 0, False
+            # the sidecar refusing a seed it has no vector for is an answer: nothing is similar
+            return 0, NO_VECTOR in str(res["error"])
         try:
             res_array = res["results"][0]
             if len(res_array) == 1:
@@ -121,7 +148,11 @@ class HalService:
                     continue
                 href = qt["template"].replace("{id}", uri)
             else:
-                count, answered = await self._count(qt, uri)
+                has_vector = self._has_vector(hal, uri)
+                if has_vector is None:
+                    count, answered = await self._count(qt, uri)
+                else:
+                    count, answered = int(has_vector), True
                 complete = complete and answered
                 if count <= 0:
                     continue

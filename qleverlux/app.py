@@ -23,6 +23,7 @@ from qleverlux.clients.ai import build_ai_backend
 from qleverlux.clients.postgres import PostgresCache
 from qleverlux.clients.qlever import QLeverClient
 from qleverlux.clients.record_cache import HalCache, RecordCache
+from qleverlux.clients.vector_index import VectorIndex
 from qleverlux.errors import install_error_handlers
 from qleverlux.presentation.uris import UriRewriter
 from qleverlux.query.catalogue import QueryCatalogue
@@ -54,6 +55,7 @@ class MiddleTier:
         self.postgres = PostgresCache(self.settings)
         self.record_cache = RecordCache(self.settings, self.postgres)
         self.hal_cache = HalCache(self.settings, self.postgres)
+        self.vectors = VectorIndex(self.settings)
         self.ai_backend = build_ai_backend(self.settings, self.catalogue)
 
         common = (self.settings, self.catalogue, self.qlever, self.uris)
@@ -62,7 +64,8 @@ class MiddleTier:
         self.related = RelatedListService(*common)
         self.stats = StatsService(self.settings, self.catalogue, self.qlever)
         self.hal = HalService(
-            self.settings, self.catalogue, self.qlever, self.hal_cache, self.uris
+            self.settings, self.catalogue, self.qlever, self.hal_cache, self.uris,
+            vectors=self.vectors,
         )
         self.records = RecordService(
             self.settings, self.record_cache, self.hal, self.uris
@@ -74,10 +77,12 @@ class MiddleTier:
         """Open the connection pools. Must run inside the event loop."""
         self.qlever.connect()
         await self.record_cache.connect()
+        self.vectors.connect()
 
     async def aclose(self):
         await self.qlever.aclose()
         await self.record_cache.aclose()
+        self.vectors.close()
         self.ai_backend.close()
 
 

@@ -195,6 +195,9 @@ class Settings(BaseSettings):
     #: sidecar through SERVICE. The URL is the one QLever
     #: calls, so loopback means QLever's host. Empty disables the term.
     vector_service: str = ""
+    #: The vector store's path as this process sees it, to decide "more like this" HAL links by
+    #: whether the record has a vector, without a similarity search. Empty asks QLever.
+    vector_store: str = ""
     #: Results per `similar` / `similarRecords` clause at the top of the query (not under a
     #: relationship; booleans do not count), so also the most a similar search returns.
     vector_top_k: int = 100
