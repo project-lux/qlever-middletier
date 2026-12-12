@@ -22,6 +22,7 @@ python uvicorn-serve.py                 # dev: HTTP on QLMT_MTPORT, single proce
 python serve.py                         # hypercorn HTTPS/2 on QLMT_MTPORT (needs files/<cert_name>.pem + -key.pem)
 python workers.py                       # hypercorn multi-process
 python tester.py [scope]                # REPL: type a query string or JSON, prints the generated SPARQL
+python preload.py [--top 5000]          # after each data load: hubs' HAL links into QLMT_HAL_STORE
 python -m pytest tests/ -q              # SPARQL builder conformance tests (W3C + SPARQL 1.1 suites)
 ```
 
@@ -42,7 +43,8 @@ $PY -m pytest tests/test_lux_embed.py tests/test_facet_dump.py tests/test_labels
 
 All three servers are three-line shims over `qleverlux/server.py` (`serve_dev` / `serve_https` /
 `run_workers`), which is also runnable as `python -m qleverlux.server [--dev|--workers]`. Connection pools are
-opened by the app's lifespan handler, so nothing has to remember to do it.
+opened by the app's lifespan handler, so nothing has to remember to do it. `preload.py` is the same kind of
+shim over `qleverlux/preload.py` (`python -m qleverlux.preload`).
 
 The tests cover `qleverlux/sparql/` (the query object model), the escaping helpers, the import boundary and the
 vector code; the request path and translator have none, so treat the compiled output as the contract when changing it — see "Verifying a change" below. `tester.py` is the fastest
