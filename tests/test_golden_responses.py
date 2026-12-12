@@ -81,6 +81,17 @@ def test_a_golden_file_reads_back_as_written(tmp_path):
     assert golden.read_golden(tmp_path / "g.jsonl.gz") == ({"recorded": "now"}, entries)
 
 
+def test_timings_are_grouped_by_what_was_asked():
+    entries = [{"path": "/data/person/x"}, {"path": "/data/person/x", "repeat": True},
+               {"path": "/data/person/x?profile=results"}, {"path": "/api/search/item?q=x"},
+               {"path": "/api/search-estimate/item?q=x"}, {"path": "/api/related-list/agent?name=a"}]
+    fresh = [{"seconds": s} for s in (0.3, 0.01, 0.02, 0.1, 0.05, 0.04)]
+    timed = golden.timings(entries, fresh)
+    assert list(timed) == ["record, full, again", "record, full, first", "record, results profile",
+                           "related-list", "search", "search-estimate"]
+    assert timed["record, full, first"] == {"n": 1, "median": 0.3, "p90": 0.3, "max": 0.3, "total": 0.3}
+
+
 # -- the replay -----------------------------------------------------------------------------
 
 
@@ -89,7 +100,7 @@ def replay():
     if not (URL and FILE):
         pytest.skip("set QLMT_GOLDEN_URL and QLMT_GOLDEN_FILE to replay the golden responses")
     _, entries = golden.read_golden(FILE)
-    results, same_bytes, skipped = golden.run_check(
+    results, same_bytes, skipped, timings = golden.run_check(
         URL, entries, concurrency=int(os.environ.get("QLMT_GOLDEN_CONCURRENCY", "1"))
     )
     return results

@@ -411,3 +411,52 @@ def test_without_a_path_there_is_no_store_and_the_json_cache_is_used(settings):
     hal, _, cache = service(settings, {"about": FOUND}, store=HalStore(SimpleNamespace(hal_store="")))
     links(hal)
     assert hal.store is None and UUID in cache.stored
+
+
+# -- several relations at once ------------------------------------------------
+
+
+class SlowQLever:
+    """Each query takes a moment; records how many were in flight together."""
+
+    def __init__(self):
+        self.in_flight = self.most = 0
+        self.order = []
+
+    async def query(self, sparql, sheddable=True, fmt=None):
+        self.in_flight += 1
+        self.most = max(self.most, self.in_flight)
+        self.order.append(sparql.split()[1])
+        await asyncio.sleep(0.01)
+        self.in_flight -= 1
+        return dict(FOUND)
+
+
+def many_relations(n=12):
+    names = [f"lux:rel{i:02}" for i in range(n)]
+    return SimpleNamespace(
+        sparql_hal_queries={"agent": {name: f"SELECT {name} URI-HERE" for name in names}},
+        hal_related_list_tests={},
+        hal_queries={name: {"queryName": "q", "template": "search?q={q}", "scope": "agent"} for name in names},
+        queries={"q": {"id": "URI-HERE"}},
+    ), names
+
+
+@pytest.mark.parametrize("limit, most", [(1, 1), (4, 4), (50, 12)])
+def test_a_records_relations_are_asked_a_few_at_a_time_and_kept_in_order(settings, limit, most):
+    cat, names = many_relations()
+    qlever = SlowQLever()
+    uris = UriRewriter(settings.data_uri, settings.mt_uri, settings.record_path)
+    hal = HalService(settings.model_copy(update={"hal_concurrency": limit}), cat, qlever, MemoryHalCache(), uris)
+    found = asyncio.run(hal.links("person", UUID))
+    assert qlever.most == most
+    assert list(found) == names          # whatever order they answered in
+    assert sorted(qlever.order) == names  # each asked once
+    if limit == 1:
+        assert qlever.order == names      # one after another, as before
+
+
+def test_a_related_lists_probes_are_still_tried_in_order_and_stop_at_the_first_hit(settings):
+    hal, qlever, _ = service(settings.model_copy(update={"hal_concurrency": 8}), {"probe1": FOUND})
+    assert "lux:agentRelatedPlaces" in links(hal)
+    assert [q for q in qlever.asked if "probe" in q] == [f"ASK probe1 {URI}"]

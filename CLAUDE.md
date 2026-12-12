@@ -533,6 +533,9 @@ Placeholders used across the templates: `URI-HERE`, `V_TARGET_URI`, `V_FROM_URI`
   only if every query it needed answered: a probe that timed out or was shed says nothing about the link, so
   that block is served but not kept, and the next request tries again. Caching it once made a moment of
   overload permanent for those records.
+  A record's relations are asked `QLMT_HAL_CONCURRENCY` (4) at a time, not one after another; a related
+  list keeps its turn for all its ordered probes, which still stop at the first hit. Each turn is an open
+  request, so keep it well under a process's share of `QLMT_MAX_OPEN_REQUESTS`.
   With `QLMT_HAL_STORE` set, neither is used: `clients/hal_store.py` keeps, in one LMDB that the worker
   processes share, *which* relations each record has links for, a bit a relation (14 bytes a record against
   a 1.7 KB JSON file taking 4.6 KB on disk: for LUX's 44 million records, a few GB against some 200 GB and
@@ -663,7 +666,9 @@ spread over every route (never `ai-translate`), then follows the data: records f
 random LMDB sample (full, twice, and both profiles) and a sample of the links in their `_links`. Bodies are
 compared as parsed JSON, plus status and caching headers; `_timing` is ignored and the deployment's URI is a
 placeholder, so the port may differ. Record with an empty HAL cache directory and check with it both empty
-and filled, and with `--concurrency`. Keep `similar` out of an `AND` in its fixed queries: as `vec:mode
+and filled, and with `--concurrency`. `check --timings FILE` also saves the time each kind of request took, to compare
+versions: restart the middle tier and clear QLever's cache (`?cmd=clear-cache`) before each run.
+Keep `similar` out of an `AND` in its fixed queries: as `vec:mode
 "constrained"` it is a 504 or a 200 depending on what QLever's cache holds. The golden file belongs with the
 instance whose index and record store it was taken from, not in this repo.
 

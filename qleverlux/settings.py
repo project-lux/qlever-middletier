@@ -226,6 +226,10 @@ class Settings(BaseSettings):
     #: An LMDB directory holding which links each record has, as bitmaps (clients/hal_store.py);
     #: used instead of the disk and PostgreSQL HAL caches when set. On a local disk.
     hal_store: str = ""
+    #: Relations of one record asked of QLever at once when its links are computed; 1 is one
+    #: after another, as it was. Each takes an open request, so keep it well under the share of
+    #: QLMT_MAX_OPEN_REQUESTS a process has.
+    hal_concurrency: int = Field(default=4, ge=1)
 
     # -- AI query translation
     ai_translate_enabled: Bool = Field(default=True, alias="QLMT_AI_TRANSLATE")

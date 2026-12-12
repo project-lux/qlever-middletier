@@ -18,7 +18,10 @@ front end makes. The file holds the requests in order with each answer.
 differ. Bodies are compared as parsed JSON, so key order, whitespace and escaping may change and
 nothing else; how many were also byte-identical is reported for interest. The deployment's own
 URI is replaced by a placeholder on the way in and out, so the check may run on another port.
-``_timing`` is ignored. Requests that timed out while recording are skipped.
+``_timing`` is ignored. Requests that timed out while recording are skipped. ``--timings FILE``
+also saves how long each kind of request took, to compare one version with another: restart
+the middle tier and clear QLever's cache (``?cmd=clear-cache``) before each, or the later run
+is answered from what the earlier one left.
 
 Record with an empty HAL cache directory, and check both with an empty one (links computed) and
 a filled one (links read): the answers must not depend on it. With ``--concurrency`` the same
@@ -454,8 +457,35 @@ def record(args):
 # -- check ----------------------------------------------------------------------------------
 
 
+def route_of(entry):
+    """The kind of request, for timing: records by what was asked of them, the rest by route."""
+    path = entry["path"]
+    if path.startswith("/data/"):
+        if "profile=" in path:
+            return "record, " + path.rsplit("profile=", 1)[1] + " profile"
+        return "record, full, again" if entry.get("repeat") else "record, full, first"
+    for route in ("/api/search-estimate/", "/api/search/", "/api/facets/", "/api/related-list/", "/jsonapi/"):
+        if path.startswith(route):
+            return route.strip("/").split("/")[-1]
+    return "other"
+
+
+def timings(entries, fresh):
+    """Seconds by kind of request: {kind: {n, median, p90, max, total}}, from a replay's answers."""
+    by = {}
+    for entry, now in zip(entries, fresh):
+        by.setdefault(route_of(entry), []).append(now["seconds"])
+    out = {}
+    for kind, seconds in sorted(by.items()):
+        seconds.sort()
+        out[kind] = {"n": len(seconds), "median": seconds[len(seconds) // 2],
+                     "p90": seconds[min(len(seconds) - 1, int(len(seconds) * 0.9))],
+                     "max": seconds[-1], "total": round(sum(seconds), 3)}
+    return out
+
+
 def run_check(base, entries, concurrency=1, headers=True, timeout=180):
-    """Replay ``entries``; returns (results, byte_identical, skipped), results being
+    """Replay ``entries``; returns (results, byte_identical, skipped, timings), results being
     ``(entry, [differences])`` for each request that got an answer when it was recorded."""
     usable = [e for e in entries if e["status"] != -1]
     if concurrency > 1:
@@ -465,7 +495,7 @@ def run_check(base, entries, concurrency=1, headers=True, timeout=180):
         fresh = [fetch(base, e["path"], timeout) for e in usable]
     results = [(e, differences(e, now, headers)) for e, now in zip(usable, fresh)]
     same_bytes = sum(1 for e, now in zip(usable, fresh) if e["sha256"] == now.get("sha256"))
-    return results, same_bytes, len(entries) - len(usable)
+    return results, same_bytes, len(entries) - len(usable), timings(usable, fresh)
 
 
 def check(args):
@@ -473,7 +503,9 @@ def check(args):
     if args.only:
         entries = [e for e in entries if args.only in e["path"]]
     started = time.monotonic()
-    results, same_bytes, skipped = run_check(args.base, entries, args.concurrency, not args.ignore_headers, args.timeout)
+    results, same_bytes, skipped, timed = run_check(
+        args.base, entries, args.concurrency, not args.ignore_headers, args.timeout)
+    elapsed = time.monotonic() - started
     failures = [(e, d) for e, d in results if d]
     for entry, found in failures[: args.show]:
         print(f"DIFFERENT {entry['path'][:200]}")
@@ -481,7 +513,15 @@ def check(args):
             print(f"    {line}")
     if len(failures) > args.show:
         print(f"... and {len(failures) - args.show} more")
-    print(f"{len(results)} requests replayed in {time.monotonic() - started:.1f}s "
+    if args.timings:
+        print(f"{'ms':>30}{'n':>7}{'median':>9}{'p90':>9}{'max':>9}{'total s':>9}")
+        for kind, t in timed.items():
+            print(f"{kind:>30}{t['n']:7}{t['median'] * 1000:9.1f}{t['p90'] * 1000:9.1f}{t['max'] * 1000:9.1f}{t['total']:9.1f}")
+        if args.timings != "-":
+            with open(args.timings, "w") as fh:
+                json.dump({"base": args.base, "concurrency": args.concurrency, "seconds": round(elapsed, 2),
+                           "different": len(failures), "routes": timed}, fh, indent=1)
+    print(f"{len(results)} requests replayed in {elapsed:.1f}s "
           f"(recorded {meta['recorded']}): {len(results) - len(failures)} identical, {len(failures)} different; "
           f"{same_bytes} byte-identical; {skipped} skipped (no response when recorded)")
     return 1 if failures else 0
@@ -506,6 +546,8 @@ def main(argv=None):
     p.add_argument("--ignore-headers", action="store_true", help="compare status and body only")
     p.add_argument("--only", help="replay only the requests whose path contains this")
     p.add_argument("--show", type=int, default=40, help="differences to print")
+    p.add_argument("--timings", metavar="FILE", help="print seconds by kind of request, and save them as JSON "
+                   "to compare versions (- prints only)")
     args = parser.parse_args(argv)
     return record(args) if args.command == "record" else check(args)
 

@@ -182,6 +182,20 @@ class HalService:
                 return None
         return store
 
+    async def _decide(self, hal, qt, uri, limit):
+        """(hit, complete) for one relation, taking one of the record's ``limit`` turns at QLever.
+        A related list keeps its turn for all its probes: they are tried in order, cheapest
+        guess first, so that the first hit ends them."""
+        if type(qt) is dict:
+            async with limit:
+                return await self._related_list_hit(qt, uri)
+        has_vector = self._has_vector(hal, uri)
+        if has_vector is not None:
+            return has_vector, True
+        async with limit:
+            count, answered = await self._count(qt, uri)
+        return count > 0, answered
+
     async def links(self, scope, identifier):
         """The ``_links`` block for one record, from cache or freshly computed."""
         # Where the data URI has no class, one identifier is several records
@@ -202,19 +216,13 @@ class HalService:
             if cached is not None:
                 return cached
 
+        # The relations are independent, so a few are asked at once; the links are still put
+        # together in the catalogue's order.
+        limit = asyncio.Semaphore(max(1, self.settings.hal_concurrency))
+        decided = await asyncio.gather(*(self._decide(hal, qt, uri, limit) for hal, qt in relations.items()))
         links = {}
         complete = True
-        for hal, qt in relations.items():
-            if type(qt) is dict:
-                # a related list: no count query, just the ordered probes
-                hit, answered = await self._related_list_hit(qt, uri)
-            else:
-                has_vector = self._has_vector(hal, uri)
-                if has_vector is None:
-                    count, answered = await self._count(qt, uri)
-                else:
-                    count, answered = int(has_vector), True
-                hit = count > 0
+        for (hal, qt), (hit, answered) in zip(relations.items(), decided):
             complete = complete and answered
             if hit:
                 links[hal] = self._link(hal, qt, uri)
