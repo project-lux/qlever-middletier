@@ -533,6 +533,17 @@ Placeholders used across the templates: `URI-HERE`, `V_TARGET_URI`, `V_FROM_URI`
   only if every query it needed answered: a probe that timed out or was shed says nothing about the link, so
   that block is served but not kept, and the next request tries again. Caching it once made a moment of
   overload permanent for those records.
+  With `QLMT_HAL_STORE` set, neither is used: `clients/hal_store.py` keeps, in one LMDB that the worker
+  processes share, *which* relations each record has links for, a bit a relation (14 bytes a record against
+  a 1.7 KB JSON file taking 4.6 KB on disk: for LUX's 44 million records, a few GB against some 200 GB and
+  as many files in one directory, each written in place where another worker could read half of it). The
+  hrefs follow from the relation, the URI and the catalogue (`HalService._link`). New bitmaps wait in memory,
+  where that process still reads them, and are committed together every second or every 256 on a thread, so
+  the event loop never waits for LMDB's writer lock; a crash loses only what waited. The store carries a
+  generation - QLever's index statistics (`QLeverClient.index_identity`), the compiled HAL queries and probes,
+  the vector store's metadata - and empties itself when that differs, so a data load or a config change
+  needs no manual wipe. Until QLever has said what index it holds, nothing is read from it or kept. It must
+  be on a local disk (LMDB's locks do not work over NFS).
   A "more like this" relation (a HAL query that is only `similarRecords` of the record itself; four in the
   LUX instance's config) is not asked of QLever when `QLMT_VECTOR_STORE` names the vector store: it has
   results exactly when the record has a vector, which `clients/vector_index.py` reads from the store's

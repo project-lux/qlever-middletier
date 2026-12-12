@@ -223,6 +223,9 @@ class Settings(BaseSettings):
         default=False, alias="QLMT_USE_POSTGRES_HAL_CACHE"
     )
     use_disk_hal_cache: Bool = True
+    #: An LMDB directory holding which links each record has, as bitmaps (clients/hal_store.py);
+    #: used instead of the disk and PostgreSQL HAL caches when set. On a local disk.
+    hal_store: str = ""
 
     # -- AI query translation
     ai_translate_enabled: Bool = Field(default=True, alias="QLMT_AI_TRANSLATE")
@@ -324,6 +327,7 @@ class Settings(BaseSettings):
         print()
         print(f"Postgres HAL:   {self.use_pg_hal_cache}")
         print(f"Disk HAL:       {self.use_disk_hal_cache}")
+        print(f"HAL store:      {self.hal_store or '-'}")
         print(f"Internal URI:   {self.data_uri}")
         print(f"External URI:   {self.mt_uri}")
         print(f"Record path:    {self.record_path}")

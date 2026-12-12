@@ -239,6 +239,21 @@ class QLeverClient:
             await self.client.close()
         self.client = None
 
+    async def index_identity(self) -> dict:
+        """What tells one loaded index from another: QLever's counts of what it holds and the
+        code that built it. Raises if QLever does not say; for caches computed from the index."""
+        if self.client is None:
+            self.connect()
+        if self.use_httpx:
+            stats = (await self.client.get(self.endpoint, params={"cmd": "stats"})).json()
+        else:
+            async with self.client.get(self.endpoint, params={"cmd": "stats"}) as response:
+                stats = json.loads(await response.text())
+        identity = {k: stats[k] for k in sorted(stats) if k == "git-hash-index" or k.startswith("num-")}
+        if "num-triples-normal" not in identity:
+            raise ValueError(f"QLever's stats do not describe an index: {str(stats)[:200]}")
+        return identity
+
     def query(self, q, sheddable=True, fmt=JSON):
         """Run a SPARQL query. Returns a coroutine; successful results are cached (per format).
 

@@ -203,3 +203,211 @@ def test_no_store_or_an_unreadable_one_leaves_the_question_to_qlever(tmp_path, c
         index.connect()
         assert index.has("agent", URI) is None
     assert "could not be read" in capsys.readouterr().out
+
+
+# -- the bitmap store ---------------------------------------------------------
+#
+# A record's links were a JSON file each: 4.6 KB on disk, 44 million of them for full LUX,
+# written in place. What QLever was asked is only which relations have results - a bit each.
+
+from qleverlux.clients.hal_store import HalStore, record_key  # noqa: E402
+
+RELATIONS = ["lux:agentMoreLikeThis", "lux:agentRelatedPlaces", "lux:agentWorkAbout"]
+
+
+def store_at(path):
+    store = HalStore(SimpleNamespace(hal_store=str(path)))
+    store.open()
+    return store
+
+
+class Index:
+    """A QLever that says what index it holds, and may not be up yet."""
+
+    def __init__(self, answers, triples=10, up=True):
+        self.scripted = ScriptedQLever(answers)
+        self.triples, self.up, self.asked = triples, up, self.scripted.asked
+
+    async def index_identity(self):
+        if not self.up:
+            raise ConnectionError("QLever is not up")
+        return {"git-hash-index": "abc", "num-triples-normal": self.triples}
+
+    async def query(self, sparql, sheddable=True, fmt=None):
+        return await self.scripted.query(sparql, sheddable, fmt)
+
+
+def stored_service(settings, path, answers, vectors=None, **index):
+    qlever, cache = Index(answers, **index), MemoryHalCache()
+    uris = UriRewriter(settings.data_uri, settings.mt_uri, settings.record_path)
+    store = store_at(path)
+    return HalService(settings, catalogue(), qlever, cache, uris, vectors=vectors, store=store), qlever, cache, store
+
+
+def test_a_uuid_is_keyed_by_its_bytes_and_anything_else_by_its_text():
+    assert record_key(UUID) == bytes.fromhex(UUID.replace("-", "")) and len(record_key(UUID)) == 16
+    assert record_key("Q90-place") == b"Q90-place"
+
+
+def test_links_come_back_from_the_store_as_they_were_computed(settings, tmp_path):
+    async def run():
+        hal, qlever, cache, store = stored_service(settings, tmp_path / "hal", {"about": FOUND, "probe2": FOUND})
+        computed = await hal.links("person", UUID)
+        asked = len(qlever.asked)
+        pending = await hal.links("person", UUID)      # still waiting to be written
+        await store.flush()
+        written = await hal.links("person", UUID)      # read from LMDB
+        assert len(qlever.asked) == asked and asked > 0
+        assert cache.stored == {}                      # the JSON cache is not used beside it
+        assert store.count() == 1
+        await store.aclose()
+        return computed, pending, written
+
+    computed, pending, written = asyncio.run(run())
+    assert list(computed) == ["lux:agentWorkAbout", "lux:agentRelatedPlaces"]
+    assert computed == pending == written
+    assert list(written) == list(computed)  # in the catalogue's order, as computed
+
+
+def test_a_record_with_no_links_is_known_to_have_none(settings, tmp_path):
+    async def run():
+        hal, qlever, _, store = stored_service(settings, tmp_path / "hal", {})
+        assert await hal.links("person", UUID) == {}
+        await store.flush()
+        asked = len(qlever.asked)
+        assert await hal.links("person", UUID) == {}
+        assert len(qlever.asked) == asked
+        await store.aclose()
+
+    asyncio.run(run())
+
+
+def test_links_a_probe_failed_for_are_not_stored(settings, tmp_path):
+    async def run():
+        hal, _, _, store = stored_service(settings, tmp_path / "hal", {"about": SHED})
+        await hal.links("person", UUID)
+        await store.flush()
+        count = store.count()
+        await store.aclose()
+        return count
+
+    assert asyncio.run(run()) == 0
+
+
+def test_the_store_outlives_the_process_and_is_emptied_by_a_different_index(settings, tmp_path, capsys):
+    async def run(triples):
+        hal, qlever, _, store = stored_service(settings, tmp_path / "hal", {"about": FOUND}, triples=triples)
+        await hal.links("person", UUID)
+        await store.aclose()                           # closing writes what was waiting
+        return len(qlever.asked)
+
+    assert asyncio.run(run(10)) > 0
+    assert asyncio.run(run(10)) == 0                   # same index: read back, nothing asked
+    assert "1 records' links kept" in capsys.readouterr().out
+    assert asyncio.run(run(11)) > 0                    # reloaded data: computed again
+    assert "emptied" in capsys.readouterr().out
+
+
+def test_a_different_vector_store_or_hal_query_is_a_different_generation(settings):
+    async def generation(have, change=None):
+        uris = UriRewriter(settings.data_uri, settings.mt_uri, settings.record_path)
+        vectors = SimpleNamespace(identity=have, has=lambda scope, iri: True)
+        hal = HalService(settings, catalogue(), Index({}), MemoryHalCache(), uris, vectors=vectors)
+        if change:
+            hal.catalogue.sparql_hal_queries["agent"]["lux:agentWorkAbout"] = change
+        return await hal._generation()
+
+    same, again, vectors, query = (asyncio.run(generation(*a)) for a in
+                                   [("v1",), ("v1",), ("v2",), ("v1", "SELECT other URI-HERE")])
+    assert same == again and len({same, vectors, query}) == 3
+
+
+def test_nothing_is_read_or_kept_until_qlever_says_what_index_it_holds(settings, tmp_path, monkeypatch):
+    """Bits from another index would be wrong links; so would keeping bits whose index is unknown."""
+    async def run():
+        hal, qlever, cache, store = stored_service(settings, tmp_path / "hal", {"about": FOUND}, up=False)
+        first = await hal.links("person", UUID)
+        assert not store.ready and store.pending == {} and cache.stored == {}
+        qlever.up = True
+        assert await hal.ready_store() is None         # not asked again straight away
+        monkeypatch.setattr("qleverlux.services.hal.STORE_RETRY_SECONDS", 0)
+        assert await hal.links("person", UUID) == first
+        assert store.ready and len(store.pending) == 1
+        await store.aclose()
+
+    asyncio.run(run())
+
+
+def test_a_batch_is_written_on_its_own_after_the_interval_or_when_it_is_full(settings, tmp_path, monkeypatch):
+    async def run():
+        monkeypatch.setattr("qleverlux.clients.hal_store.INTERVAL", 0.01)
+        monkeypatch.setattr("qleverlux.clients.hal_store.BATCH", 3)
+        store = store_at(tmp_path / "hal")
+        await store.prepare("g", RELATIONS)
+        store.put("a", ["lux:agentWorkAbout"])
+        assert store.count() == 0 and store.get("a") == {"lux:agentWorkAbout"}
+        await asyncio.sleep(0.2)
+        assert store.count() == 1 and store.pending == {}
+        for key in ("b", "c", "d"):                    # a full batch does not wait for the timer
+            store.put(key, RELATIONS)
+        for _ in range(50):
+            await asyncio.sleep(0.01)
+            if store.count() == 4:
+                break
+        assert store.count() == 4 and store.get("d") == set(RELATIONS) and store.get("zzz") is None
+        await store.aclose()
+
+    asyncio.run(run())
+
+
+def test_another_process_reads_what_this_one_wrote_and_writes_beside_it(tmp_path):
+    """Workers share the store: LMDB's own lock is what lets each of them write."""
+    import subprocess
+    import sys
+
+    async def run():
+        store = store_at(tmp_path / "hal")
+        await store.prepare("g", RELATIONS)
+        store.put(UUID, ["lux:agentWorkAbout"])
+        await store.flush()
+        child = (
+            "import asyncio, sys\n"
+            "from types import SimpleNamespace\n"
+            "from qleverlux.clients.hal_store import HalStore\n"
+            "async def main():\n"
+            "    s = HalStore(SimpleNamespace(hal_store=sys.argv[1])); s.open()\n"
+            "    await s.prepare('g', sys.argv[3:])\n"
+            "    assert s.get(sys.argv[2]) == {'lux:agentWorkAbout'}, s.get(sys.argv[2])\n"
+            "    s.put('from-child', ['lux:agentMoreLikeThis']); await s.aclose()\n"
+            "asyncio.run(main())\n"
+        )
+        done = await asyncio.to_thread(
+            subprocess.run, [sys.executable, "-c", child, str(tmp_path / "hal"), UUID, *RELATIONS],
+            capture_output=True, text=True)
+        assert done.returncode == 0, done.stderr
+        assert store.get("from-child") == {"lux:agentMoreLikeThis"}
+        await store.aclose()
+
+    asyncio.run(run())
+
+
+def test_a_batch_for_a_generation_the_store_no_longer_has_is_dropped(tmp_path, capsys):
+    async def run():
+        store = store_at(tmp_path / "hal")
+        await store.prepare("old", RELATIONS)
+        store.put("a", RELATIONS)
+        with store.env.begin(write=True) as txn:        # as another process with a new index would
+            txn.put(b"generation", b"new", db=store._meta)
+        await store.flush()
+        assert store.count() == 0 and store.pending == {} and store.flushing == {}
+        await store.aclose()
+
+    asyncio.run(run())
+    assert "not written" in capsys.readouterr().out
+
+
+def test_without_a_path_there_is_no_store_and_the_json_cache_is_used(settings):
+    assert not HalStore(SimpleNamespace(hal_store="")).enabled
+    hal, _, cache = service(settings, {"about": FOUND}, store=HalStore(SimpleNamespace(hal_store="")))
+    links(hal)
+    assert hal.store is None and UUID in cache.stored

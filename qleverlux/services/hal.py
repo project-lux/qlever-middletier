@@ -24,6 +24,10 @@ every uncached record request add some 6-25 queries past the load limit.
 
 from __future__ import annotations
 
+import asyncio
+import hashlib
+import json as stdlib_json
+import time
 import urllib.parse
 
 import ujson as json
@@ -36,14 +40,23 @@ from qleverlux.enums import scope_for_class
 NO_VECTOR = "no vector in the index for"
 
 
+#: How often QLever is asked again what index it holds, while the bitmap store waits to know.
+STORE_RETRY_SECONDS = 5
+
+
 class HalService:
-    def __init__(self, settings, catalogue, qlever, hal_cache, uris, vectors=None):
+    def __init__(self, settings, catalogue, qlever, hal_cache, uris, vectors=None, store=None):
         self.settings = settings
         self.catalogue = catalogue
         self.qlever = qlever
         self.hal_cache = hal_cache
         self.uris = uris
         self.vectors = vectors
+        #: The bitmap store, used instead of ``hal_cache`` when it is configured.
+        self.store = store if store is not None and store.enabled else None
+        self._store_lock = asyncio.Lock()
+        self._store_tried = 0.0
+        self._href_templates = {}
         #: HAL relation -> scope, for the relations that only ask for records similar to this
         #: one: they have results exactly when the record has a vector in that scope.
         self.vector_links = {}
@@ -118,11 +131,56 @@ class HalService:
         return ttl, True
 
     def _search_href(self, hal, uri):
-        """The search URL a HAL relation points at, with the record filled in."""
-        info = self.catalogue.hal_queries[hal]
-        jq = self.catalogue.queries[info["queryName"]]
-        jqs = json.dumps(jq, separators=(",", ":")).replace("URI-HERE", uri)
-        return info["template"].replace("{q}", urllib.parse.quote(jqs))
+        """The search URL a HAL relation points at, with the record filled in. The query is
+        serialized and quoted once a relation: quoting works a character at a time, so the
+        placeholder survives it and the quoted URI can be put in its place."""
+        template = self._href_templates.get(hal)
+        if template is None:
+            info = self.catalogue.hal_queries[hal]
+            jq = self.catalogue.queries[info["queryName"]]
+            jqs = json.dumps(jq, separators=(",", ":"))
+            template = self._href_templates[hal] = info["template"].replace("{q}", urllib.parse.quote(jqs))
+        return template.replace("URI-HERE", urllib.parse.quote(uri))
+
+    def _link(self, hal, qt, uri):
+        href = qt["template"].replace("{id}", uri) if type(qt) is dict else self._search_href(hal, uri)
+        return {"href": href, "_estimate": 1}
+
+    # -- the bitmap store -----------------------------------------------------------------
+
+    async def _generation(self):
+        """What the store's bits were computed from: the loaded index, every query and probe a
+        link is decided by, and the vector store where that decides some. Any of them changing
+        makes the stored links stale."""
+        parts = {
+            "format": 1,
+            "index": await self.qlever.index_identity(),
+            "queries": self.catalogue.sparql_hal_queries,
+            "probes": self.catalogue.hal_related_list_tests,
+            "vectors": self.vectors.identity if self.vector_links and self.vectors is not None else "",
+        }
+        return hashlib.sha256(stdlib_json.dumps(parts, sort_keys=True).encode("utf-8")).hexdigest()
+
+    async def ready_store(self):
+        """The bitmap store once it is known to be for this index and configuration, else None:
+        not configured, or QLever cannot be asked yet what it holds, in which case nothing is
+        read or kept (it is asked again, at most every few seconds)."""
+        store = self.store
+        if store is None or store.ready:
+            return store
+        async with self._store_lock:
+            if store.ready:
+                return store
+            if time.monotonic() - self._store_tried < STORE_RETRY_SECONDS:
+                return None
+            self._store_tried = time.monotonic()
+            try:
+                relations = sorted(hal for by_scope in self.catalogue.sparql_hal_queries.values() for hal in by_scope)
+                await store.prepare(await self._generation(), relations)
+            except Exception as e:
+                print(f"HAL store not usable yet ({e!r}); links are computed and not kept")
+                return None
+        return store
 
     async def links(self, scope, identifier):
         """The ``_links`` block for one record, from cache or freshly computed."""
@@ -130,37 +188,41 @@ class HalService:
         # (Wikidata's Q2 is a place, a group and a concept), each with links
         # of its own
         key = identifier if self.uris.classed else f"{identifier}-{scope}"
-        cached = self.hal_cache.get(key)
-        if cached is not None:
-            return cached
-
         uri = self.uris.data_record(scope, identifier)
         hscope = scope_for_class(scope)
+        relations = self.catalogue.sparql_hal_queries[hscope]
+
+        store = await self.ready_store()
+        if store is not None:
+            known = store.get(key)
+            if known is not None:
+                return {hal: self._link(hal, qt, uri) for hal, qt in relations.items() if hal in known}
+        elif self.store is None:
+            cached = self.hal_cache.get(key)
+            if cached is not None:
+                return cached
 
         links = {}
         complete = True
-        for hal, qt in self.catalogue.sparql_hal_queries[hscope].items():
+        for hal, qt in relations.items():
             if type(qt) is dict:
                 # a related list: no count query, just the ordered probes
                 hit, answered = await self._related_list_hit(qt, uri)
-                complete = complete and answered
-                if not hit:
-                    continue
-                href = qt["template"].replace("{id}", uri)
             else:
                 has_vector = self._has_vector(hal, uri)
                 if has_vector is None:
                     count, answered = await self._count(qt, uri)
                 else:
                     count, answered = int(has_vector), True
-                complete = complete and answered
-                if count <= 0:
-                    continue
-                href = self._search_href(hal, uri)
-            links[hal] = {"href": href, "_estimate": 1}
+                hit = count > 0
+            complete = complete and answered
+            if hit:
+                links[hal] = self._link(hal, qt, uri)
 
-        if complete:
-            await self.hal_cache.put(key, links)
-        else:
+        if not complete:
             print(f"HAL links for {key} incomplete (a query failed); served, not cached")
+        elif store is not None:
+            store.put(key, links)
+        elif self.store is None:  # a store that is configured but not ready keeps nothing anywhere
+            await self.hal_cache.put(key, links)
         return links
