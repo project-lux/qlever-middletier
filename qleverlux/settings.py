@@ -357,8 +357,12 @@ def build_parser() -> argparse.ArgumentParser:
     Defaults are suppressed, so a flag that is not passed leaves the value from
     the environment alone. Booleans get ``--flag`` / ``--no-flag``, which the
     hand-written ``store_true`` arguments could not express.
+
+    Abbreviations are off: unknown flags are tolerated (``parse_known_args``),
+    so a flag meant for something else would otherwise be taken as the prefix
+    of a setting - ``--port 5051`` set ``portal`` to ``5051``.
     """
-    parser = argparse.ArgumentParser(prog="qleverlux")
+    parser = argparse.ArgumentParser(prog="qleverlux", allow_abbrev=False)
     for name, field in Settings.model_fields.items():
         if name in NO_CLI or name == "remaining_args":
             continue
