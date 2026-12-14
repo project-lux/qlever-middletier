@@ -1,125 +1,206 @@
-# LUX Middle Tier code for Qlever
+# LUX middle tier on QLever
 
-## Installation
+`qleverlux` serves the [LUX](https://lux.collections.yale.edu/) public API (search, facets, related
+lists, records with their HAL links) on top of a [QLever](https://github.com/ad-freiburg/qlever)
+SPARQL endpoint instead of MarkLogic. It translates LUX JSON queries into SPARQL, runs them on
+QLever, and returns Linked Art JSON, so the LUX front end can run against it unchanged.
 
-### Install Qlever
+These have to be running:
 
-See the Qlever installation instructions.
+- **QLever**, holding the LUX data as triples. It answers "which records match?"
+- **A record store** (LMDB or PostgreSQL) holding each record's JSON. It answers "what does this
+  record say?" Record JSON isn't stored in QLever.
+- **The vector service** (`sparql_service/`, in this repository), which QLever calls through
+  `SERVICE` to answer the `similar` and `similarRecords` search terms from a vector store built
+  with `lux_embed`. Without it, those two terms are refused and everything else works.
+- **The middle tier** (`qleverlux/`), which serves the API from the others.
 
-For MacOS:
-* Install homebrew: see https://brew.sh/
-* brew tap qlever-dev/qlever
-* brew install qlever
+## Install QLever
 
-For Linux, from source:
-* See [installing qlever](docs/installing_qlever.md)
+**macOS**, with [Homebrew](https://brew.sh/):
 
-Install the Qlever UI:  (optional but very useful)
-
-* With docker: just wait and do `qlever ui`
-* Locally:
-  * git clone https://github.com/qlever-dev/qlever-ui.git
-  * cd qlever-ui
-  * npm install
-  * npm run build
-  * python3 -m venv QLEVERUI
-  * source QLEVERUI/bin/activate
-  * Check pyproject.toml for any changes to dependencies but...
-  * pip install django==5.2.12 django-environ==0.13.0 djangorestframework django-import-export==4.4.0 gunicorn==25.1.0 markdown requests==2.32.5 whitenoise[brotli]==6.12.0 pyyaml
-  * python manage.py makemigrations --merge && python manage.py migrate
-  * ./manage.py createsuperuser
-  * ./manage.py runserver localhost:8146
-
-* Login to the admin console and configure the lux endpoint to use localhost:7010
-
-### Index and Serve the LUX data
-
-Create a directory for the Qlever data:
-* mkdir qlever
-
-Copy the configuration files from the repo:
-* cp files/Qleverfile files/Qleverfile-ui.yml files/lux.settings.json qlever/
-
-Move the data somewhere accessible (and edit Qleverfile to point to it)
-* mkdir data
-* cp /path/to/triples/data/*gz data/
-
-Index the data, and create the materialized views:
-* cd qlever
-* qlever index
-* ... wait ...
-
-Serve the data via SPARQL at :7010:
-* qlever start
-
-Start the UI locally, rather than via docker:
-* ???
-
-
-
-## Running qleverlux
-
-Install luxql:  https://github.com/project-lux/luxql/
-And pip install -e .
-
-python -m qleverlux.server --help
-
-
-## Notes ... ignore from here
-
-```sparql
-PREFIX lux: <https://lux.collections.yale.edu/ns/>
-PREFIX ogc: <http://www.opengis.net/rdf#>
-PREFIX osmrel: <https://www.openstreetmap.org/relation/>
-PREFIX geo: <http://www.opengis.net/ont/geosparql#>
-PREFIX osmkey: <https://www.openstreetmap.org/wiki/Key:>
-PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
-PREFIX qlss: <https://qlever.cs.uni-freiburg.de/spatialSearch/>
-
-SELECT ?where ?coords WHERE {
-  BIND( "POINT(174.763336 -36.848461)"^^geo:wktLiteral AS ?akl )
-
-  SERVICE qlss: {
-    _:config  qlss:algorithm qlss:s2 ;
-              qlss:left ?akl ;
-              qlss:right ?coords ;
-              qlss:numNearestNeighbors 20 ;
-              qlss:maxDistance 5000 ;
-              qlss:bindDistance ?dist_left_right ;
-              qlss:payload ?where  .
-    {
-      ?where lux:placeDefinedBy ?coords .
-    }
-  }
-}
+```bash
+brew tap qlever-dev/qlever
+brew install qlever
 ```
 
+**Ubuntu**, from QLever's package repository:
 
-Query to generate a materialized view for item words:
-
-```sparql
-PREFIX lux: <https://lux.collections.yale.edu/ns/> 
-SELECT ?word ?uri ?score ?tf WHERE { 
-  { ?uri lux:itemPrimaryName ?text BIND (14 AS ?weight) } 
-  UNION 
-  { ?uri lux:recordText ?text BIND (5 AS ?weight) } 
-  UNION 
-  { ?uri lux:itemAny/lux:primaryName ?text BIND (1 AS ?weight) } 
-  ?uri a lux:Item . 
-  GRAPH ?tf { ?text ql:has-word ?word } 
-  BIND (?tf * ?weight AS ?score) }
+```bash
+sudo apt install -y wget gpg ca-certificates
+wget -qO - https://packages.qlever.dev/pub.asc | gpg --dearmor | sudo tee /usr/share/keyrings/qlever.gpg > /dev/null
+echo "deb [arch=amd64 signed-by=/usr/share/keyrings/qlever.gpg] https://packages.qlever.dev/ $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}") main" \
+  | sudo tee /etc/apt/sources.list.d/qlever.list
+sudo apt update && sudo apt install qlever
 ```
 
-And then the query:
+To build QLever from source on Linux instead, see [docs/installing_qlever.md](docs/installing_qlever.md).
 
-```sparql
-PREFIX view: <https://qlever.cs.uni-freiburg.de/materializedView/>
-PREFIX lux: <https://lux.collections.yale.edu/ns/>
+## Index the LUX data
 
-SELECT ?subject (SUM(?s1 + ?s2 + ?s3) AS ?score) WHERE {
-  SERVICE view:itemWords { [ view:column-word "dort" ; view:column-uri ?subject; view:column-score ?s1 ] }
-  SERVICE view:itemWords { [ view:column-word "turner" ; view:column-uri ?subject; view:column-score ?s2 ] }
-  SERVICE view:itemWords { [ view:column-word "painting" ; view:column-uri ?subject; view:column-score ?s3 ] }
+The LUX data is about 20 GB of gzipped N-Triples. The index settings are in `files/Qleverfile`.
 
-} GROUP BY ?subject ORDER BY DESC(?score)
+```bash
+mkdir qlever && cp files/Qleverfile files/Qleverfile-ui.yml qlever/
+cd qlever
+# Edit INPUT_FILES in the Qleverfile to point at the .nt.gz files (`qlever get-data` downloads
+# them from S3), and use zcat rather than gzcat in CAT_INPUT_FILES on Linux.
+export QLEVER_ACCESS_TOKEN=$(openssl rand -hex 24)   # keep it: every qlever command needs it
+qlever index    # builds the index, then the <scope>Words materialized views text search uses
+qlever start    # SPARQL on localhost:7010, with the views preloaded
 ```
+
+The index takes hours.
+
+`QLEVER_ACCESS_TOKEN` authorises SPARQL UPDATE and clearing the cache, and the Qleverfile reads it
+from the environment. Never write it into the Qleverfile: this repository is public.
+
+`files/Qleverfile.build` is for building on a separate, short-lived 64 GB machine. Copy the
+finished index files (`lux.*`) to the serving machine, which runs `qlever start` with
+`files/Qleverfile`. The settings that matter to the middle tier are `TIMEOUT` (60 s), which
+`QLMT_QLEVER_TIMEOUT` must not exceed, and `CACHE_MAX_NUM_ENTRIES` (10,000).
+
+## Set up the record store
+
+The middle tier reads each record's JSON from one of:
+
+- **LMDB** (recommended): a directory whose values are zlib-compressed record JSON, keyed by the
+  record's UUID as 16 raw bytes. Set `QLMT_USE_LMDB_DATA_CACHE=true` and `QLMT_LMDB_PATH`.
+- **PostgreSQL**: a `lux_data_cache` table (`identifier uuid`, `data jsonb`). Load it from the JSONL
+  export with `files/load-json-to-postgres.py`: `--init` creates the table, then run one copy for
+  each of `0`..`11` in the directory holding the `.jsonl.gz` files. Set
+  `QLMT_USE_PG_DATA_CACHE=true` and the `QLMT_PG*` settings below.
+
+## Install the middle tier
+
+```bash
+python3 -m venv ENV && source ENV/bin/activate
+pip install -r requirements.txt   # includes luxql, from GitHub
+pip install -e .
+```
+
+## Configure
+
+Every setting is an environment variable starting `QLMT_`. Settings are read from a `.env` in the
+directory the server starts in, which wins over the real environment. Most also have a
+command-line flag (`python serve.py --help`). Booleans are true only when set to exactly `true`.
+Paths (`config/`, `queries/`, `files/` for the certificates) are relative to that directory too, so
+start the server from the repository root, or set `QLMT_CONFIG_PATH` and `QLMT_QUERIES_PATH`.
+
+A minimal `.env`:
+
+```bash
+# QLever
+QLMT_QLHOST=localhost
+QLMT_QLPORT=7010
+QLMT_QLEVER_TIMEOUT=30            # seconds; no more than the Qleverfile's TIMEOUT
+
+# Record store
+QLMT_USE_LMDB_DATA_CACHE=true
+QLMT_LMDB_PATH=/data/records.lmdb
+
+# HAL links: which links each record has, shared by the worker processes (on a local disk)
+QLMT_HAL_STORE=/data/hal.lmdb
+
+# This server
+QLMT_MTPORT=5000
+QLMT_MTPROTO=https                # or http
+QLMT_CERTNAME=qleverlux           # files/qleverlux.pem and files/qleverlux-key.pem
+QLMT_WORKERS=4
+
+# The URI clients use to reach it: every URI in a response is rewritten to this
+QLMT_EXTERNAL_HOST=lux.example.org
+QLMT_EXTERNAL_PORT=-1             # -1 leaves the port out
+QLMT_EXTERNAL_PATH=/              # needed: URIs are built by appending to it
+```
+
+Other settings you're likely to need:
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `QLMT_USE_PG_DATA_CACHE`, `QLMT_PGHOST`, `QLMT_PGPORT`, `QLMT_PGUSER`, `QLMT_PGPASS`, `QLMT_PGDB`, `QLMT_PGTABLE` | off, socket, 5432, your user, none, your user, `lux_data_cache` | PostgreSQL record store. Put `QLMT_PGPASS` in `.env`: `--pgpass` on the command line is refused. Over TCP, SSL is required (`QLMT_PGSSLMODE`). |
+| `QLMT_DATAURI` | `https://lux.collections.yale.edu/` | The base of the URIs in the data, which responses rewrite to the external URI. |
+| `QLMT_REPLACE_PROTO` | `https` | Scheme of the external URI. |
+| `QLMT_MAX_OPEN_REQUESTS`, `QLMT_MAX_QLEVER_CONNECTIONS` | 256, 20 | For the whole deployment, split between the workers. Requests past the first limit are shed with a 504. |
+| `QLMT_PORTAL` | none | `YPM`, `YCBA`, `YUAG`, `PMC` or `IPCH`: restrict every query to one unit's records. |
+| `QLMT_DEBUG_ERRORS`, `QLMT_LOG_QUERIES` | off | Development: QLever's error messages in responses, and the SPARQL of every search in the log. |
+
+`qleverlux/settings.py` declares every setting, with comments.
+
+## Run
+
+```bash
+python serve.py          # production: granian, QLMT_WORKERS processes, HTTPS/2 (or HTTP)
+python serve.py --dev    # development: uvicorn, one process, plain HTTP
+```
+
+For HTTPS, put the certificate and key at `files/<QLMT_CERTNAME>.pem` and
+`files/<QLMT_CERTNAME>-key.pem`. TLS 1.2 and 1.3 are accepted. The server listens on IPv4 only by
+default, and on macOS `localhost` resolves to IPv6 first, so use `127.0.0.1` there.
+
+**After each data load**, compute the most linked-to records' HAL links into the HAL store, from
+the same directory and with the same `.env` as the server:
+
+```bash
+python preload.py --top 5000
+```
+
+Without this, hub records (concepts like "Books", places like "United States") work out their
+links on first view, which is slow. The server logs a warning at startup when the preload hasn't
+run for the index QLever is serving. The HAL store empties itself when the index or the HAL config
+changes, so it never needs clearing by hand.
+
+### Check it works
+
+```bash
+curl -k https://127.0.0.1:5000/api/stats
+curl -k 'https://127.0.0.1:5000/api/search/item?q=%7B%22text%22%3A%22rembrandt%22%7D'
+curl -k 'https://127.0.0.1:5000/api/search-estimate/agent?q=%7B%22name%22%3A%22turner%22%7D'
+```
+
+The routes are `/api/search/{scope}`, `/api/search-estimate/{scope}`, `/api/facets/{scope}`,
+`/api/related-list/{scope}`, `/data/{class}/{id}`, `/api/advanced-search-config`, `/api/stats`,
+`/api/translate/{scope}`, `/api/ai-translate` and the CMS stub `/jsonapi/node/...`. The scopes are
+`item`, `work`, `agent`, `place`, `concept`, `set` and `event`, plus `multi` for search.
+
+## Optional services
+
+- **QLever UI**, for writing SPARQL by hand: `qlever ui` in the `qlever/` directory runs it in
+  Docker with `Qleverfile-ui.yml`. To run it without Docker, clone
+  [qlever-ui](https://github.com/qlever-dev/qlever-ui), `pip install .` in a venv,
+  `python manage.py migrate`, `python manage.py createsuperuser`, start it with `./start.sh`, and
+  point its `lux` backend at `http://localhost:7010` in the admin console. Examples to try are in
+  [docs/sparql-examples.md](docs/sparql-examples.md).
+- **Vector similarity** (the `similar` and `similarRecords` search terms) needs a vector store built
+  offline with `lux_embed` ([lux_embed/README.md](lux_embed/README.md)) and the vector service
+  running where QLever can reach it. Both use their own venv (`pip install -r
+  requirements-vectors.txt`), started from the repository root:
+
+  ```bash
+  HF_HUB_OFFLINE=1 ../vectors/.venv/bin/python -m sparql_service --store /data/vectors.lmdb --port 8081
+  ```
+
+  Then set `QLMT_VECTOR_SERVICE=http://127.0.0.1:8081/sparql`: the URL as *QLever* sees it, so
+  loopback means QLever's machine. To skip a similarity search when deciding "more like this" HAL
+  links, also set `QLMT_VECTOR_STORE` to the store's path as the middle tier sees it. The query
+  contract is in [sparql_service/README.md](sparql_service/README.md).
+- **Natural-language queries** (`/api/ai-translate`) need a model: Gemini on Vertex AI, LM Studio,
+  or any OpenAI-compatible endpoint. Set `QLMT_AI_TRANSLATE_BACKEND`, `QLMT_AI_TRANSLATE_MODEL` and
+  `QLMT_AI_TRANSLATE_API_ENDPOINT` (or `QLMT_AI_TRANSLATE_PROJECT` for Gemini). Without them the
+  endpoint is off.
+- **CMS content** for the front end's landing page, FAQs and other editorial pages is served at
+  `/jsonapi/` from a snapshot in `cms/`. Refresh it with `python files/snapshot_cms.py`. Edits take
+  effect without a restart.
+
+## Repository layout
+
+| Path | What it is |
+| --- | --- |
+| `qleverlux/` | The middle tier. |
+| `config/`, `queries/` | The search vocabulary, facets, sorts, HAL links and related lists it compiles at startup. See their READMEs. |
+| `files/` | QLever configuration, data loading, verification and research scripts. See [files/README.md](files/README.md). |
+| `cms/` | The CMS snapshot served at `/jsonapi/`. |
+| `lux_embed/`, `sparql_service/` | The vector build and the similarity sidecar, with their own venv (`requirements-vectors.txt`). |
+| `docs/` | Installation notes and SPARQL examples. |
+| `tests/` | `python -m pytest tests/ -q`. |
+| `CLAUDE.md` | Detailed architecture and design notes. |
