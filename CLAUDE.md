@@ -550,7 +550,9 @@ Placeholders used across the templates: `URI-HERE`, `V_TARGET_URI`, `V_FROM_URI`
   the event loop never waits for LMDB's writer lock; a crash loses only what waited. The store carries a
   generation - QLever's index statistics (`QLeverClient.index_identity`), the compiled HAL queries and probes,
   the vector store's metadata - and empties itself when that differs, so a data load or a config change
-  needs no manual wipe. Until QLever has said what index it holds, nothing is read from it or kept. It must
+  needs no manual wipe. The deployment's own URI is not part of it (a related list's link template carries
+  `mt_uri`, and is left out), since hrefs are built when served: it once was, so serving the same instance
+  at another host, port or scheme emptied the store. Until QLever has said what index it holds, nothing is read from it or kept. It must
   be on a local disk (LMDB's locks do not work over NFS).
   `python -m qleverlux.preload [--top 5000]` computes the most linked-to records' links into that store
   after a data load: hubs (concepts like "Books", places like "United States") cost about five times a

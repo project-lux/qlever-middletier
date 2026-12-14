@@ -141,11 +141,22 @@ class HalService:
     async def _generation(self):
         """What the store's bits were computed from: the loaded index, every query and probe a
         link is decided by, and the vector store where that decides some. Any of them changing
-        makes the stored links stale."""
+        makes the stored links stale.
+
+        Not the link templates a related list's entry carries: they hold the deployment's own
+        URI, and an href is built from them when served, so a change of host, port or scheme
+        once emptied the store for nothing."""
+        queries = {
+            scope: {
+                hal: {k: v for k, v in q.items() if k != "template"} if isinstance(q, dict) else q
+                for hal, q in by_hal.items()
+            }
+            for scope, by_hal in self.catalogue.sparql_hal_queries.items()
+        }
         parts = {
             "format": 1,
             "index": await self.qlever.index_identity(),
-            "queries": self.catalogue.sparql_hal_queries,
+            "queries": queries,
             "probes": self.catalogue.hal_related_list_tests,
             "vectors": self.vectors.identity if self.vector_links and self.vectors is not None else "",
         }

@@ -321,6 +321,22 @@ def test_a_different_vector_store_or_hal_query_is_a_different_generation(setting
     assert same == again and len({same, vectors, query}) == 3
 
 
+def test_a_change_of_the_deployments_own_uri_is_the_same_generation(settings):
+    # a related list's entry carries its link template, which holds mt_uri; hrefs are built
+    # from it when served, so serving at another host, port or scheme keeps the bits
+    async def generation(template=None, related_list=None):
+        uris = UriRewriter(settings.data_uri, settings.mt_uri, settings.record_path)
+        hal = HalService(settings, catalogue(), Index({}), MemoryHalCache(), uris)
+        entry = hal.catalogue.sparql_hal_queries["agent"]["lux:agentRelatedPlaces"]
+        entry["template"] = template or entry["template"]
+        entry["relatedList"] = related_list or entry["relatedList"]
+        return await hal._generation()
+
+    same, moved, other_list = (asyncio.run(generation(*a)) for a in
+                               [(), ("https://elsewhere:8443/related?uri={id}",), (None, "relatedToPlace")])
+    assert same == moved != other_list
+
+
 def test_nothing_is_read_or_kept_until_qlever_says_what_index_it_holds(settings, tmp_path, monkeypatch):
     """Bits from another index would be wrong links; so would keeping bits whose index is unknown."""
     async def run():
