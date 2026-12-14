@@ -138,5 +138,5 @@ def create_app(middletier=None) -> FastAPI:
     return app
 
 
-#: The ASGI application. ``hypercorn qleverlux.app:app``
+#: The ASGI application. ``granian --interface asgi qleverlux.app:app``
 app = create_app()

@@ -91,7 +91,60 @@ def test_a_worker_process_takes_its_share_of_the_qlever_limits(settings, monkeyp
     assert QLeverClient(settings).max_open == settings.max_qlever_requests
 
 
+class FakeGranian:
+    """Records what the server was built with, and the worker count its workers would inherit."""
+
+    seen = {}
+
+    def __init__(self, target, **options):
+        from qleverlux.settings import WORKER_PROCESSES_ENV
+
+        FakeGranian.seen = dict(options, target=target, env=os.environ.get(WORKER_PROCESSES_ENV))
+
+    def serve(self):
+        pass
+
+
+@pytest.fixture
+def granian(monkeypatch):
+    granian = pytest.importorskip("granian")
+    from qleverlux.settings import WORKER_PROCESSES_ENV
+
+    monkeypatch.setattr(granian, "Granian", FakeGranian)
+    monkeypatch.delenv(WORKER_PROCESSES_ENV, raising=False)
+    yield FakeGranian
+    monkeypatch.delenv(WORKER_PROCESSES_ENV, raising=False)  # serve set it for good
+
+
+def test_the_default_server_is_granian_and_tells_its_workers_how_many_they_are(settings, granian):
+    from qleverlux import server
+
+    server.serve(settings.model_copy(update={"workers": 3, "read_timeout": 7, "mtproto": "https"}))
+    seen = granian.seen
+    assert (seen["target"], seen["interface"], seen["workers"], seen["env"]) == ("qleverlux.app:app", "asgi", 3, "3")
+    assert seen["http1_settings"].header_read_timeout == 7000
+    # TLS by default, with the certificates hypercorn read, and TLS 1.2 clients still let in
+    assert str(seen["ssl_cert"]) == f"files/{settings.cert_name}.pem"
+    assert seen["ssl_protocol_min"] == "tls1.2"
+
+
+def test_granian_serves_plain_http_when_the_middle_tier_is_configured_for_it(settings, granian):
+    from qleverlux import server
+
+    server.serve(settings.model_copy(update={"mtproto": "http"}))
+    assert "ssl_cert" not in granian.seen
+
+
+def test_workers_on_the_command_line_is_the_count_not_a_mode(settings, granian, monkeypatch):
+    from qleverlux import server
+
+    # it once chose hypercorn's workers, and as a setting without its value stopped argparse
+    server.main(["--workers", "5"])
+    assert granian.seen["workers"] == 5
+
+
 def test_run_workers_tells_its_workers_how_many_they_are(settings, monkeypatch):
+    pytest.importorskip("hypercorn")  # optional now that granian is the default
     import hypercorn.run
 
     from qleverlux import server

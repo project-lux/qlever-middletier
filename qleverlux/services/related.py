@@ -89,7 +89,7 @@ class RelatedListService:
                 break
             related = r[0]
             if related is None:
-                print(res)
+                # an empty list is one row of nulls (the aggregate over nothing)
                 continue
             luri = self.uris.outbound(related)
             counts = list(zip(names[2:], [x if x else 0 for x in r][2:]))

@@ -54,6 +54,17 @@ def test_dotenv_settings_are_read_and_still_win_over_the_environment(tmp_path):
     assert got["pghost_env"] == "from-env"
 
 
+def test_a_flag_for_something_else_is_not_read_as_an_abbreviated_setting():
+    # unknown flags are tolerated, so argparse's prefix matching once took
+    # ``--port 5051`` (uvicorn's, granian's) as ``--portal 5051``
+    from qleverlux.settings import load_settings
+
+    s = load_settings(["--port", "5051", "--mtport", "5052"])
+    assert s.portal == ""
+    assert s.mtport == 5052
+    assert s.remaining_args == ["--port", "5051"]
+
+
 # -- PostgreSQL ----------------------------------------------------------------
 
 psycopg = pytest.importorskip("psycopg")

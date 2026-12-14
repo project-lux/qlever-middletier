@@ -19,8 +19,9 @@ pip install -e .                        # plus luxql: git+https://github.com/pro
 pip install -r requirements.txt
 
 python uvicorn-serve.py                 # dev: HTTP on QLMT_MTPORT, single process
-python serve.py                         # hypercorn HTTPS/2 on QLMT_MTPORT (needs files/<cert_name>.pem + -key.pem)
-python workers.py                       # hypercorn multi-process
+python serve.py                         # production: granian, QLMT_WORKERS processes, HTTPS/2 on QLMT_MTPORT
+                                        #   (files/<cert_name>.pem + -key.pem; plain HTTP if QLMT_MTPROTO=http)
+python workers.py                       # the same as serve.py (it was hypercorn's workers)
 python tester.py [scope]                # REPL: type a query string or JSON, prints the generated SPARQL
 python preload.py [--top 5000]          # after each data load: hubs' HAL links into QLMT_HAL_STORE
 python -m pytest tests/ -q              # SPARQL builder conformance tests (W3C + SPARQL 1.1 suites)
@@ -41,8 +42,20 @@ HF_HUB_OFFLINE=1 $PY -m sparql_service --store ../vectors/data/mds/vectors.lmdb 
 $PY -m pytest tests/test_lux_embed.py tests/test_facet_dump.py tests/test_labels.py tests/test_sparql_service.py tests/test_lmdb_vector_store.py -q
 ```
 
-All three servers are three-line shims over `qleverlux/server.py` (`serve_dev` / `serve_https` /
-`run_workers`), which is also runnable as `python -m qleverlux.server [--dev|--workers]`. Connection pools are
+The servers are three-line shims over `qleverlux/server.py` (`serve` / `serve_dev`), which is also
+runnable as `python -m qleverlux.server [--dev|--hypercorn|--hypercorn-workers]`, granian when no mode is
+given. A mode is not a setting, so `--workers 8` there is the worker count. granian replaced hypercorn as the
+default: with four workers and identical golden replays, it served 25-55% more requests a second over
+HTTP/1.1 and 1.5-5 times as many over HTTPS/2, at up to half the CPU per request, and hypercorn dropped
+connections under HTTP/2 that granian did not. hypercorn is no longer in `requirements.txt`; its two modes
+need `pip install hypercorn`, and `QLMT_QUEUE_SIZE` / `QLMT_APP_QUEUE_SIZE` apply only to it.
+`QLMT_READ_TIMEOUT` is granian's header read timeout. Three settings in `serve` are not granian's defaults
+and matter: TLS 1.2 is accepted (granian's default is 1.3 only, which refuses every client on macOS's own TLS
+stack, and anything else hypercorn served), WebSockets are off (no route uses them; one of granian's two
+advisories was in them), and the certificate paths are `Path`s (a `str` fails inside granian). `serve`
+exports the worker count as `run_workers` does, which granian alone would not. It listens on IPv4 only with
+the default `QLMT_MTHOST`, and on macOS `localhost` resolves to `::1` first, so a load tool may need
+`127.0.0.1`. Connection pools are
 opened by the app's lifespan handler, so nothing has to remember to do it. `preload.py` is the same kind of
 shim over `qleverlux/preload.py` (`python -m qleverlux.preload`).
 
@@ -77,7 +90,7 @@ qleverlux/
   enums.py models.py path/query enums, pydantic response models
   errors.py          QLeverError / BadQuery + the handlers that render them
   app.py             MiddleTier (the object graph) + create_app + module-level `app`
-  server.py          serve_dev / serve_https / run_workers
+  server.py          serve (granian) / serve_dev (uvicorn) / serve_https, run_workers (hypercorn)
   api/               one module per group of routes; parameters in, service call out
   services/          what each endpoint does: search, facets, related, records, hal, stats, ai_translate, cms
   clients/           qlever, postgres, lmdb_store, record_cache, ai/ (one module per AI backend)
@@ -110,7 +123,7 @@ which caches successes only: a failure (timeout, QLever error, failed SERVICE) i
 and turned back into an error dict outside it. Caching failures once made a single slow first attempt fail
 that query instantly until evicted. Requests are shed with a 504-ish stub when
 `open_requests` passes the limit, decided per call and outside the cache. `QLMT_MAX_OPEN_REQUESTS` (256) and
-`QLMT_MAX_QLEVER_CONNECTIONS` (20) are for the whole deployment: `run_workers` exports the worker count
+`QLMT_MAX_QLEVER_CONNECTIONS` (20) are for the whole deployment: `serve` (and `run_workers`) exports the worker count
 (`QLEVERLUX_WORKER_PROCESSES`) and each process takes its share (`Settings.per_process`), where each once
 applied both in full. Measured on four workers replaying the golden file, 20 connections in total cost
 nothing against 80 (QLever has 20 threads), but 64 open requests in total shed 5% of requests at 32
@@ -471,7 +484,7 @@ it at `<mt_uri>jsonapi/`, so pointing the front end there is a host change only.
 `node/<type>/<uuid>` — from `QLMT_CMS_PATH/node/<type>.json`, a snapshot taken by `files/snapshot_cms.py`.
 The snapshot drops `links` (the front end never reads them); `data` is otherwise identical to the live CMS.
 Edits on disk take effect without a restart: each request compares the files' mtimes with the last load and
-rereads on any change, which also works per worker under `workers.py` (a reload endpoint would reach only one).
+rereads on any change, which also works per worker under `serve.py` (a reload endpoint would reach only one).
 A file that fails to parse leaves the previous content in service.
 The UUIDs the front end requests are hard-coded in its `src/config/cms.ts`, so a page recreated in Drupal
 needs a fresh snapshot *and* a front-end change. `searchTips` is one of those and is unpublished upstream, so

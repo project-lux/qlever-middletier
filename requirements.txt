@@ -3,7 +3,7 @@ psycopg[binary]
 ujson
 fastapi
 requests
-hypercorn
+granian>=2.8                # the server (serve.py); tested on 2.8.10
 aiohttp
 async_lru
 uvloop
@@ -17,12 +17,16 @@ pydantic_settings
 
 # Floors for dependencies (mostly indirect) with known vulnerabilities below them, from pip-audit.
 # Raise one when a new advisory names it; drop it once what pulls it in requires as much itself.
-h2>=4.4.1                  # PYSEC-2026-3628: duplicate Host headers (hypercorn's HTTP/2, httpx)
+h2>=4.4.1                  # PYSEC-2026-3628: duplicate Host headers (httpx's HTTP/2; hypercorn's, if installed)
 hpack>=4.2.0               # PYSEC-2026-4053: unbounded integer decoding; any HTTP/2 client can burn CPU
 certifi>=2026.10.18        # PYSEC-2026-4320: trusted CAs with compromised keys (all outbound TLS)
 cryptography>=50.0.0       # PYSEC-2026-3552/3553/3554, GHSA-537c-gmf6-5ccf (google-auth, PyJWT)
 multidict>=6.9.1           # PYSEC-2026-4244: unbounded memory (aiohttp)
 pyasn1>=0.6.5              # PYSEC-2026-3455/3456/3457, CVE-2026-119194..119197 (google-auth)
+# granian>=2.8 above is past 2.7.4: PYSEC-2026-2502/2503, a crafted header panics a worker (DoS)
+
+# Optional: hypercorn, for `python -m qleverlux.server --hypercorn[-workers]`, the server before granian.
+# hypercorn
 
 # Optional, one per AI query translation backend (QLMT_AI_TRANSLATE_BACKEND).
 # All three imports are guarded, so install only the one you use.
