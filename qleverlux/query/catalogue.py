@@ -268,7 +268,7 @@ class QueryCatalogue:
         self._compile_related_lists()
 
     def _compile_hal_queries(self):
-        """One count query per HAL relation; a non-zero count emits the link."""
+        """One existence query per HAL relation (``LIMIT 1``); any row emits the link."""
         for entry in self.hal_queries.values():
             self.sparql_hal_queries.setdefault(entry["scope"], {})
             self.hal_related_list_tests.setdefault(entry["scope"], {})
@@ -294,10 +294,10 @@ class QueryCatalogue:
             try:
                 if qscope == MULTI_SCOPE:
                     branches = read_multi_branches(self.json_reader, query)
-                    spq = self.translator.translate_multi_search_count(branches)
+                    spq = self.translator.translate_multi_search_exists(branches)
                 else:
                     parsed = self.json_reader.read(query, qscope)
-                    spq = self.translator.translate_search_count(parsed, qscope)
+                    spq = self.translator.translate_search_exists(parsed, qscope)
             except Exception as e:
                 print(f"Error parsing query for {hal}: {e}\n{query}")
                 continue

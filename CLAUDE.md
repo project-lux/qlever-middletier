@@ -22,6 +22,7 @@ python uvicorn-serve.py                 # dev: HTTP on QLMT_MTPORT, single proce
 python serve.py                         # hypercorn HTTPS/2 on QLMT_MTPORT (needs files/<cert_name>.pem + -key.pem)
 python workers.py                       # hypercorn multi-process
 python tester.py [scope]                # REPL: type a query string or JSON, prints the generated SPARQL
+python preload.py [--top 5000]          # after each data load: hubs' HAL links into QLMT_HAL_STORE
 python -m pytest tests/ -q              # SPARQL builder conformance tests (W3C + SPARQL 1.1 suites)
 ```
 
@@ -42,7 +43,8 @@ $PY -m pytest tests/test_lux_embed.py tests/test_facet_dump.py tests/test_labels
 
 All three servers are three-line shims over `qleverlux/server.py` (`serve_dev` / `serve_https` /
 `run_workers`), which is also runnable as `python -m qleverlux.server [--dev|--workers]`. Connection pools are
-opened by the app's lifespan handler, so nothing has to remember to do it.
+opened by the app's lifespan handler, so nothing has to remember to do it. `preload.py` is the same kind of
+shim over `qleverlux/preload.py` (`python -m qleverlux.preload`).
 
 The tests cover `qleverlux/sparql/` (the query object model), the escaping helpers, the import boundary and the
 vector code; the request path and translator have none, so treat the compiled output as the contract when changing it — see "Verifying a change" below. `tester.py` is the fastest
@@ -101,11 +103,20 @@ reach it with `mt=Depends(get_middletier)` (`api/deps.py`). Importing `qleverlux
 To add an endpoint: a route in `api/`, included from `api/__init__.py`, delegating to a method on a service.
 
 Every SPARQL round-trip goes through `QLeverClient.query` (`clients/qlever.py`), which dispatches to an httpx
-(HTTP/2, default) or aiohttp implementation. Both are wrapped in `@alru_cache(maxsize=500)` keyed on query text,
+(HTTP/2, default) or aiohttp implementation. Either is wrapped in an `alru_cache` keyed on query text, one per
+client and `QLMT_QLEVER_CACHE_SIZE` entries (10,000 per process; it was a decorator fixed at 500, when one
+search and one uncached record's HAL links are over 400 distinct queries),
 which caches successes only: a failure (timeout, QLever error, failed SERVICE) is raised out of the cached call
 and turned back into an error dict outside it. Caching failures once made a single slow first attempt fail
 that query instantly until evicted. Requests are shed with a 504-ish stub when
-`open_requests > max_qlever_requests`, decided per call and outside the cache, unless called with
+`open_requests` passes the limit, decided per call and outside the cache. `QLMT_MAX_OPEN_REQUESTS` (256) and
+`QLMT_MAX_QLEVER_CONNECTIONS` (20) are for the whole deployment: `run_workers` exports the worker count
+(`QLEVERLUX_WORKER_PROCESSES`) and each process takes its share (`Settings.per_process`), where each once
+applied both in full. Measured on four workers replaying the golden file, 20 connections in total cost
+nothing against 80 (QLever has 20 threads), but 64 open requests in total shed 5% of requests at 32
+concurrent and 17% at 64, since a search is two queries and the workers' load is uneven; hence 256, which
+is what four workers at the old 64 allowed. A deployed `.env` that still says 64 needs raising with it.
+A query is not shed when called with
 `sheddable=False`, which nothing uses now: HAL generation once did, so every uncached record pushed 6-25 queries
 past the limit. `open_requests` is decremented in `finally`, because a cancelled request (async-lru cancels a
 shared call once every caller has gone) raises `CancelledError`, which `except Exception` misses, and each miss
@@ -142,7 +153,8 @@ Services call `run_query(client, sparql)` from `errors.py`, which raises `QLever
 handler renders it, so handlers only deal with results that worked. A failure's detail (QLever's message, an
 exception's text) goes to the log, and the client gets a plain message with the same status: QLever's message
 can quote the query and internal addresses. `QLMT_DEBUG_ERRORS=true` adds the detail to the response as
-`detail`, for development. Validation errors (`BadQuery`, 400) are the caller's own and are shown as they are.
+`detail`, for development. `QLMT_LOG_QUERIES=true` prints the SPARQL each search compiles to; it was printed
+always, with every result row, on the event loop. Validation errors (`BadQuery`, 400) are the caller's own and are shown as they are.
 
 ### Query translation
 
@@ -151,7 +163,7 @@ Three layers, outermost first:
 1. **luxql** (external package) — `QueryParser` turns a simple string query into an AST; `JsonReader` validates a
    LUX JSON query against `LuxConfig` and returns a tree of `LuxBoolean` / `LuxRelationship` / `LuxLeaf`.
 2. `qleverlux/query/translator.py` — `SparqlTranslator` walks that tree and emits a query object. Entry
-   points: `translate_search`, `translate_search_count` (wraps in `COUNT(*)`, used for HAL estimates),
+   points: `translate_search`, `translate_search_exists` (the pattern as `SELECT ?uri … LIMIT 1`, for HAL),
    `translate_facet`, `translate_facet_count`, `translate_search_related`. Free-text clauses are delegated to
    `query/text.py`.
 3. `qleverlux/sparql/` (`builder.py` + `terms.py`) — a vendored/modified SPARQL Burger. Objects
@@ -220,8 +232,8 @@ nested `_scope` would not be honoured anyway. It does not need to: every branch 
 query, so `read_multi_branches` (`query/catalogue.py`) reads each one in its own scope and hands the translator
 `[(scope, parsed), ...]`. `translate_multi_search` emits one UNION alternative per branch, each carrying its own
 `?uri a lux:<Scope>` (and portal filter) instead of a shared one, with the clause counter running across
-branches so their per-clause variables cannot collide. `translate_multi_search_count` is the `COUNT(*)` form
-used for HAL.
+branches so their per-clause variables cannot collide. `translate_multi_search_exists` is the
+`LIMIT 1` form used for HAL.
 
 Sorting is optional. There is no `sorts.json` entry for `multi`; instead `SearchService.resolve_sort` looks the
 sort key up in each branch's own scope. If every branch maps it to the *same* predicate the sort is used as-is
@@ -368,8 +380,7 @@ SERVICE <http://127.0.0.1:8081/sparql> {
 Pagination is deliberately coarse: SPARQL is issued at offsets rounded down to multiples of 60, for a 60-row
 window (`LIMIT`; wider only when a page would cross its end), so the alru cache hits across nearby pages, and the
 exact page is sliced out of the window in Python. The total is a separate `COUNT(*)` over the same pattern and
-(`?uri`, `?type`) grouping (`translate_search_total`; HAL's `translate_search_count` counts bare URIs and can
-differ), run alongside the window and shared by every page, sort order and search-estimate. It cannot come from
+(`?uri`, `?type`) grouping (`translate_search_total`; HAL's `translate_search_exists` asks only for one bare URI), run alongside the window and shared by every page, sort order and search-estimate. It cannot come from
 the window: QLever counts the rows after `OFFSET` and, with a `LIMIT`, only the rows it returns. Before the window
 had a `LIMIT`, every page fetched every row from its offset to the end: 40 MB for concepts `broader+` "art", and
 26 s for items `text: "sculpture"` sorted by name, against 1.7 s for the window.
@@ -473,8 +484,12 @@ so runtime work is string substitution:
 
 - `queries/*.json` — ~90 named LUX JSON queries with `URI-HERE` placeholders. Generated from the Node.js middle
   tier's `lib/build-query/` by `files/derive_from_upstream.py`.
-- `config/hal_links.json` — HAL relation → `{queryName, template, scope}`. Each becomes a count query;
-  a non-zero count means the link is emitted on the record.
+- `config/hal_links.json` — HAL relation → `{queryName, template, scope}`. Each becomes an existence query,
+  `SELECT ?uri … LIMIT 1` with no `GROUP BY`; any row means the link is emitted on the record (its `_estimate`
+  is always 1, so a count was never used). It was a `COUNT(*)` over the grouped URIs, which made QLever find
+  every result: on the biggest hubs 4.2 s against 0.9 s for a record's whole set, median 547 against 254 ms
+  over ten hubs, with every query cold. `ASK` timed the same as `LIMIT 1` and needs its own result format, so
+  it is not used.
 - `config/related_list_scopes.json` — for each scope/related-list, `from-to` field-path → result scope. A
   relation naming a term with no QLever predicate is skipped — from both the SPARQL and the JSON side, which
   have to stay in step — and reported once at startup rather than stopping the server; that is a safety net for
@@ -510,12 +525,60 @@ Placeholders used across the templates: `URI-HERE`, `V_TARGET_URI`, `V_FROM_URI`
   from the class in the URL, and the character from the store's own `types` table. The same format decides
   what the record route accepts as an identifier (`normalise_identifier`): a non-UUID on a `uuid` instance is
   a 422.
+  A full record is served without parsing it where it can be: the store is LMDB alone
+  (`RecordCache.serves_bytes`: no PostgreSQL table, no `QLMT_LMDB_JSON_PATH`) and the data URI has the class
+  in it. `_links` is written into the stored text before its closing brace and the URIs are swapped in the
+  bytes (`RecordService._full_record_from_bytes`, `UriRewriter.outbound_bytes`). Parsed, a record was read,
+  written, read and written again on the event loop. So the body keeps the store's own key order, spacing
+  and escaping. Text that cannot be edited safely (`spliceable`: not one non-empty object, a `_links` of its
+  own, or slashes escaped as `\/`, which would hide a URI from the swap) is parsed as before, as are the
+  `name` and `results` profiles, which are then serialized once (`outbound_json_bytes`) rather than twice.
 - HAL links: disk (`hal_cache/*.json`, default) or PostgreSQL `hal_data_cache`, behind `HalCache`. Computing
   them is expensive — one query per candidate relation — so a cache miss is a slow request. A block is cached
   only if every query it needed answered: a probe that timed out or was shed says nothing about the link, so
   that block is served but not kept, and the next request tries again. Caching it once made a moment of
   overload permanent for those records.
-- SPARQL responses: in-process `alru_cache` on `QLeverClient`.
+  A record's relations are asked `QLMT_HAL_CONCURRENCY` (4) at a time, not one after another; a related
+  list keeps its turn for all its ordered probes, which still stop at the first hit. Each turn is an open
+  request, so keep it well under a process's share of `QLMT_MAX_OPEN_REQUESTS`.
+  With `QLMT_HAL_STORE` set, neither is used: `clients/hal_store.py` keeps, in one LMDB that the worker
+  processes share, *which* relations each record has links for, a bit a relation (14 bytes a record against
+  a 1.7 KB JSON file taking 4.6 KB on disk: for LUX's 44 million records, a few GB against some 200 GB and
+  as many files in one directory, each written in place where another worker could read half of it). The
+  hrefs follow from the relation, the URI and the catalogue (`HalService._link`). New bitmaps wait in memory,
+  where that process still reads them, and are committed together every second or every 256 on a thread, so
+  the event loop never waits for LMDB's writer lock; a crash loses only what waited. The store carries a
+  generation - QLever's index statistics (`QLeverClient.index_identity`), the compiled HAL queries and probes,
+  the vector store's metadata - and empties itself when that differs, so a data load or a config change
+  needs no manual wipe. The deployment's own URI is not part of it (a related list's link template carries
+  `mt_uri`, and is left out), since hrefs are built when served: it once was, so serving the same instance
+  at another host, port or scheme emptied the store. Until QLever has said what index it holds, nothing is read from it or kept. It must
+  be on a local disk (LMDB's locks do not work over NFS).
+  `python -m qleverlux.preload [--top 5000]` computes the most linked-to records' links into that store
+  after a data load: hubs (concepts like "Books", places like "United States") cost about five times a
+  random record (270 against 45 ms), and on first view they are the records most likely to be asked for.
+  One query ranks every object in the index by incoming links (10 s; filtering it to record URIs in SPARQL
+  timed out at 60 s, so literals and vocabulary are dropped in Python). It runs alone, so it runs flat out:
+  8 records at once (32 queries in flight) kept 12 of QLever's cores busy and did the top 5,000 in 180 s;
+  more in flight was slower. A second run skips what is stored (11 s). Run it from the instance directory
+  with the server's configuration: a store computed from another index, HAL config or vector store would be
+  emptied, so the script refuses one that holds links unless given `--replace`. A finished run records itself
+  in the store (`HalStore.mark_preloaded`), and the record goes when the store is emptied, so a data load or
+  HAL config change needs the preload again. The middle tier checks it as the last thing it does at startup
+  (`MiddleTier.check_preload`): a `WARNING` banner if it has not run for the index being served, a one-line
+  summary if it has, and nothing without a HAL store.
+  A "more like this" relation (a HAL query that is only `similarRecords` of the record itself; four in the
+  LUX instance's config) is not asked of QLever when `QLMT_VECTOR_STORE` names the vector store: it has
+  results exactly when the record has a vector, which `clients/vector_index.py` reads from the store's
+  `{scope}.iri_to_id` table with `lmdb` alone (it must not import `qleverlux.vectors`). Through QLever each
+  was a top-100 similarity search just to be counted, 45-125 ms and 58% of the time of building a record's
+  links. The path is as the middle tier sees it, so this only works where it can read the file; without it,
+  or with a cosine cutoff set (a record with a vector may then have no neighbours), QLever is asked. Either
+  way a record with no vector is a definite "no link": the sidecar's 400 for such a seed (`NO_VECTOR`) once
+  read as a failed probe, so those records' links were never cached (12 of 50 agents sampled).
+- SPARQL responses: in-process `alru_cache` on `QLeverClient`, `QLMT_QLEVER_CACHE_SIZE` entries per process.
+  Workers do not share it; what they share is QLever's own result cache behind it and, in production, the
+  Varnish cache in front.
 
 ### URI rewriting
 
@@ -615,6 +678,19 @@ print(cat.translator.translate_search(cat.json_reader.read(jq, "item"), scope="i
 For the request path, `create_app(middletier=mt)` takes a `MiddleTier` whose `qlever` attribute you have
 replaced with a stub, so every route can be exercised through `fastapi.testclient.TestClient` with no QLever,
 PostgreSQL or network.
+
+For a change that must leave every response as it was (the record path, caching, load shedding), record a
+running instance and replay against the changed one: `files/golden_responses.py record|check <url> <file>`,
+or `QLMT_GOLDEN_URL=… QLMT_GOLDEN_FILE=… python -m pytest tests/test_golden_responses.py`. It asks a fixed
+spread over every route (never `ai-translate`), then follows the data: records from search results and a
+random LMDB sample (full, twice, and both profiles) and a sample of the links in their `_links`. Bodies are
+compared as parsed JSON, plus status and caching headers; `_timing` is ignored and the deployment's URI is a
+placeholder, so the port may differ. Record with an empty HAL cache directory and check with it both empty
+and filled, and with `--concurrency`. `check --timings FILE` also saves the time each kind of request took, to compare
+versions: restart the middle tier and clear QLever's cache (`?cmd=clear-cache`) before each run.
+Keep `similar` out of an `AND` in its fixed queries: as `vec:mode
+"constrained"` it is a 504 or a 200 depending on what QLever's cache holds. The golden file belongs with the
+instance whose index and record store it was taken from, not in this repo.
 
 ## Notes
 

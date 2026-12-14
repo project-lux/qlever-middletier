@@ -94,8 +94,8 @@ class LmdbCache:
             raise ValueError(f"No key character for record class {record_class}")
         return n.to_bytes(4, "big") + code
 
-    def get(self, identifier, record_class=None):
-        """Return the decoded record, or None if absent."""
+    def get_bytes(self, identifier, record_class=None):
+        """The stored value decompressed and not parsed: the JSON text, or None if absent."""
         if self.env is None:
             return None
         try:
@@ -106,7 +106,14 @@ class LmdbCache:
             value = txn.get(key=key, db=self.db)
             if not value:
                 return None
-            js = json.loads(zlib.decompress(value).decode())
-            if self.settings.lmdb_json_path:
-                js = js[self.settings.lmdb_json_path]
-            return js
+            return zlib.decompress(value)
+
+    def get(self, identifier, record_class=None):
+        """Return the decoded record, or None if absent."""
+        raw = self.get_bytes(identifier, record_class)
+        if raw is None:
+            return None
+        js = json.loads(raw.decode())
+        if self.settings.lmdb_json_path:
+            js = js[self.settings.lmdb_json_path]
+        return js

@@ -33,6 +33,17 @@ class RecordCache:
         await self.postgres.aclose()
         self.lmdb.close()
 
+    @property
+    def serves_bytes(self) -> bool:
+        """Whether a record is exactly one LMDB value, so ``fetch_bytes`` can stand in for
+        ``fetch``: no PostgreSQL table to consult first, and no wrapper to take it out of."""
+        return self.lmdb.enabled and not self.postgres.enabled and not self.settings.lmdb_json_path
+
+    def fetch_bytes(self, identifier, record_class=None):
+        """The record's JSON text as stored, or None if it is not cached. Only where
+        ``serves_bytes``; it carries no HAL links, which then come from ``HalCache``."""
+        return self.lmdb.get_bytes(identifier, record_class)
+
     async def fetch(self, identifier, record_class=None):
         """Return ``[record, hal_links]``, or None if the record is not cached.
 

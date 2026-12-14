@@ -160,7 +160,8 @@ class SearchService:
             print(f"Error translating search: {e}")
             return None, None
         txt = spq.get_text()
-        print(txt)
+        if self.settings.log_queries:
+            print(txt)
         return txt, total.get_text()
 
     async def count(self, sparql):
@@ -227,7 +228,6 @@ class SearchService:
 
         start = offset % OFFSET_GRANULARITY
         for r in res["results"][start : start + pageLength]:
-            print(r)
             # r[1] is the record's la: class, e.g. https://linked.art/ns/terms/Person
             la_type = r[1].rsplit("/", 1)[-1]
             js["orderedItems"].append(

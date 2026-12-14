@@ -7,12 +7,13 @@ see ``await client.query(text)`` and never learn which one is in use.
 Two behaviours worth knowing about:
 
 * Every successful query is memoized with ``alru_cache`` keyed on the query
-  text (and the result format asked for). This is why pagination is issued at offsets rounded down to a multiple
+  text (and the result format asked for), QLMT_QLEVER_CACHE_SIZE of them per process. This is why pagination is issued at offsets rounded down to a multiple
   of 60 - nearby pages then share a cache entry and the exact page is sliced
   out in Python. Failures (timeouts, QLever errors, shed requests) are never
   cached: one slow first attempt must not fail that query until it is evicted.
 * Requests are shed once more than ``max_qlever_requests`` are in flight,
-  returning a 504-ish stub rather than queueing. ``sheddable=False`` exempts a
+  returning a 504-ish stub rather than queueing. That limit and the connection
+  pool's are for the whole deployment: a worker process takes its share. ``sheddable=False`` exempts a
   call; nothing in the middle tier uses it now (HAL generation once did, and
   so bypassed the limit for every uncached record).
 """
@@ -194,18 +195,25 @@ class QLeverClient:
         self.settings = settings
         self.endpoint = settings.sparql_endpoint
         self.use_httpx = settings.use_httpx
-        self.max_open = settings.max_qlever_requests
+        # the limits are the deployment's; this process's share of them under run_workers
+        self.max_open = settings.per_process(settings.max_qlever_requests)
+        self.max_connections = settings.per_process(settings.max_qlever_connections)
         self.open_requests = 0
         self.client = None
+        # One cache per client, sized from the settings: as a decorator on the methods it was
+        # fixed at 500 entries when the class was defined.
+        fetch = self._query_httpx if self.use_httpx else self._query_aiohttp
+        self._fetch = alru_cache(maxsize=settings.qlever_cache_size)(fetch)
 
     def connect(self):
         """Open the connection pool. Must run inside the event loop."""
         if self.client is not None:
             return
         settings = self.settings
-        print(f"Connecting to QLever: {self.endpoint}")
+        print(f"Connecting to QLever: {self.endpoint} (this process: {self.max_connections} connections, "
+              f"shedding past {self.max_open} open requests)")
         if self.use_httpx:
-            limits = httpx.Limits(max_connections=settings.max_qlever_connections)
+            limits = httpx.Limits(max_connections=self.max_connections)
             timeout = httpx.Timeout(
                 settings.qlever_timeout,
                 connect=2,
@@ -231,6 +239,21 @@ class QLeverClient:
             await self.client.close()
         self.client = None
 
+    async def index_identity(self) -> dict:
+        """What tells one loaded index from another: QLever's counts of what it holds and the
+        code that built it. Raises if QLever does not say; for caches computed from the index."""
+        if self.client is None:
+            self.connect()
+        if self.use_httpx:
+            stats = (await self.client.get(self.endpoint, params={"cmd": "stats"})).json()
+        else:
+            async with self.client.get(self.endpoint, params={"cmd": "stats"}) as response:
+                stats = json.loads(await response.text())
+        identity = {k: stats[k] for k in sorted(stats) if k == "git-hash-index" or k.startswith("num-")}
+        if "num-triples-normal" not in identity:
+            raise ValueError(f"QLever's stats do not describe an index: {str(stats)[:200]}")
+        return identity
+
     def query(self, q, sheddable=True, fmt=JSON):
         """Run a SPARQL query. Returns a coroutine; successful results are cached (per format).
 
@@ -244,9 +267,8 @@ class QLeverClient:
         # under load must not keep answering "Too many open requests".
         if sheddable and self.open_requests > self.max_open:
             return dict(SHED_RESPONSE)
-        fetch = self._query_httpx if self.use_httpx else self._query_aiohttp
         try:
-            return await fetch(q, fmt)
+            return await self._fetch(q, fmt)
         except _QueryFailed as failed:
             return failed.result
 
@@ -283,7 +305,6 @@ class QLeverClient:
     # handler) raises CancelledError, which ``except Exception`` does not see. Missed, each one
     # left the count a step higher until every sheddable query was shed.
 
-    @alru_cache(maxsize=500)
     async def _query_aiohttp(self, q, fmt=JSON):
         response = None
         self.open_requests += 1
@@ -300,7 +321,6 @@ class QLeverClient:
             self.open_requests -= 1
         return self._checked(results)
 
-    @alru_cache(maxsize=500)
     async def _query_httpx(self, q, fmt=JSON):
         response = None
         self.open_requests += 1

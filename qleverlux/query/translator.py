@@ -428,7 +428,7 @@ class SparqlTranslator:
 
         A search page asks for one window of rows with ``LIMIT``, which leaves
         QLever counting only that window, so its total comes from here. Unlike
-        ``translate_search_count`` (HAL), it keeps the class filter and the
+        ``translate_search_exists`` (HAL), it keeps the class filter and the
         per-class grouping, so it agrees with the list even for a record with
         two Linked Art classes in scope, or none.
         """
@@ -462,58 +462,44 @@ class SparqlTranslator:
         inner.add_group_by(GroupBy(["?uri", "?type"]))
         return self._count_of(inner)
 
-    def translate_multi_search_count(self, branches):
-        """``COUNT(*)`` over a multi-scope search, for HAL estimates."""
+    def translate_multi_search_exists(self, branches):
+        """``translate_search_exists`` for a multi-scope search."""
+        self.counter = 0
+        self.scored = []
+        self.vector_scored = []
+        self.calculate_scores = True
+        return self._first_match(self._multi_where(branches, with_type=False))
+
+    def translate_search_exists(self, query, scope=None):
+        """Whether a query has any result: its pattern asked for one ``?uri``, for HAL.
+
+        A HAL link is emitted when its query has results, and that is all it is used
+        for (``_estimate`` is always 1). It was a ``COUNT(*)`` over the grouped URIs,
+        which made QLever find and count every one: for a hub record ("items", 14.8
+        million works) 449 ms against 87 ms for the first row, and a few thousand
+        results 61-94 ms against 2-3 ms. No ``GROUP BY``, which would also need them all.
+        """
         self.counter = 0
         self.scored = []
         self.vector_scored = []
         self.calculate_scores = True
 
-        inner = SelectQuery()
-        inner.add_variables(["?uri"])
-        inner.set_where_pattern(self._multi_where(branches, with_type=False))
-        inner.add_group_by(GroupBy(["?uri"]))
-
-        top = SelectQuery()
-        for pfx, uri in self.prefixes.items():
-            top.add_prefix(Prefix(pfx, uri))
-        top.add_variables(["(COUNT(*) AS ?count)"])
-        topwhere = Pattern()
-        topwhere.add_nested_select_query(inner)
-        top.set_where_pattern(topwhere)
-        return top
-
-    def translate_search_count(self, query, scope=None):
-        # Implement translation logic here
-        self.counter = 0
-        self.calculate_scores = True
-
-        sparql = SelectQuery()
-        sparql.add_variables(["?uri"])
         where = Pattern()
         if scope is not None and scope != "any":
-            t = Triple("?uri", "a", f"lux:{scope.title()}")
-            where.add_triples([t])
+            where.add_triples([Triple("?uri", "a", f"lux:{scope.title()}")])
         if self.portal is not None:
-            t = Triple("?uri", "lux:source", f"lux:{self.portal}")
-            where.add_triples([t])
-
+            where.add_triples([Triple("?uri", "lux:source", f"lux:{self.portal}")])
         query.var = "?uri"
         self.translate_query(query, where)
-        sparql.add_group_by(GroupBy(["?uri"]))
-        sparql.set_where_pattern(where)
+        return self._first_match(where)
 
-        # Now wrap in a COUNT(*)
-
-        top = SelectQuery()
+    def _first_match(self, where):
+        sparql = SelectQuery(limit=1)
         for pfx, uri in self.prefixes.items():
-            top.add_prefix(Prefix(pfx, uri))
-        top.add_variables(["(COUNT(*) AS ?count)"])
-        topwhere = Pattern()
-        topwhere.add_nested_select_query(sparql)
-        top.set_where_pattern(topwhere)
-
-        return top
+            sparql.add_prefix(Prefix(pfx, uri))
+        sparql.add_variables(["?uri"])
+        sparql.set_where_pattern(where)
+        return sparql
 
     def translate_search_related(self, query, scope=None):
         self.counter = 0

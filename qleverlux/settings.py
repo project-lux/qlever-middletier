@@ -70,6 +70,11 @@ NO_CLI = frozenset(
 #: Flags whose spelling does not follow from the field name.
 CLI_ALIASES = {"use_pg_hal_cache": "--use-postgres-hal-cache"}
 
+#: Set by ``server.run_workers`` to the number of worker processes, for those workers to read:
+#: each loads its own settings and has no other way to know it is one of several. Not a QLMT_
+#: setting: a process must not be told it is a worker by a .env.
+WORKER_PROCESSES_ENV = "QLEVERLUX_WORKER_PROCESSES"
+
 
 class Settings(BaseSettings):
     """Every knob the middle tier has. Pure data - no I/O beyond reading env."""
@@ -122,8 +127,15 @@ class Settings(BaseSettings):
     qlport: int = 7010
     qlpath: str = "sparql"
     qlever_timeout: int = 30
+    #: Both limits are for the whole deployment: under run_workers each process takes its share
+    #: (``per_process``). They were per process, so four workers opened 80 connections to a
+    #: QLever with 20 threads. 256 open requests is what four workers at the old 64 each allowed:
+    #: one search is two queries, and 64 between four workers shed 5% of requests at 32 concurrent.
     max_qlever_connections: int = 20
-    max_qlever_requests: int = Field(default=64, alias="QLMT_MAX_OPEN_REQUESTS")
+    max_qlever_requests: int = Field(default=256, alias="QLMT_MAX_OPEN_REQUESTS")
+    #: Successful SPARQL results kept, per process; 0 keeps none. It was fixed at 500, when one
+    #: search and one uncached record's HAL links are over 400 distinct queries.
+    qlever_cache_size: int = Field(default=10000, ge=0)
     use_httpx: Bool = Field(default=True, alias="QLMT_USEHTTPX")
 
     # -- where the middle tier listens
@@ -137,6 +149,9 @@ class Settings(BaseSettings):
     #: a client gets a plain message and the detail goes to the log: QLever's message can quote
     #: the whole query and internal addresses (the vector sidecar's, a SERVICE's).
     debug_errors: Bool = False
+    #: Print the SPARQL each search compiles to. It was printed always, with every result row
+    #: after it: a few thousand characters of blocking stdout per search, on the event loop.
+    log_queries: Bool = False
 
     # -- URI rewriting: data URIs in, this deployment's URIs out
     data_uri: str = Field(
@@ -180,6 +195,9 @@ class Settings(BaseSettings):
     #: sidecar through SERVICE. The URL is the one QLever
     #: calls, so loopback means QLever's host. Empty disables the term.
     vector_service: str = ""
+    #: The vector store's path as this process sees it, to decide "more like this" HAL links by
+    #: whether the record has a vector, without a similarity search. Empty asks QLever.
+    vector_store: str = ""
     #: Results per `similar` / `similarRecords` clause at the top of the query (not under a
     #: relationship; booleans do not count), so also the most a similar search returns.
     vector_top_k: int = 100
@@ -205,6 +223,13 @@ class Settings(BaseSettings):
         default=False, alias="QLMT_USE_POSTGRES_HAL_CACHE"
     )
     use_disk_hal_cache: Bool = True
+    #: An LMDB directory holding which links each record has, as bitmaps (clients/hal_store.py);
+    #: used instead of the disk and PostgreSQL HAL caches when set. On a local disk.
+    hal_store: str = ""
+    #: Relations of one record asked of QLever at once when its links are computed; 1 is one
+    #: after another, as it was. Each takes an open request, so keep it well under the share of
+    #: QLMT_MAX_OPEN_REQUESTS a process has.
+    hal_concurrency: int = Field(default=4, ge=1)
 
     # -- AI query translation
     ai_translate_enabled: Bool = Field(default=True, alias="QLMT_AI_TRANSLATE")
@@ -283,6 +308,19 @@ class Settings(BaseSettings):
 
     # -- reporting --------------------------------------------------------
 
+    @property
+    def worker_processes(self) -> int:
+        """How many processes are serving this configuration: QLMT_WORKERS under
+        ``run_workers``, which says so in the environment its workers inherit, otherwise 1."""
+        try:
+            return max(1, int(os.environ.get(WORKER_PROCESSES_ENV, "1")))
+        except ValueError:
+            return 1
+
+    def per_process(self, limit: int) -> int:
+        """This process's share of a limit that is for the whole deployment, at least 1."""
+        return max(1, limit // self.worker_processes)
+
     def print_config(self):
         print("---- Middletier Configuration ----")
         print()
@@ -293,6 +331,7 @@ class Settings(BaseSettings):
         print()
         print(f"Postgres HAL:   {self.use_pg_hal_cache}")
         print(f"Disk HAL:       {self.use_disk_hal_cache}")
+        print(f"HAL store:      {self.hal_store or '-'}")
         print(f"Internal URI:   {self.data_uri}")
         print(f"External URI:   {self.mt_uri}")
         print(f"Record path:    {self.record_path}")
@@ -303,8 +342,10 @@ class Settings(BaseSettings):
         print(f"Read timeout:   {self.read_timeout}")
         print(f"SPARQL timeout: {self.qlever_timeout}")
         print(f"Workers:        {self.workers}")
-        print(f"Max QLever conns:{self.max_qlever_connections}")
-        print(f"Max QLever reqs: {self.max_qlever_requests}")
+        share = f" ({self.worker_processes} processes sharing them)" if self.worker_processes > 1 else ""
+        print(f"Max QLever conns:{self.max_qlever_connections}{share}")
+        print(f"Max QLever reqs: {self.max_qlever_requests}{share}")
+        print(f"QLever cache:    {self.qlever_cache_size} results per process")
         if self.portal:
             print(f"Portal:         {self.portal}")
         print()

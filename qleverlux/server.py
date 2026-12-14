@@ -13,10 +13,11 @@ these has to remember to do it.
 from __future__ import annotations
 
 import asyncio
+import os
 
 import uvloop
 
-from qleverlux.settings import load_settings
+from qleverlux.settings import WORKER_PROCESSES_ENV, load_settings
 
 
 def _hypercorn_config(settings, *, tls=True, workers=None):
@@ -89,6 +90,8 @@ def run_workers(settings=None):
     from hypercorn.run import run as hypercorn_run
 
     settings = settings if settings is not None else load_settings()
+    # inherited by the workers, which each take that share of the QLever limits
+    os.environ[WORKER_PROCESSES_ENV] = str(max(1, settings.workers))
     uvloop.install()
     print(f"Starting hypercorn with {settings.workers} workers...")
     hypercorn_run(_hypercorn_config(settings, workers=settings.workers))
