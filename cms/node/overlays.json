@@ -1,0 +1,186 @@
+[
+  {
+    "type": "node--overlays",
+    "id": "76db9289-5023-421a-9f22-f3057d0f87cc",
+    "attributes": {
+      "drupal_internal__nid": 267,
+      "drupal_internal__vid": 538,
+      "status": true,
+      "title": "People and Groups description",
+      "body": "Records representing individuals and organizations that match your search.",
+      "field_overlay_type": "1"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "8b91c313-4195-42f6-8073-aecd0189da47",
+          "meta": {
+            "drupal_internal__target_id": "overlays"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--overlays",
+    "id": "a3f82f9d-441a-43b7-b29d-ca267d2cdb08",
+    "attributes": {
+      "drupal_internal__nid": 268,
+      "drupal_internal__vid": 539,
+      "status": true,
+      "title": "Places decription",
+      "body": "Records representing places that match your search.",
+      "field_overlay_type": "1"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "8b91c313-4195-42f6-8073-aecd0189da47",
+          "meta": {
+            "drupal_internal__target_id": "overlays"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--overlays",
+    "id": "7498936d-708d-4f69-b14b-58e6256615df",
+    "attributes": {
+      "drupal_internal__nid": 269,
+      "drupal_internal__vid": 541,
+      "status": true,
+      "title": "Concepts description",
+      "body": "<p>Records representing broad ideas and categories that match your search.</p>",
+      "field_overlay_type": "1"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "8b91c313-4195-42f6-8073-aecd0189da47",
+          "meta": {
+            "drupal_internal__target_id": "overlays"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--overlays",
+    "id": "55538b06-19eb-4826-9e7d-bd65cf520277",
+    "attributes": {
+      "drupal_internal__nid": 265,
+      "drupal_internal__vid": 789,
+      "status": true,
+      "title": "Objects Description",
+      "body": "Records representing all physical or digital objects that match your search.",
+      "field_overlay_type": "1"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "8b91c313-4195-42f6-8073-aecd0189da47",
+          "meta": {
+            "drupal_internal__target_id": "overlays"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--overlays",
+    "id": "427b2feb-ffe9-4a12-9624-d45f9356b5e0",
+    "attributes": {
+      "drupal_internal__nid": 341,
+      "drupal_internal__vid": 1078,
+      "status": true,
+      "title": "Object Works Help",
+      "body": "<div><h5>Objects</h5><p>Objects results include information about the characteristics of the physical or digital object. Specimens, art objects, and individual copies of library materials will appear as objects. For example, the Object record for the Yale Art Gallery's painting by John Trumbull called The Declaration of Independence, July 4, 1776 includes the digital image, details information about the object, a link to the record in the Gallery catalog and more. It does not list all the subject headings and people depicted. In the Objects tab, Library objects can be filtered by Item Type (books, archival items, etc.), Collection, or Campus Division.</p></div><div><h5>Works</h5><p>Works records describe the content of an artwork or contain the full bibliographic description of content of a textual item. Texts, archival materials, and visual content are found under Works. Items such as prints, archives, reference materials, and other rare books and manuscripts will have more detailed records under Works. Use the Works tab to explore a rich set of facets and filters about the visual and textual works represented in LUX. Remember, this tab is describing content, not objects, so call numbers, accession numbers, and location information will NOT appear on a Works record.</p></div><div><p>Objects and Works also have completely different options for filtering via facets in refine.</p></div>",
+      "field_overlay_type": "1"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "8b91c313-4195-42f6-8073-aecd0189da47",
+          "meta": {
+            "drupal_internal__target_id": "overlays"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--overlays",
+    "id": "2fd03ca8-626d-44df-893a-3a94a4941612",
+    "attributes": {
+      "drupal_internal__nid": 342,
+      "drupal_internal__vid": 1082,
+      "status": true,
+      "title": "Collections Description",
+      "body": "<p><span>Records representing archival and departmental collections, as well as exhibition sets and other collections of items. &nbsp;</span></p>",
+      "field_overlay_type": "1"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "8b91c313-4195-42f6-8073-aecd0189da47",
+          "meta": {
+            "drupal_internal__target_id": "overlays"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--overlays",
+    "id": "bb17aee7-9ea4-4b6b-98ab-2aa42c18eb42",
+    "attributes": {
+      "drupal_internal__nid": 266,
+      "drupal_internal__vid": 1083,
+      "status": true,
+      "title": "Works description",
+      "body": "<p>Records representing intellectual content that match your search. Visual content and bibliographic description will be found here.</p>",
+      "field_overlay_type": "1"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "8b91c313-4195-42f6-8073-aecd0189da47",
+          "meta": {
+            "drupal_internal__target_id": "overlays"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--overlays",
+    "id": "2ae8cde4-1218-412f-9eb3-b58c328da20c",
+    "attributes": {
+      "drupal_internal__nid": 270,
+      "drupal_internal__vid": 1111,
+      "status": true,
+      "title": "Events description",
+      "body": "<p><span>Records representing collection-related activities, such as exhibitions, time periods and other related events.</span></p>",
+      "field_overlay_type": "1"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "8b91c313-4195-42f6-8073-aecd0189da47",
+          "meta": {
+            "drupal_internal__target_id": "overlays"
+          }
+        }
+      }
+    }
+  }
+]

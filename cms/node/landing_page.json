@@ -1,0 +1,37 @@
+[
+  {
+    "type": "node--landing_page",
+    "id": "4bde88cd-2f11-4b64-97fb-20ce60855257",
+    "attributes": {
+      "drupal_internal__nid": 7,
+      "drupal_internal__vid": 1876,
+      "status": true,
+      "title": "LUX Landing Page Content",
+      "field_footer_blocks": [
+        "<h2>Open Access</h2><p>Access to cultural heritage is essential to the advancement of society. Yale carries out its mission to improve the world through research, scholarship, education, preservation, and practice, facilitated through the free exchange of ideas in an ethical, interdependent, and diverse community. In service of this mission, LUX facilitates and promotes open access to Yale’s data and digitized resources whenever possible. <a href=\"/content/open-access\">Learn more about open access at Yale</a></p>",
+        "<h2>Interoperability</h2><p>Yale University has adopted international standards to facilitate reuse of its cultural heritage data and content. Images are available via the International Image Interoperability Framework (<a href=\"https://iiif.io/ \">IIIF</a>) for seamlessly gathering, presenting, and annotating content from collections at Yale and around the globe. Data is provided as Linked Open Data, using the <a href=\"https://linked.art\">Linked Art</a> specification, and connects to other institutions' knowledge where possible.</p>",
+        "<h2>Bias in Collections</h2><p>LUX exposes longstanding and deep bias within our acquisition activities, collection systems, and descriptive practices. Some content, and the description of that content, is outmoded, racist, and culturally insensitive. Yale’s cultural heritage institutions commit to identifying and addressing these issues, and also to being transparent about documenting such processes.</p><p>We actively welcome feedback and insight on items and descriptions represented in LUX. <a href=\"https://yaleuniversity.tfaforms.net/99?tfa_301=barc.landing.page\">Access our feedback form</a>.&nbsp;</p>"
+      ],
+      "field_more_about_lux": "<h2>More About LUX</h2><h3>Yale's Cultural Heritage IT Collaboration</h3><p><span>LUX Provides access to millions of records for Objects, People, Places, Concepts and Events represented in Yale's rich cultural heritage collections. &nbsp;</span></p><ul><li><a href=\"/view/group/d07b9b86-0a1e-4026-aa4c-8ecba8bbd9c9\"><span>Yale University Library</span></a></li><li><a href=\"/view/group/0e8bc04a-6538-4792-b82a-9e0751857e7d\"><span>Yale Center for British Art</span></a></li><li><a href=\"/view/group/0a5ed086-396b-4cc2-8120-fdc3f8953ce2\"><span>Yale Peabody Museum</span></a></li><li><a href=\"/view/group/41310ca5-8137-45fe-ac2c-a6a04e2235f1\"><span>Yale University Art Gallery</span></a></li><li><a href=\"/view/group/fd4c79eb-588c-4b47-9f81-0c217fdd2746\"><span>Paul Mellon Centre (UK)</span></a></li><li><a href=\"https://lux.collections.yale.edu/view/group/b03fe2c1-df68-4216-9e2e-85baa1d8f766\"><span>Morris Steinert Collection of Musical Instruments</span></a></li><li><a href=\"/view/group/6e15bc74-fc7c-425f-9ae0-0123c1adf405\"><span>Lens Media Lab</span></a></li><li><a href=\"/view/group/df7794f9-0254-4c12-bd30-04ea9836ec88\"><span>Campus Art Collection</span></a></li><li><a href=\"/view/group/13a31506-6070-4c15-99cd-fcb5ce75ea1b\"><span>Elizabethan Club of Yale University</span></a></li></ul>",
+      "field_what_is_lu": {
+        "value": "<h2>What Is LUX</h2>\r\n\r\n<h3>Yale's Cultural Heritage IT Collaboration</h3>\r\n\r\n<p>LUX is a transformative new platform that provides access to millions of records for the material culture of the arts, sciences, and humanities—objects, people, places, concepts, and events—represented in Yale’s rich cultural heritage collections. Find and connect with the cultural heritage collections across Yale’s museums, archives, and libraries in new ways and all in one place.</p>\r\n",
+        "format": "basic_html",
+        "processed": "<h2>What Is LUX</h2>\n\n<h3>Yale's Cultural Heritage IT Collaboration</h3>\n\n<p>LUX is a transformative new platform that provides access to millions of records for the material culture of the arts, sciences, and humanities—objects, people, places, concepts, and events—represented in Yale’s rich cultural heritage collections. Find and connect with the cultural heritage collections across Yale’s museums, archives, and libraries in new ways and all in one place.</p>"
+      }
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "e702423d-0572-4d72-8f62-71ff8daa241a",
+          "meta": {
+            "drupal_internal__target_id": "landing_page"
+          }
+        }
+      },
+      "field_hero_image": {
+        "data": []
+      }
+    }
+  }
+]

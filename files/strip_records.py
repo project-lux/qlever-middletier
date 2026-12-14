@@ -5,7 +5,7 @@ Agent, place, concept, event and set cards never read object or work records: wh
 works say about an agent arrives through the Stage 1 facets, extracted from QLever. So for those
 builds the ~60M object and work records are dead weight.
 
-    python strip_records.py /path/to/records.lmdb /path/to/records-no-objects.lmdb
+    python tools/strip_records.py /path/to/records.lmdb /path/to/records-no-objects.lmdb
 
 Reads either record layout lux_embed reads (sub-DB ``data``): the middle tier's datacache
 (``{"json": record, ...}``) or a distribution store (the bare record), values zlib JSON. Keys and

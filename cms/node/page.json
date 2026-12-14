@@ -1,0 +1,416 @@
+[
+  {
+    "type": "node--page",
+    "id": "3856e3d8-4b48-4aff-ad11-637d6ca6d670",
+    "attributes": {
+      "drupal_internal__nid": 43,
+      "drupal_internal__vid": 180,
+      "status": true,
+      "title": "Bias Awareness",
+      "body": "<p>LUX exposes long-standing and deep bias within our acquisition activities, collection systems, and descriptive practices. Some content, and the description of that content, is outmoded, racist, and culturally insensitive. Yale’s cultural heritage institutions commit to identifying and addressing these issues, and also to being transparent about documenting such processes. Individually and collectively, the institutions seek to treat users with respect, ensuring dignity is extended to all those who created, or are represented in, Yale’s collections. This includes many groups who historically have been marginalized and systemically silenced, whose perspectives, expertise, and authority will contribute to the direction of LUX’s future.</p>\n\n<p>To report issues to the LUX team and find out more about reparative description at Yale, visit [LINK].</p>",
+      "field_page_type": null
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "1516d67b-1026-4dcf-a5b7-bbd44a153519",
+          "meta": {
+            "drupal_internal__target_id": "page"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--page",
+    "id": "e4cbcaa1-eb68-4492-aff6-2bfbf46693d8",
+    "attributes": {
+      "drupal_internal__nid": 72,
+      "drupal_internal__vid": 187,
+      "status": true,
+      "title": "Yale University Policy: Open Access to Digital Representations of Works in the Public Domain from Museum, Library, and Archive Collections (2011)",
+      "body": "<p><strong>General Principle</strong></p>\n\n<p>The preservation, transmission, and advancement of knowledge in the digital age are promoted by the creative use and reuse of digitized content for research, teaching, learning, and creative activities. The goal of digitization is to enhance access to the collections in Yale’s museums, archives, and libraries for students, faculty, and the world. To this end, Yale will make digital copies of unrestricted public domain collections available for use without limitations through the University’s electronic interfaces.</p>\n\n<p><strong>Copyright</strong></p>\n\n<p>Yale University fully supports the protection of intellectual property and is committed to complying with and strictly adhering to all applicable copyright law.</p>\n\n<p><strong>Privacy</strong></p>\n\n<p>Yale University respects the right to privacy of individuals and groups and is committed to complying with and strictly adhering to all applicable legal requirements in protecting that privacy.</p>\n\n<p><strong>Donor Restrictions</strong></p>\n\n<p>Yale University is committed to strictly adhering to provisions embodied in agreements with donors of collections.</p>\n\n<p><strong>Other Restrictions</strong></p>\n\n<p>Yale University is sensitive to social and religious customs and requirements that may limit access to some works in its collections, and may, in its own discretion, restrict access accordingly.</p>\n\n<p><strong>Yale Marks and Yale Name</strong></p>\n\n<p>The use of the Yale name or trademarks for any purpose — other than standard source citation (see&nbsp;Acknowledgment&nbsp;below) — requires Yale’s prior approval.</p>\n\n<p><strong>Acknowledgment</strong></p>\n\n<p>Users are asked to attribute the work in the manner specified by the applicable museum, library, or archive guidelines, without suggestion of endorsement.</p>\n",
+      "field_page_type": "1"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "1516d67b-1026-4dcf-a5b7-bbd44a153519",
+          "meta": {
+            "drupal_internal__target_id": "page"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--page",
+    "id": "0aebbc66-791c-43e8-9ea8-f8c5174fc587",
+    "attributes": {
+      "drupal_internal__nid": 115,
+      "drupal_internal__vid": 217,
+      "status": true,
+      "title": "Rights and Re-Use Information",
+      "body": "<p>For rights and re-use questions and further information about content found in LUX, please contact the appropriate campus unit.</p>\n\n<ul>\n\t<li>Yale Center for British Art - <a href=\"https://britishart.yale.edu/using-images\">https://britishart.yale.edu/using-images</a></li>\n\t<li>Yale Peabody Museum - <a href=\"https://peabody.yale.edu/about/terms-of-use\">https://peabody.yale.edu/about/terms-of-use</a></li>\n\t<li>Yale University Art Gallery - <a href=\"https://artgallery.yale.edu/about/rights-and-reproductions\">https://artgallery.yale.edu/about/rights-and-reproductions</a></li>\n\t<li>Yale University Library - <a href=\"https://web.library.yale.edu/about/copyright/permission.html\">https://web.library.yale.edu/about/copyright/permission.html</a></li>\n</ul>\n\n<p>Forthcoming: Rights and Re-Use FAQ</p>\n\n<p>&nbsp;</p>\n",
+      "field_page_type": null
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "1516d67b-1026-4dcf-a5b7-bbd44a153519",
+          "meta": {
+            "drupal_internal__target_id": "page"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--page",
+    "id": "5567909d-a297-4e9d-b396-f06ab33198fe",
+    "attributes": {
+      "drupal_internal__nid": 259,
+      "drupal_internal__vid": 423,
+      "status": true,
+      "title": "Land Acknowledgement Statement",
+      "body": "<p>Yale University acknowledges that indigenous peoples and nations, including Mohegan,<sup>1</sup>&nbsp;Mashantucket Pequot,<sup>2&nbsp;</sup>Eastern Pequot,<sup>3</sup>&nbsp;Schaghticoke,<sup>4</sup>&nbsp;Golden Hill Paugussett,<sup>5</sup>&nbsp;Niantic,<sup>6</sup>&nbsp;and the Quinnipiac<sup>7</sup>&nbsp;and other Algonquian<sup>8</sup>&nbsp;speaking peoples, have stewarded through generations the lands and waterways of what is now the state of Connecticut.&nbsp; We honor and respect the enduring relationship that exists between these peoples and nations and this land.</p>\n\n<p>Pronunciation guide:</p>\n\n<p><sup>1</sup>&nbsp;mow.hee.gn</p>\n\n<p><sup>2</sup>&nbsp;mash.an.tuck.et pee.kwot</p>\n\n<p><sup>3</sup>&nbsp;east.ern. pee.kwot</p>\n\n<p><sup>4</sup>&nbsp;skat.ih.kohk</p>\n\n<p><sup>5</sup>&nbsp;gold.en. hill po.gaw.sett</p>\n\n<p><sup>6</sup>&nbsp;ni.han.tic</p>\n\n<p><sup>7</sup>&nbsp;kwihn.ih.pee.ac</p>\n\n<p><sup>8</sup>&nbsp;al-gon-kwihn</p>\n",
+      "field_page_type": "1"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "1516d67b-1026-4dcf-a5b7-bbd44a153519",
+          "meta": {
+            "drupal_internal__target_id": "page"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--page",
+    "id": "d3551564-65d6-457f-b241-9c571ad1b337",
+    "attributes": {
+      "drupal_internal__nid": 71,
+      "drupal_internal__vid": 462,
+      "status": true,
+      "title": "LUX Style Guide",
+      "body": "<p>Updated 11/28/2022</p>\n\n<h2><span><span><span>Word Counts for Content</span></span></span></h2>\n\n<ul>\n\t<li>\n\t<p><span><span><span><strong>Hero Image Captions:</strong> About 180 characters (with spaces)</span></span></span></p>\n\t</li>\n\t<li>\n\t<p><span><span><span><strong>Featured Search Title:</strong> About 50 characters (with spaces)</span></span></span></p>\n\t</li>\n\t<li>\n\t<p><span><span><span><strong>Featured Search </strong></span></span></span><strong>Description:</strong> <span><span><span>350 characters (with spaces)</span></span></span></p>\n\t</li>\n\t<li>\n\t<p><span><span><span><strong>Landing Page Title </strong>(bottom text-only blocks): About 50 characters (with spaces)</span></span></span></p>\n\t</li>\n\t<li>\n\t<p><span><span><span><strong>Landing Page Description</strong> (bottom text-only blocks): About 500 characters (with spaces)</span></span></span></p>\n\t</li>\n</ul>\n\n<h2>General Style Notes</h2>\n\n<p><span><span><span>Use the serial comma<br>\nSpell out ordinals: one-third, three-quarters <em>but</em> 18th and 19th centuries, 20th century<br>\nSpell out numbers one through nine in text: five-year project, three characters<br>\nUse numerals for 10 and above: 15 million object records<br>\nNo ampersands in text.</span></span></span></p>\n\n<p><span><span>Short sentences preferred.<br>\nUse brief descriptions without catalog and accession numbers.<br>\nAvoid one-word captions.</span></span><br>\n<span><span>Titles use headline style capitalization; one-line titles preferred.</span></span></p>\n\n<h3><span><span><span>Capitalization</span></span></span></h3>\n\n<p><span><span><span>COVID-19<br>\nYale’s open access policy</span></span></span></p>\n\n<h3><span><span><span>Hyphenation</span></span></span></h3>\n\n<p><span><span><span>See <em>Chicago</em>'s Hyphenation Guide, Chapter 7, especially ¶7.85 </span></span></span><br>\n<span><span><a href=\"https://www.chicagomanualofstyle.org/book/ed17/part2/ch07/psec089.html\"><span>https://www.chicagomanualofstyle.org/book/ed17/part2/ch07/psec089.html</span></a></span></span></p>\n\n<p><span><span><span>18th-century [adj]</span></span></span></p>\n\n<p><span><span><span>Cross-Collections Discovery</span><br>\nfirst-generation cross-collections discovery platform<br>\n<span>high-level decisions<br>\nlong-standing<br>\nnoncommercial<br>\nnon-space character<br>\nnontechnical<br>\nopen-source [adj]; open source [n]<br>\nreused<br>\nremixed<br>\nredistributed</span><br>\nVice Provost </span></span><span><span>[no hyphen]</span></span></p>\n\n<h2>Preferred Naming Conventions</h2>\n\n<p>&nbsp;</p>\n\n<p><strong><span><span><span>Yale Center for British Art</span></span></span></strong></p>\n\n<p><span><span><span>Yale Center for British Art, the YCBA, the museum &nbsp;</span></span></span></p>\n\n<p><span><span><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><br>\n<strong><span><span><span>Yale Peabody Museum of Natural History</span></span></span></strong></p>\n\n<p><span><span><span>Yale Peabody Museum at first mention, then the Peabody Museum, the Museum</span></span></span></p>\n\n<p><span>YPM<em> </em>may be used as a second reference in internal communications, but should be avoided in user-facing contexts or external communications.<span><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><br>\n&nbsp;</p>\n\n<p><strong><span><span><span>Yale University Art Gallery</span></span></span></strong></p>\n\n<p><span><span><span>the Gallery, the museum, YUAG</span></span></span></p>\n\n<p>&nbsp;</p>\n\n<p><strong>Yale University Library</strong></p>\n\n<p><span><span><span>Beinecke Rare Book &amp; Manuscript Library</span></span></span></p>\n\n<p><span>Official name: <strong>Yale University Library</strong>. Use </span><strong><span>Yale Library</span></strong><span> as a second reference, in informal settings (such as Web or social media), or where there are space constraints (for example, in a list). </span><strong>Yale University Library</strong> and <strong>Yale Library</strong> should be used without the article “the” as part of the name.</p>\n\n<p>In editorial contexts such as Web content and news stories, the first reference should be <strong>Yale University Library</strong>; subsequent&nbsp;references may be <strong>the library</strong> (lowercase) or <strong>Yale Library</strong><em>.​</em></p>\n\n<p><span><strong>YUL</strong><em> </em>may be used as a second reference in internal communications, but should be avoided in user-facing contexts or external communications. (Because an acronym may have multiple meanings or associations, avoiding acronyms is best practice for both accessibility and inclusion.)</span></p>\n\n<p><strong>Yale’s libraries</strong><em> </em>or<em> </em><strong>Yale libraries</strong> (lowercase \"L\") refers to multiple libraries at Yale,&nbsp;including libraries that&nbsp;are not administratively part of Yale University&nbsp;Library.</p>\n\n<p>Social media bios for individual libraries or library departments should include the descriptor “@YaleLibrary” to show their affiliation with Yale Library.&nbsp;</p>\n\n<p><span><span><span>Accessibility resources for alt text:</span></span></span></p>\n\n<p><a href=\"https://describingvisualresources.org/\"><span><span><span><span><span><span><span><span>https://describingvisualresources.org/</span></span></span></span></span></span></span></span></a></p>\n\n<h3><a href=\"https://usability.yale.edu/web-accessibility/articles/images#alt-text-long-descriptions\"><span><span><span><span><span><span><span><span>https://usability.yale.edu/web-accessibility/articles/images#alt-text-long-descriptions</span></span></span></span></span></span></span></span></a><span><span><span><span><span><span> </span></span></span></span></span></span></h3>\n\n<h3>Other Acronyms</h3>\n\n<p><span><span><span>AS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Activity Stream<br>\nAWS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Amazon Web Services<br>\nBARC&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Bias Awareness and Responsibility Committee<br>\nCHIT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Cultural Heritage Information Technology<br>\nCHITA&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Cultural Heritage Information Technology Architecture<br>\nDAM&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; digital asset management<br>\n<span>IIIF&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; International Image Interoperability Framework<br>\nITS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Yale Information Technology Services<br>\nODAI&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Office for Digital Access and Infrastructure</span><br>\nPOC&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; proof of concept<br>\nUI/UX&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; user interface/user experience</span></span></span><br>\n&nbsp;</p>\n\n<h2><span><span>Resources</span></span></h2>\n\n<p><span><span><span>University Printer Editorial Style Guide for Yale University Publications</span><br>\n<a href=\"https://bulletin.printer.yale.edu/style/Editorial_guide.pdf\"><span>https://bulletin.printer.yale.edu/style/Editorial_guide.pdf</span></a></span></span></p>\n\n<p><span><span><span>Base Style Guide: Chicago Manual of Style,&nbsp; 17th ed.</span><br>\n<a href=\"https://www.chicagomanualofstyle.org/home.html\"><span>https://www.chicagomanualofstyle.org/home.html</span></a></span></span></p>\n\n<p><span><span><span>Merriam-Webster Dictionary &amp; Thesaurus</span><br>\n<a href=\"https://www.merriam-webster.com/\"><span>https://www.merriam-webster.com/</span></a></span></span></p>\n\n<p><span><span><span>Disability Language Style Guide</span><br>\n<a href=\"https://ncdj.org/style-guide/\"><span>https://ncdj.org/style-guide/</span></a></span></span></p>\n\n<p>&nbsp;</p>",
+      "field_page_type": "2"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "1516d67b-1026-4dcf-a5b7-bbd44a153519",
+          "meta": {
+            "drupal_internal__target_id": "page"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--page",
+    "id": "9541cd7b-10df-4060-8594-004029fe3c38",
+    "attributes": {
+      "drupal_internal__nid": 51,
+      "drupal_internal__vid": 552,
+      "status": true,
+      "title": "Terms of Use",
+      "body": "<h2><strong>LUX: Yale Collections Discovery</strong></h2>\n\n<p>&nbsp;</p>\n\n<p>By using this website or otherwise accessing the materials made available on this website (collectively, the “Materials”), you agree to be bound by the terms and conditions of use described herein (collectively, the “Terms”). If you do not agree to these Terms, please do not enter or use this website. If you are not yet eighteen years of age, a parent or guardian may agree to be bound by these Terms on your behalf.</p>\n\n<ol>\n\t<li>Updates to the Terms</li>\n\t<li>Use of the LUX Website – Code of Conduct</li>\n\t<li>Noncommercial Use</li>\n\t<li>Disclaimer and Warranty</li>\n\t<li>Linking</li>\n\t<li>Intellectual Property</li>\n\t<li>Privacy</li>\n\t<li>Feedback</li>\n\t<li>Governing Law</li>\n</ol>\n\n<h2>Updates to the Terms</h2>\n\n<p>Yale University reserves the right to change or update, at any time, in its sole discretion, these Terms under which this website and the Materials are made available to you. Your continued use of this website and/or the Materials constitutes your agreement to be bound by and comply with all such Terms. You are responsible for reviewing these Terms on a regular basis.</p>\n\n<h2>Use of the LUX Website — Code of Conduct</h2>\n\n<p>You agree not to use this website (or any linked or associated websites) to engage in any of the following conduct:</p>\n\n<ul>\n\t<li>Interfering with the operation of the website, or, restricting, disrupting or inhibiting any other user from using the website;</li>\n\t<li>Posting or otherwise transmitting any unlawful, fraudulent, threatening, harassing, libelous, defamatory, discriminatory, obscene, or similarly objectionable or harmful material or information of any kind;</li>\n\t<li>Posting or otherwise transmitting any advertisement, promotion, or solicitation of goods or services for commercial or partisan political purposes;</li>\n\t<li>Posting or otherwise transmitting any information or software that contains a virus, worm, time bomb, Trojan horse, or other harmful or disruptive component that may compromise the security of the website;</li>\n\t<li>Posting, transmitting or otherwise using materials in violation of another party’s copyright, privacy, publicity, trademark or other proprietary right, or the terms of any contractual agreement or fiduciary relationship;</li>\n\t<li>Using the website for any commercial, partisan political or unlawful purposes;</li>\n\t<li>Copying, scraping, downloading, exporting, storing or otherwise capturing any data obtained via the website without proper written authorization;</li>\n\t<li>Modifying, adapting, sublicensing, translating, selling, reverse engineering, decompiling, or disassembling any portion of the website;</li>\n\t<li>If applicable, misrepresenting your identity, or, sharing or otherwise transferring user account information to any person other than the registered user specifically authorized to use such account;</li>\n\t<li>Accessing or attempting to access any portion of the website to which you have not been explicitly granted access;</li>\n\t<li>Directly or indirectly authorizing anyone else to take actions prohibited in this section; or</li>\n\t<li>Otherwise using the website or any information and content available on or through the website in violation of these Terms or applicable law.</li>\n</ul>\n\n<p>We may terminate your authorization to access the website at any time, without notice, for conduct that we believe violates these Terms or other applicable Yale policies, rules or regulations. If you become aware of any unauthorized use of the website, you agree to notify the site administrators, and to provide prompt reasonable assistance to Yale to address any violations.</p>\n\n<h2>Noncommercial Use</h2>\n\n<p>This website is made available to you for your personal, nonexclusive, nontransferable, noncommercial purposes only. “Noncommercial purposes” means that you are not permitted to sell, profit from, or commercialize this website, in whole or in part, regardless of format or medium. We consider use of any of the foregoing for the purpose of deriving profit or promoting a profit-based enterprise to be prohibited commercial use. For example, if you use this website, or any portions hereof, on your own website in connection with any of the following activities, we would view your use as a material breach and violation of these Terms:</p>\n\n<p><strong>Premium Services</strong></p>\n\n<p>If your website provides and/or promotes services for which the user is charged a fee.</p>\n\n<p><strong>Advertising</strong></p>\n\n<p>If your website accepts advertising of any kind (e.g., ad banners, contextual advertising, video overlays, text links, etc.), regardless of whether any advertising appears on any of the pages that contain this Website or any portions hereof.</p>\n\n<p><strong>Marketing</strong></p>\n\n<p>If your website collects email addresses for any purpose (e.g., newsletter distribution, log-in username, etc.), you may be in violation of these Terms if you require the user to enter an email address in order to view this website, or any portions hereof, or if you sell or trade any email addresses you collect on your website to another party for any reason.</p>\n\n<p>Please note that the foregoing list is not exhaustive. Inquiries about acceptable use of this website may be sent to the site administrators using the feedback form below. Please understand that, due to the volume of communications we receive, we may not be able to respond to all questions.</p>\n\n<h2>Disclaimer and Warranty</h2>\n\n<p>Yale and its licensors makes no representations or warranties of any kind, express or implied, as to this website, its operation, and/or any Materials, in whole or in part; all of which are provided on an “as is” and “as available” basis. To the full extent permissible by applicable law, Yale and its licensors hereby disclaim all warranties, express or implied, including, but not limited to, implied warranties of merchantability, fitness for a particular purpose, non-infringement, title, accuracy, completeness, and the presence or absence of errors. Yale and its licensors will not be liable for any damages of any kind arising from your use of or inability to use this website and/or any Materials. You expressly agree that your use of this website and/or the Materials is solely at your own risk. You also hereby agree to indemnify Yale, its directors, officers, employees, agents, representative, licensors, and affiliates from any and all claims and/or damages (including, but not limited to, reasonable attorneys’ fees) resulting from any claim brought by any third party relating to your use of this website, the Materials, and/or any works contained therein or derived from them, in whole or in part. By using Materials from this website, you agree and warrant that your use will not violate the rights of Yale or any other person or entity.</p>\n\n<h2>Linking</h2>\n\n<p>This website and/or the Materials may provide links to other websites not hosted or maintained by Yale for the benefit or convenience of its users. Yale makes no representation or warranty of any kind, express or implied, with respect to such other websites and does not control or take responsibility for the content on any such sites. The linking to such websites shall in no way constitute Yale’s endorsement or other approval of such sites or any content therein.</p>\n\n<h2>Intellectual Property</h2>\n\n<p>We respect the intellectual property of others and require that users of this website and/or the Materials do the same. Yale University and associated trademarks, service marks, logos, and design elements are owned by Yale University. All rights are reserved. You must include proper attribution with respect to any authorized uses of any Materials and/or works derived therefrom that are protected under intellectual property laws and/or other proprietary rights held by Yale or any other parties. Nothing contained on this website nor in any Materials should be construed as granting you, by implication or otherwise, any license or right to use any such Materials or any content therein. Certain Materials may be subject to additional proprietary rights notices, requirements or restrictions. You are solely responsible for identifying and complying with any such additional notices, requirements or restrictions. With respect to any copyrighted material owned by third parties, we have obtained permission to use such content from the copyright owner or have proceeded with use in reliance on the doctrine of fair use provided under U.S. copyright law. If you believe that your work has been copied and is accessible on this website in a way that constitutes copyright infringement or that your intellectual property rights have otherwise been infringed upon, we urge you to submit notice to:</p>\n\n<p>Chief Information Security Officer<br>\nYale University<br>\n150 Munson Street (25 Science Park), Room 132<br>\nNew Haven, CT 06511<br>\nTel: (203) 436-5872<br>\nFax: (203) 436-8292<br>\n<a href=\"mailto:copyright@yale.edu\">copyright@yale.edu</a></p>\n\n<p>Please include the following information with your notice: (a) a description of the work that you claim has been infringed; (b) the URL of the location containing the material that you claim is infringing; and (c) your address, telephone number, and email address. We will promptly remove any material that is determined to be infringing upon the rights of others.</p>\n\n<h2>Privacy</h2>\n\n<p>Yale is committed to protecting your privacy. <a href=\"https://privacy.yale.edu/resources/privacy-statement\">Our Privacy Policy</a> describes the collection and use of information about you on Yale University websites. Please review these carefully as they form a part of these Terms and are fully incorporated herein.</p>\n\n<h2>Feedback</h2>\n\n<p>By submitting your feedback, you hereby grant Yale an irrevocable license to use, disclose, reproduce, distribute, prepare derivative works of, publicly perform and/or publicly display such feedback or comments for educational, research, promotional, and/or other purposes that support Yale’s mission.</p>\n\n<h2>Governing Law</h2>\n\n<p>These Terms shall be governed by and construed in accordance with the laws of the state of Connecticut, U.S.A. without regard to conflict of laws provisions. If any provision(s) of these terms shall be held to be invalid, illegal, unenforceable or in conflict with the law of any jurisdiction, the validity, legality and enforceability of the remaining provisions shall not in any way be affected or impaired thereby, and shall remain in full force and effect.</p>",
+      "field_page_type": null
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "1516d67b-1026-4dcf-a5b7-bbd44a153519",
+          "meta": {
+            "drupal_internal__target_id": "page"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--page",
+    "id": "dab80fb8-6836-42e2-a423-aa3db71dd1d4",
+    "attributes": {
+      "drupal_internal__nid": 48,
+      "drupal_internal__vid": 993,
+      "status": true,
+      "title": "Shareable Outcomes from LUX",
+      "body": "<p>While some of the performance characteristics and functionality of LUX relies on licensed software, there are many outcomes of the project that we are sharing openly and broadly. These include knowledge and best practices, reusable data and images, open source software and processing architectures. The design of the project and the implementation effort has taken into account the importance of both being able to swap the licensed components out for other similar systems in the future, and enable the reuse of the developed components in other environments by other institutions.</p>\n\n<p>In particular, we expect to share the following results to help other organizations in their efforts to produce similar, and better, cultural heritage discovery environments. &nbsp; Information may be shared via the LUX website content, the LUX discovery platform, or other means of open dissemination.</p>\n\n<p>We are sharing our content:</p>\n\n<ul>\n\t<li><strong>Data.</strong> All the Yale-provided metadata is licensed as <a href=\"https://creativecommons.org/share-your-work/public-domain/cc0/\">CC-0</a> (the equivalent of public domain, in that no rights are reserved) to be re-used, remixed and redistributed in any way. The records have been enriched from external sources, most of which are also CC-0, with the Getty and OCLC Vocabularies (<a href=\"https://www.getty.edu/research/tools/vocabularies/aat/\">AAT</a>, <a href=\"https://www.getty.edu/research/tools/vocabularies/tgn/\">TGN</a>, <a href=\"https://www.getty.edu/research/tools/vocabularies/ulan/\">ULAN</a>, <a href=\"https://viaf.org/\">VIAF</a> and <a href=\"https://fast.oclc.org/\">FAST</a>) requiring attribution for downstream reuse. Records that have been reconciled against these vocabularies can be easily identified. Individual records can be downloaded one by one, and, eventually, bulk datasets with a standards-based synchronization mechanism will be provided. The data is provided using the ICOM <a href=\"https://www.cidoc-crm.org/\">CIDOC-CRM</a> and <a href=\"https://linked.art/\">Linked Art</a> international standards for cultural heritage Linked Open Data.</li>\n\t<li><strong>Media.</strong> Images and audiovisual content referenced in LUX is presented via <a href=\"https://lux.collections.yale.edu/learn-more/iiif-image-framework-lux\">IIIF</a>, and any rights to use or reuse content are clearly communicated.</li>\n</ul>\n\n<p>We are sharing our technology via <a href=\"https://github.com/project-lux\">https://github.com/project-lux</a>, under the <a href=\"https://www.apache.org/licenses/LICENSE-2.0\">Apache License, version 2.0</a>:</p>\n\n<ul>\n\t<li><strong>User Interface.</strong> The user interface for LUX will be open source and is built as interlinking components for ease of reuse in other environments. It is written in JavaScript using modern and well-understood frameworks with internationalization and accessibility in mind. It scales both in terms of number of records and availability of functionality, incrementally enhancing the view based on advertised services.</li>\n\t<li><strong>Data Pipelines.</strong> The data harmonization, reconciliation, validation, and enrichment pipeline is also available as open source for adoption by other parties. It implements several modular services to reduce the cost of adding new sources of knowledge and uses easily available data management tools such as PostgreSQL and Redis. It produces both JSON-LD for ease of use as a document, as well as other RDF formats for ingestion into a graph database. It can be easily extended with new reconciliation services and can remain in sync via the IIIF Change Discovery API. Participating units might also, separately, make available their implementations of mapping from source systems into the data model. </li>\n</ul>\n\n<p>Information:</p>\n\n<ul>\n\t<li><strong>Technical Documentation.</strong> A lot of thinking and effort has gone into the design and implementation of LUX and its related services. Documentation about the technical aspects of LUX is available, describing everything from the general design decisions and requirements, the architectural choices made, through to the specifics of the data model, mappings from underlying source systems, and identifiable queries that can be run against this model. Evaluation reports for considered technologies will also be made available as licensing and ethical considerations permit.</li>\n\t<li><strong>Decisions and Processes.</strong> There are also many nontechnical discussions, processes, and decisions that are worth sharing. This especially includes the consideration of remediation for biased and oppressive terminology and descriptions, as well as governance and consensus building across units and collections. Descriptions of these will be made available as whitepaper-style discussion documents, along with any deliverables generated by the committees responsible.</li>\n</ul>\n",
+      "field_page_type": null
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "1516d67b-1026-4dcf-a5b7-bbd44a153519",
+          "meta": {
+            "drupal_internal__target_id": "page"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--page",
+    "id": "58710c9b-5dbc-4266-9868-22edcff358be",
+    "attributes": {
+      "drupal_internal__nid": 47,
+      "drupal_internal__vid": 1085,
+      "status": true,
+      "title": "History of Digital Collaboration among Yale’s Libraries, Museums, and ITS",
+      "body": "<p>Yale University’s support of cross-collections discovery and integration across its extraordinary cultural heritage collections builds on efforts that began more than a decade earlier with work to develop joint digital access policies and infrastructure. This history reflects a growing commitment at Yale to the goals of improving discoverability and using new shared technologies for research and education through collaborations that transcend disciplinary boundaries.</p><p><strong>2024</strong></p><ul><li>The LUX codebase has been migrated to a public GitHub repository - <a href=\"https://github.com/project-lux\"><span>https://github.com/project-lux</span></a><span> - fulfilling goals outlined in </span><a href=\"/content/sharable-outcomes\">LUX Shareable Outcomes</a><span>.</span></li><li>Usage Analytics are now being collected</li><li>Indexing of LUX by Google and other search engines for worldwide discovery</li><li>New datasets have been added from the Morris Steinert Collection of Musical Instruments, Paul Mellon Centre in London, Lens Media Lab, and Campus Art Collections</li></ul><p><strong>2023</strong></p><ul><li>February: Pre-production release for internal review (new dataset, new functionality, introduction of advanced search)</li><li>May: LUX is released to the public</li></ul><p><strong>2022</strong></p><ul><li>Metadata from all participating units ingested into LUX</li><li>LUX 1.0 Alpha released for internal review</li><li>October 2022: LUX 1.0 Beta released for internal review (new dataset, new platform release and backend codebase, substantial improvements to functionality)</li></ul><p><strong>2021</strong></p><ul><li>Six-month evaluation of both open-source and vended linked-data management technologies to support LUX</li><li>Selection of technology solution</li><li>Start of LUX 1.0 Build</li><li>Begin to identify future opportunities for research, collaboration, and shared services</li></ul><p><strong>2020</strong></p><ul><li>Proof of Concept (POC) for LUX: Yale Cross-Collections Discovery unites data from more than 15 million object records in a shared Solr index and searchable interface</li><li>Multiple iterations of POC to improve local harmonization and data mapping</li><li>POC work demonstrates the need for a different metadata model to support the LUX vision</li><li>COVID-19 forces deep project budget cuts and deferral of build for one fiscal-year cycle (gap year)</li><li>Dr. Rob Sanderson joins Yale as the Director of Cultural Heritage Metadata</li><li>Start of grant-funded metadata harmonization, reconciliation, and enrichment</li><li>Refactoring of the LUX metadata schema to a robust Linked Data model, enabling LUX to take full advantage of knowledge graph technology and external sources to enrich Yale’s Cultural Heritage dataset</li></ul><p><strong>2019</strong></p><ul><li>Project management begins</li><li>Cross-Collections Discovery Literature Review</li><li>Adoption of IIIF as image standard for cultural heritage collections</li><li>IIIF Programming for Yale’s cultural heritage staff</li><li>Develop a shared Cross-Collections Discovery vision, mission statement, platform name, and functional requirements</li><li>Development of shared metadata schema</li><li>$500,000 grant awarded from Andrew W. Mellon Foundation for metadata reconciliation and harmonization</li></ul><p><strong>2018</strong></p><ul><li>Start of five-year project to improve access to Yale’s cultural heritage&nbsp;collections</li><li>Project funding secured for Year 1 of project</li><li>Expansion of scope beyond metadata for digital assets to include Yale Library bibliographic records catalog and archival finding aids (Archives at Yale)</li></ul><p><strong>2017</strong></p><ul><li>Cultural Heritage IT Pillar created</li><li>Regular convening of cultural heritage directors</li><li>Regular convening of cultural heritage IT and collections representatives</li><li>Financial incentives to collaborate with Yale IT</li><li>Urgency for museum solution for digital asset management and digital preservation</li></ul><p><strong>2016</strong></p><ul><li>Susan Gibbons appointed Yale’s first Vice Provost for Collections and Scholarly Communications</li></ul><p><strong>2011</strong></p><ul><li>Adoption of Yale University’s <a href=\"https://lux.collections.yale.edu/content/open-access\">Open Access Policy</a></li><li>Development of first-generation cross-collections discovery platform that included digital assets from the Yale Center for British Art, the Yale University Art Gallery, the Yale Peabody Museum, and the Beinecke Rare Book and Manuscript Library</li></ul><p><strong>2008–2009</strong></p><ul><li>Office for Digital Access and Infrastructure (ODAI) established</li><li>Establishment of the&nbsp;first shared digital asset management (DAM) system for cultural heritage collections (Yale Center for British Art, Yale University Art Gallery, Yale Peabody Museum<br>&nbsp;</li></ul>",
+      "field_page_type": null
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "1516d67b-1026-4dcf-a5b7-bbd44a153519",
+          "meta": {
+            "drupal_internal__target_id": "page"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--page",
+    "id": "11a76954-b54b-4ef7-86d5-89a766b3efd1",
+    "attributes": {
+      "drupal_internal__nid": 346,
+      "drupal_internal__vid": 1092,
+      "status": true,
+      "title": "Open Access FAQ",
+      "body": "<h2>What is Yale University’s Open Access Policy?&nbsp;</h2><p>Yale University's Open Access Policy provides license- and royalty- free access to digital images of public domain materials in Yale collections. These images may be used by anyone for any purpose. For the full policy, see <a href=\"http://lux.collections.yale.edu/content/open-access-policy-2011\">Open Access to Digital Representations of Works in the Public Domain from Museum, Library, and Archive Collections </a>.</p><h2>How do I know whether content is subject to the Open Access Policy?&nbsp;</h2><p>The Open Access Policy applies to images of works in Yale University's cultural heritage collections that are believed to be in the public domain and free of other restrictions, available through Yale's electronic interfaces. You can determine whether content is subject to the Open Access Policy by consulting available information in online records in LUX, particularly the “Can I Use It?” panel, and/or the individual collection websites, or by contacting the individual collection.&nbsp;</p><p>Please note that not all content available through LUX: Yale Collections Discovery and other Yale collection websites is unrestricted. The Open Access Policy does not apply to works protected by copyright, privacy rights, or other restrictions. Any content that requires Yale University log-in or authentication is not covered by the policy.&nbsp; Yale makes no warranties as to the rights status of works. As an end user, you are solely responsible for the use of any images obtained from LUX or an individual collection website.&nbsp;</p><h2>Can I use Open Access images for academic or classroom projects?&nbsp;</h2><p>Yes.&nbsp;</p><h2>Do I need to ask for permission from Yale to reproduce Open Access images?&nbsp;</h2><p>No. You do not need to ask for permission from Yale to reproduce images provided under the Open Access Policy. All uses of these images, including reproduction, are permitted without further application, authorization, or any fees to Yale.&nbsp;</p>",
+      "field_page_type": "1"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "1516d67b-1026-4dcf-a5b7-bbd44a153519",
+          "meta": {
+            "drupal_internal__target_id": "page"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--page",
+    "id": "d1883671-2d9e-4d9c-a50c-faa3c2281ec7",
+    "attributes": {
+      "drupal_internal__nid": 46,
+      "drupal_internal__vid": 1107,
+      "status": true,
+      "title": "Open Access",
+      "body": "<h2>Overview</h2><p>Access to cultural heritage is essential to the advancement of society. Yale carries out its mission to improve the world through research, scholarship, education, preservation, and practice by promoting the free exchange of ideas in an ethical, interdependent, and diverse community. In service of this mission, LUX facilitates open access to Yale’s digitized resources whenever possible.</p><p>All Yale-provided metadata in LUX is made available under <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC-0 (no rights reserved)</a>. In addition, digital images of public domain materials in Yale collections may be freely used under Yale University’s <a href=\"/content/open-access-policy-2011\">Policy on Open Access to Digital Representations of Works in the Public Domain from Museum, Library, and Archive Collections</a>.</p><h2>Licensed and Restricted Materials</h2><p>Not all content available through LUX is open access. Data enriched from external sources may require attribution for downstream reuse; records that have been reconciled against other sources are identified in the metadata. Images and works accessible in LUX may be protected by copyright, by privacy rights or other restrictions, or require further research. You can determine whether content is free to use under Yale's open access policy by consulting available information in the LUX record, or by contacting the individual library, archive, or museum collection.&nbsp; For more information, please visit the <a href=\"/content/rights-usage\">LUX Rights and Usage Frequently Asked Questions.</a></p>",
+      "field_page_type": "1"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "1516d67b-1026-4dcf-a5b7-bbd44a153519",
+          "meta": {
+            "drupal_internal__target_id": "page"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--page",
+    "id": "305c7064-83f7-4fca-bc82-b335df1eb7de",
+    "attributes": {
+      "drupal_internal__nid": 347,
+      "drupal_internal__vid": 1110,
+      "status": true,
+      "title": "Rights and Usage",
+      "body": "<h2><strong>Finding Images</strong></h2><h3>Where can I find Yale’s Open Access Images?</h3><p>You can discover Yale's open access images through LUX: Yale Collections Discovery or through individual collection websites.&nbsp;</p><h3>Are high resolution, publication quality images available? &nbsp;How do I download them?&nbsp;</h3><p>Yes. Some images are available for download through LUX. Additional images may be available for download from individual collection websites.&nbsp;</p><h3>Why do some records appear without images?&nbsp;</h3><p>Many of the items you find in LUX will not have an image. &nbsp;In many cases, the items have not yet been digitized yet. &nbsp;In other cases, condition, location, collection priorities, rights, or other restrictions on original works or their visual content may preclude the availability of images in LUX. &nbsp; The photography of original works and the availability of images through LUX is managed by individual collection units. &nbsp;For more information on why images are not available for specific works, or to request new photography, view the record on the individual collection website or contact the unit for further assistance.</p><h3>What should I do if I hold rights in a work or an image I find on a Yale digital collection website?&nbsp;</h3><p>Please contact Campus Division responsible for that item:</p><ul><li><a href=\"https://britishart.yale.edu/using-images&nbsp; \">Yale Center for British Art - Using Images</a></li><li><a href=\"https://peabody.yale.edu/about/terms-of-use\">Yale Peabody Museum - Terms of Use</a></li><li><a href=\"https://artgallery.yale.edu/rights-and-reproductions\">Yale University Art Gallery - Rights and Reproductions</a></li><li><a href=\"https://web.library.yale.edu/about/copyright/permission.html\">Yale University Library -&nbsp;About Copyright Permission</a>&nbsp;</li></ul><h2><strong>Using Images</strong></h2><h3>Can I re-use images I find in LUX?</h3><p>Consult the “Can I Reuse It?” panel in the Object or Work record. If the item is in the public domain, not subject to any other restrictions, and digitized by Yale, the answer is generally “Yes.” Images of public domain materials in Yale collections may be freely used under Yale University's <a href=\"/content/open-access-policy-2011\">Policy on Open Access to Digital Representations of Works in the Public Domain from Museum, Library, and Archive Collections.&nbsp;</a> However, not all content available through LUX is Open Access as described in the policy. Images and works accessible in LUX may be protected by copyright, by privacy rights or other restrictions, or require further research.&nbsp; If&nbsp;the answer is “<em>Under Certain Circumstances</em>” Yale collections may provide additional guidance on re-use via standardized or local rights statements when possible.</p><h3>Do I need to credit Yale when I reuse an image?&nbsp;</h3><p>When reusing images of public domain works, it is good practice to identify works by their creator(s), basic descriptive catalogue data, source collection of the work and the image provider (if different). Citation may be made voluntarily in accordance with any appropriate scientific, scholarly, disciplinary or community practice.&nbsp; The use of the Yale name or trademarks for any purpose outside of crediting works or images to Yale's collections requires the prior approval of the <a href=\"https://licensing.yale.edu/licensing-overview\">Yale University Licensing Program </a>.</p><h3>Will you sign an image release from my publisher?&nbsp;</h3><p>In general, no. While Yale makes its images of public domain works openly available for re-use under its Open Access Policy, university collections can neither grant nor deny permission to reuse the underlying works.&nbsp; However, Yale University holds rights to certain works by some creators. In these instances, contact the individual collection holding the work(s) for further assistance.&nbsp;</p><h2><strong>More Information</strong></h2><h3>What are the rights contacts for Yale’s Library and Museum collections?&nbsp;</h3><p>For copyright questions or more information about rights and re-use of content found in LUX, please contact the appropriate museum or library.&nbsp;</p><ul><li><a href=\"https://britishart.yale.edu/using-images&nbsp; \">Yale Center for British Art - Using Images</a></li><li><a href=\"https://peabody.yale.edu/about/terms-of-use\">Yale Peabody Museum - Terms of Use</a></li><li><a href=\"https://artgallery.yale.edu/rights-and-reproductions\">Yale University Art Gallery - Rights and Reproductions</a></li><li><a href=\"https://web.library.yale.edu/about/copyright/permission.html\">Yale University Library -&nbsp;About Copyright Permission</a>&nbsp;</li></ul><h3>Where can I find more information about copyright and the public domain?&nbsp;</h3><p>The following resources may be helpful:&nbsp;</p><ul><li><a href=\"http://www.copyright.gov/\">US Copyright Office</a></li><li><a href=\"https://ogc.yale.edu/ogc/copyright-introduction\">Yale Office of General Counsel</a></li><li><a href=\"http://guides.library.yale.edu/copyright-guidance\">Yale Library Copyright Guidance</a></li><li><a href=\"https://copyright.columbia.edu/\">Copyright Copyright Advisory Services</a></li><li><a href=\"https://guides.library.cornell.edu/copyright/publicdomain\">Copyright Term and the Public Domain in the United States </a>(Cornell Copyright Information Center)&nbsp;</li></ul>",
+      "field_page_type": "1"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "1516d67b-1026-4dcf-a5b7-bbd44a153519",
+          "meta": {
+            "drupal_internal__target_id": "page"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--page",
+    "id": "fd262a93-4f11-4140-9c2b-d4b0276d2065",
+    "attributes": {
+      "drupal_internal__nid": 345,
+      "drupal_internal__vid": 1155,
+      "status": true,
+      "title": "Access to Collections",
+      "body": "<h2>How do I directly access LUX records within their Yale Collections?</h2><p><span>To find out how to access a work or object in LUX, check the \"How do I see it?\" section in the LUX record under the Works tab. For library and archival materials, this section might include links to the library's local record, with holdings information and options to request the item for use. For museum collections, this section will include information about whether or not the item is on public view. &nbsp;There will be a link to its digital record on the museum’s website, which will include relevant information on how to access objects not currently on view, including how to request objects from storage.&nbsp;</span></p><h2><span>Is LUX available to the general Public?</span></h2><p dir=\"ltr\"><span>Yes! LUX is open to all users whether or not they are members of the Yale community. However, access to the objects themselves may be limited by institutional affiliation. You may be asked to log in when you follow a \"How do I see it?\" link to an external site. Some online resources are licensed for Yale community use only, and other objects may only be available by appointment or are already on public display.</span></p><h2><span>How do I see something I find in LUX if I'm not affiliated with Yale?</span></h2><p>Follow the link from \"How do I see it?\" to see the object record in its original catalog form. This unit-level record should lead you to information about how to see the object, if it is accessible.</p><p>Each unit has its own policies about access and use of original or physical &nbsp;items. &nbsp;&nbsp; &nbsp;</p><ul><li>Yale University Library: Visit <a href=\"https://guides.library.yale.edu/about/policies/access\">The Yale University Library's Collections, Borrowing and Use </a>and <a href=\"https://guides.library.yale.edu/specialcollections\">Using Special Collections</a> pages to learn more about access to Library collections, borrowing, and use.&nbsp;&nbsp; &nbsp;</li><li><a href=\"https://artgallery.yale.edu/research-and-learning/resources\">Yale University Art Gallery: Resources</a></li><li><a href=\"https://peabody.yale.edu/explore/collections\">Yale Peabody Museum</a></li><li><a href=\"https://britishart.yale.edu/using-collections\">Yale Center for British Art</a><span> </span></li><li><a href=\"https://elizabethanclub.yale.edu/collection\"><span>Elizabethan Club of Yale University</span></a></li><li><a href=\"https://ipch.yale.edu/our-work/past-labs-the-lens-media-lab\">Lens Media Lab of Yale University</a>&nbsp;</li></ul><p>&nbsp;</p>",
+      "field_page_type": "1"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "1516d67b-1026-4dcf-a5b7-bbd44a153519",
+          "meta": {
+            "drupal_internal__target_id": "page"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--page",
+    "id": "dae01120-2500-4e89-9a4d-f106daac53eb",
+    "attributes": {
+      "drupal_internal__nid": 360,
+      "drupal_internal__vid": 1160,
+      "status": true,
+      "title": "About LUX Data",
+      "body": "<p dir=\"ltr\"><span>The data sources that make up LUX’s dataset fall into two broad categories: data from Yale cultural heritage partners, and data from trusted external sources. These datasets are combined and refined into a single unified dataset, which LUX uses to display information. LUX does not create original data and solely relies on these public sources.&nbsp;&nbsp;</span></p><p dir=\"ltr\"><span>Learn more about local and external data sources, submitting feedback on data errors, linked open data and project documentation below.&nbsp;</span></p><h3 dir=\"ltr\"><span>Yale Data Sources</span></h3><p dir=\"ltr\"><span>The LUX dataset is comprised of information from eight distinct catalogs for cultural heritage collections at Yale:</span></p><ul><li dir=\"ltr\"><span>Yale University Library catalog</span></li><li dir=\"ltr\"><span>Archives at Yale</span></li><li dir=\"ltr\"><span>Yale Center for British Art collections</span></li><li dir=\"ltr\"><span>Yale Peabody Museum collections</span></li><li dir=\"ltr\"><span>Yale University Art Gallery collections</span></li><li dir=\"ltr\"><span>Paul Mellon Centre, London</span></li><li dir=\"ltr\"><span>Yale Morris Steinert Collection of Musical Instruments</span></li><li dir=\"ltr\"><span>Campus Art Collection</span></li></ul><p dir=\"ltr\"><span>Please note that while these catalogs are overseen by Yale University, cataloging standards and practices are at the discretion of the collections themselves.</span></p><h3 dir=\"ltr\"><span>External Data Sources&nbsp;</span></h3><p dir=\"ltr\"><span>While collecting the information into LUX, alignments are created through reconciliation and enrichment of the knowledge from trusted external sources.  This brings additional information into the LUX dataset. creating more links and paths for discovery.&nbsp;&nbsp;&nbsp;</span></p><p dir=\"ltr\"><span>The following external Data Sources are used to harmonize and enrich LUX records with additional information not otherwise available on Yale’s museum and library catalog records.&nbsp;&nbsp;</span></p><ul><li dir=\"ltr\"><a href=\"https://www.getty.edu/research/tools/vocabularies/\"><span>Getty Vocabularies&nbsp;</span></a><span>&nbsp;(ULAN, TGN, AAT)</span></li><li dir=\"ltr\"><a href=\"https://id.loc.gov/\"><span>Library of Congress Authorities&nbsp;</span></a><span>&nbsp;(LCSH, LCNAF, LCDGT)</span></li><li dir=\"ltr\"><span>OCLC ’s&nbsp;</span><a href=\"https://www.oclc.org/en/viaf.html\"><span>VIAF&nbsp;</span></a><span>,&nbsp;</span><a href=\"https://www.oclc.org/en/fast.html\"><span>FAST&nbsp;</span></a></li><li dir=\"ltr\"><a href=\"https://data.bnf.fr/en/about\"><span>BNF&nbsp;</span></a><span>(National Library of France)</span></li><li dir=\"ltr\"><a href=\"https://www.dnb.de/EN/Professionell/Metadatendienste/metadatendienste_node.html\"><span>DNB&nbsp;</span></a><span>&nbsp;(National Library of Germany)</span></li><li dir=\"ltr\"><a href=\"https://www.ndl.go.jp/en/dlib/standards/opendataset/index.html\"><span>National Library of Japan&nbsp;</span></a><span>&nbsp;Authorities</span></li><li dir=\"ltr\"><a href=\"https://bnelab.bne.es/en/data/\"><span>National Library of Spain&nbsp;</span></a></li><li dir=\"ltr\"><a href=\"https://www.wikidata.org/wiki/Wikidata:Main_Page\"><span>Wikidata&nbsp;</span></a></li><li dir=\"ltr\"><a href=\"https://www.geonames.org/\"><span>GeoNames&nbsp;</span></a></li><li dir=\"ltr\"><a href=\"https://whosonfirst.org/\"><span>Who’s on First&nbsp;</span></a></li><li dir=\"ltr\"><a href=\"https://www.gbif.org/\"><span>Global Biodiversity Information Facility&nbsp;</span></a><span>&nbsp;(GBIF)</span></li><li dir=\"ltr\"><a href=\"https://commons.wikimedia.org/wiki/Main_Page\"><span>Images from Wikimedia Commons&nbsp;</span></a></li><li dir=\"ltr\"><a href=\"https://orcid.org/\"><span>ORCID&nbsp;</span></a></li><li dir=\"ltr\"><a href=\"https://ror.org/\"><span>ROR&nbsp;</span></a><span>&nbsp;(Research Organization Registry)</span></li></ul><h3 dir=\"ltr\"><span>Submit feedback</span></h3><p dir=\"ltr\"><span>In some cases, information from Contributing Records may be outdated or incomplete — we welcome any feedback that helps us improve this data. On every LUX record page, the&nbsp;</span><strong>Submit feedback about this record</strong><span> button can be found on the bottom right-hand side. You can also reach out via the&nbsp;</span><a href=\"https://yaleuniversity.tfaforms.net/99?tfa_301=https%3A%2F%2Flux.collections.yale.edu%2Fview%2Fdigital%2Fca19613f-c615-4235-aa50-99e2c73481a6\"><span>Contact Us</span></a><span> link in the footer. Supporting materials that provide a basis for any requested change(s) are greatly appreciated.</span></p><p dir=\"ltr\"><span>We will report corrections to local data sources, but these may take time to reflect in LUX.&nbsp; If the request is regarding biographical information, then this likely comes from one of external data sources.&nbsp; Please view the Data Sources section of LUX if you wish to request updates to any of the external contributing sources listed above, we encourage you to contact them directly.</span></p><h3 dir=\"ltr\"><span>Viewing Data Sources</span></h3><p dir=\"ltr\"><span>The&nbsp;</span><strong>Data Sources</strong><span> section on every LUX record allows you to view the internal and external records that were used to build each record in LUX. This allows users to independently locate and review the source data for any given LUX record.&nbsp; Several sources are available to users from this section on a given record:</span></p><ul><li dir=\"ltr\"><strong>This Record:</strong><span> displays the JSON for this LUX record. JSON is a common method for exchanging data over the web. You can save this JSON document locally using your browser's save function.</span></li><li dir=\"ltr\"><strong>Yale Contributing Records:</strong><span> view all Yale museum, library and archive records that contribute to this LUX record.</span></li><li dir=\"ltr\"><strong>External Contributing Records</strong><span>: View external authority records that contribute to this LUX record.</span></li></ul><p dir=\"ltr\"><span>To learn more about how LUX leverages JSON-LD, technical and conceptual documentation is available at:&nbsp;</span><a href=\"https://project-lux.github.io/documentation/\"><span>https://project-lux.github.io/documentation/</span></a><span>&nbsp;</span></p><h3 dir=\"ltr\"><span>About Linked Open Data and Knowledge Graph Discovery</span></h3><p dir=\"ltr\"><span>To bridge the differences between libraries, archives, and museums, all of the information is mapped into a standard Linked Open Data format. This uses the&nbsp;</span><a href=\"https://linked.art/\"><span>Linked Art&nbsp;</span></a><span>&nbsp;specification, which builds upon domain vocabularies and the&nbsp;</span><a href=\"https://www.cidoc-crm.org/\"><span>CIDOC-CRM/&nbsp;</span></a><span>&nbsp;specification from ICOM, the International Council of Museums. The records are used internally, and made available publicly, as JSON-LD: a syntax that is familiar to developers and can be used to drive graph queries.&nbsp;</span></p><p><span>For more background about Linked Data, Knowledge Graph Discovery, and LUX:&nbsp;</span><a href=\"https://www.youtube.com/watch?v=fmQFkgp_3EI\"><span>https://www.youtube.com/watch?v=fmQFkgp_3EI&nbsp;</span></a><span>&nbsp;&nbsp;</span><br>&nbsp;</p>",
+      "field_page_type": "1"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "1516d67b-1026-4dcf-a5b7-bbd44a153519",
+          "meta": {
+            "drupal_internal__target_id": "page"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--page",
+    "id": "876f1eb2-c403-42e0-98d0-0d348c4961eb",
+    "attributes": {
+      "drupal_internal__nid": 50,
+      "drupal_internal__vid": 1161,
+      "status": true,
+      "title": "LUX Technology",
+      "body": "<p>Achieving interoperability of data and digital content is a major goal of LUX and affects many of the decisions made.&nbsp;</p><p><strong>Image Interoperability: IIIF</strong></p><p>Yale University has adopted, and actively contributes to, the  <a href=\"https://iiif.io/\">International Image Interoperability Framework (IIIF)</a> as its standard for rendering and displaying digital images.  IIIF enables seamlessly gathering, presenting, and annotating digital images from collections at Yale and around the globe.  IIIF allows scholars and users to bring together images from diverse and discrete collections. It is one of the cornerstone standards of the LUX platform.</p><p><strong>LUX Platform </strong></p><p>The LUX system is made up of several components hosted on Amazon Web Services (AWS).</p><ul><li>Data Acquisition and Enrichment Pipeline<ul><li>Data is harvested nightly from the participating systems using Activity Streams and JSON-LD</li><li>It is then validated, reconciled, enriched and given shared identifiers through a series of steps that take into account the data model, and the knowledge from both internal and external datasets</li><li>The shared identifiers are managed using a Redis-backed hash table</li><li>At each stage of data processing, the records are saved to a cache,&nbsp; implemented using the Postgres relational database system.</li><li>The data pipeline is written in Python</li></ul></li><li>Back-end Database<ul><li>The back-end database is MarkLogic</li><li>It is running on a three node cluster in AWS<ul><li>The nodes are EC2 r5.4xlarge instances with attached EBS for storage</li><li>The cluster uses the internal ALB</li></ul></li></ul></li><li>Front end and middle tier<ul><li>The front end is built using React and JavaScript</li><li>The dynamic web content is managed in a decoupled/headless Content Management System (Drupal 9) for rendering into the user interface</li><li>The middle tier is built in Node.js</li><li>Both the front end and middle tier are running in a Docker container on ECS/Fargate</li></ul></li></ul>",
+      "field_page_type": null
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "1516d67b-1026-4dcf-a5b7-bbd44a153519",
+          "meta": {
+            "drupal_internal__target_id": "page"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--page",
+    "id": "502d21b5-2176-46b3-8990-bde1b681502f",
+    "attributes": {
+      "drupal_internal__nid": 42,
+      "drupal_internal__vid": 1852,
+      "status": true,
+      "title": "About LUX",
+      "body": "<h2>Mission Statement</h2><p>Revealing the cultural heritage collections of Yale University to the world, LUX: Yale Collections Discovery provides a unified gateway to the holdings of Yale’s museums, archives, and libraries. This transformative service enables users to identify, access, and engage with items of interest within Yale’s physical and digital collections. It also uncovers relationships among items, inviting users to explore additional materials across collections.</p><h2>Values</h2><p>LUX is a digital platform that enables users to search across Yale’s museums, archives, and library collections. This includes works of art, archives, scientific specimens, and other cultural heritage items held at the University. Since its foundation in the early 18th century the University has encouraged, accumulated, and actively built its collections in the service of its educational mission. LUX supports this mission by making many of these objects and resources accessible, so that new knowledge and understanding can be built by those within and beyond Yale.</p><p>LUX exposes longstanding and deep bias within our acquisition activities, collection systems, and descriptive practices. Some content, and the description of that content, is outmoded, racist, and culturally insensitive.&nbsp;Yale’s cultural heritage institutions commit to identifying and addressing these issues, and also to being transparent about documenting such processes.&nbsp;Individually and collectively, the institutions seek to treat users with respect, ensuring dignity is extended to all those who created, or are represented in, Yale’s collections.&nbsp;This includes numerous groups who historically have been marginalized and systemically silenced, whose perspectives, expertise, and authority will contribute to the direction of LUX’s future.</p><p><iframe width=\"560\" height=\"315\" src=\"https://www.youtube.com/embed/1PJjFiHNbl4?si=bl_UuTUMhaKoeVOp\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe></p>",
+      "field_page_type": null
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "1516d67b-1026-4dcf-a5b7-bbd44a153519",
+          "meta": {
+            "drupal_internal__target_id": "page"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--page",
+    "id": "fc782364-83c0-49c1-b0ab-1a1a1a5cf4ea",
+    "attributes": {
+      "drupal_internal__nid": 73,
+      "drupal_internal__vid": 1872,
+      "status": true,
+      "title": "Drupal Admin and Content Creators - Guide",
+      "body": "<hr><h2>How to Add Hero Images and Featured Collections informations for the landing page</h2><ul><li>Images will need to be manually cropped and uploaded before they are added to LUX (content will be unpublished)<ul><li>https://lux-tools.yalespace.org/crop/</li></ul></li><li>From Content Menu (at top of screen), select<strong> Add Content </strong><ul><li>Select <strong>Landing Page Image</strong></li><li>Fill out all the fields </li><li>Title, Unit, and LUX Record link are required</li><li>Add Cropped IIIF lmage link</li></ul></li><li>Save</li></ul><hr><h2>How to Clone Content Types (for portals)</h2><ul><li>Select content type to clone (Manage fields menu)</li><li>Add Label (name) and Description</li><li>Decision: Copy nodes or note</li><li>NEVER: Delete content from source</li><li>Content names can be modified using Node Title pattern: &nbsp;POLLUX [node:title] becomes POLLUX: Events Description</li></ul>",
+      "field_page_type": "2"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "1516d67b-1026-4dcf-a5b7-bbd44a153519",
+          "meta": {
+            "drupal_internal__target_id": "page"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--page",
+    "id": "8e8dd79e-f1e4-4607-bc44-1ff304c3fb6e",
+    "attributes": {
+      "drupal_internal__nid": 59,
+      "drupal_internal__vid": 1873,
+      "status": true,
+      "title": "LUX Content Review: Home",
+      "body": "<p><strong>LUX ADMIN LINKS</strong><br>Adding this new page for the LUX Content Team/CHIT Partners to review and edit Drupal content.&nbsp; For more information, please consult the <a href=\"/documentation\">Content Team Documentation</a>.</p><ul><li><a href=\"/hero-images\">Hero Images</a></li><li><a href=\"/featured-block-view\">Featured Collection and Search Blocks</a></li><li><a href=\"https://lux-cms.collections.yale.edu/faq\">FAQ/Help Content</a></li><li><a href=\"/overlays\">Overlays</a></li><li><a href=\"/basic-pages\">Basic Pages</a></li><li><a href=\"/node/7\">Landing Page Node</a></li></ul><p>NOTE: Footer Blocks are part of the general Landing Page Node&nbsp;</p><p>-----------------------------</p><p><strong>YPM POLLUX Content Management --&gt;</strong> <a href=\"/node/909\">YPM CONTENT REVIEW PAGE</a></p><p>-----------------------------</p><p><strong>Admin shortcuts</strong></p><ul><li>/cas to log in to edit content:&nbsp; <a href=\"https://lux-cms.collections.yale.edu/cas\">https://lux-cms.collections.yale.edu/cas</a></li><li><a href=\"/admin/lux-content\">Browse/Filter LUX content only</a></li><li><a href=\"/admin/content\">Browse/Filter all CMS content</a></li><li><a href=\"/search/node \">Search all CMS Content</a></li></ul><p><strong>Documentation</strong></p><ul><li><a href=\"/node/71\">LUX Style Guide</a></li><li><a href=\"/node/73\">LUX Content Creators Guide</a> (incomplete)<br>&nbsp;</li></ul><p>INACTIVE: <a href=\"/release-notes\">Release notes (pre-launch)</a></p><p>&nbsp;</p><p>&nbsp;</p>",
+      "field_page_type": "2"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "1516d67b-1026-4dcf-a5b7-bbd44a153519",
+          "meta": {
+            "drupal_internal__target_id": "page"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--page",
+    "id": "12ca43a3-f91b-4b50-a671-3a70f188355c",
+    "attributes": {
+      "drupal_internal__nid": 49,
+      "drupal_internal__vid": 1878,
+      "status": true,
+      "title": "Who We Are",
+      "body": "<p>The LUX: Yale Collections Discovery project is a collaboration of the Cultural Heritage Information Technology (CHIT) partnership at Yale sponsored by Susan Gibbons, Vice Provost for Collections and Scholarly Communications (CSC). The LUX contributing partners are:</p><ul><li><a href=\"https://artgallery.yale.edu/\">Yale University Art Gallery</a> (YUAG)</li><li><a href=\"https://britishart.yale.edu/\">Yale Center for British Art </a>(YCBA)</li><li><a href=\"https://peabody.yale.edu/\">Yale Peabody Museum</a>&nbsp;(YPM)</li><li><a href=\"https://library.yale.edu/\">Yale University Library</a> (YUL)</li><li><a href=\"https://ipch.yale.edu/\">Institute for the Preservation of Cultural Heritage</a> (IPCH)</li><li><a href=\"https://www.paul-mellon-centre.ac.uk/\">Paul Mellon Centre, UK</a> (PMC)</li><li><a href=\"https://music.yale.edu/collection\">Morris Steinert Collection of Musical Instruments</a> (CMI)</li><li><a href=\"https://its.yale.edu/about-it\">Yale Information Technology Services</a> (ITS)</li></ul><hr><h3>CHIT Steering Committee</h3><p>The <strong>Cultural Heritage Information Technology Steering Committee</strong> is responsible for all strategic planning and high-level decisions.</p><ul><li>Susan Gibbons, Vice Provost for Collections and Scholarly Communications, CSC</li><li>Matthew Bogen, YCBA</li><li>Hadar Call, ITS</li><li>Jeff Campbell, ITS</li><li>Martina Droth, Director, YCBA</li><li>Erika Edwards, Interim Director, YPM (2025-2026)</li><li>Alison Gilchrest, Director, IPCH</li><li>Dale Hendrickson, YUL</li><li>Christine McCarthy, IPCH/YUL</li><li>Gary Motz, YPM</li><li>Sarah Prown, Project Manager, ITS/CHIT</li><li>Barbara Rockenbach, Stephen F. Gates ’68 University Librarian, YUL</li><li>Robert Sanderson, CSC</li><li>Tom Scutt, PMC</li><li>Sarah Turner, Director, PMC</li><li>Yer Vang-Cohen, YUAG</li><li>Stephanie Wiles, The Henry J. Heinz II Director, YUAG</li><li>Elizabeth Williams, CSC</li></ul><hr><h3>Collaborations</h3><p>Many people across Yale's Cultural Heritage collections continue to support LUX through participation in its many committees and subcommittees.</p><p><strong>Architecture + Technology</strong><br>The collaboration supports consistency and connectedness of technology solutions across the units. &nbsp;Teams ensure that the many, diverse systems and standards that are in use around the division can be connected as necessary, through the appropriate use of technical standards. The IT and Project Leads guide the implementation and development of systems shared across multiple units, and the services for interacting with them.</p><p><strong>Data</strong><br>The importance of consistency of data for interoperability and collaboration is pervasive, not just for collections descriptions and LUX. The Data committee will focus on recommendations for syntactic and semantic harmonization, reconciliation, and exchange formats for data and metadata. The intent is not to tell units how to manage their data, or what to do within their own systems, only how we can make it available for easy reuse.</p><p><strong>LUX User Support</strong><br>The LUX User Support committee serves as the voice of the users of the systems in terms of validating use cases and requirements, assessing the user experience, and ensuring community engagement.&nbsp;</p><p>In addition to these functional committees, LUX is also supported by several communities of practice, focused on cross collections topics of interest.&nbsp;</p><ul><li><strong>AI Technical Interest Group </strong>discusses techniques, best practices and applications that use AI to improve data, software and access to collections.</li><li><strong>Bias Awareness and Responsibility Committee</strong> (BARC) is identifying issues and solutions that address bias and systemic racism in how Yale describes and presents its cultural heritage collections.</li><li><strong>Rights&nbsp; </strong>is working to develop a collaborative common strategy for presenting diverse rights information for Yale’s digital assets and physical collections.</li></ul><hr><h3>Technical Team</h3><p>The <strong>Technical Team</strong> is responsible for building and supporting CHIT projects.</p><ul><li>Jeff Campbell, Associate Director of Digital Asset Technologies, ITS</li><li>Robert &nbsp;Sanderson, Senior Director of Digital Cultural Heritage,&nbsp;CSC</li><li>Renato Cayuela, Director of Community Applications</li><li>Peter Clarke, Full Stack Engineer</li><li>Xinjian Guo, System Administrator</li><li>Seong-June Kim, Technical Lead</li><li>Kameryn Larkins, Front-end Developer</li><li>William Mattingly, Data Scientist</li><li>Sarah Prown, CHIT Collaboration Program&nbsp;Manager</li><li>Amy Rodriguez, Business Systems Analyst</li></ul>",
+      "field_page_type": null
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "1516d67b-1026-4dcf-a5b7-bbd44a153519",
+          "meta": {
+            "drupal_internal__target_id": "page"
+          }
+        }
+      }
+    }
+  }
+]

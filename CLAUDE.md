@@ -18,11 +18,10 @@ documents. QLever answers "which URIs match?"; the caches answer "what does this
 pip install -e .                        # plus luxql: git+https://github.com/project-lux/luxql.git
 pip install -r requirements.txt
 
-python uvicorn-serve.py                 # dev: HTTP on QLMT_MTPORT, single process
+python serve.py --dev                   # dev: uvicorn, HTTP on QLMT_MTPORT, single process
 python serve.py                         # production: granian, QLMT_WORKERS processes, HTTPS/2 on QLMT_MTPORT
                                         #   (files/<cert_name>.pem + -key.pem; plain HTTP if QLMT_MTPROTO=http)
-python workers.py                       # the same as serve.py (it was hypercorn's workers)
-python tester.py [scope]                # REPL: type a query string or JSON, prints the generated SPARQL
+python tools/tester.py [scope]          # REPL: type a query string or JSON, prints the generated SPARQL
 python preload.py [--top 5000]          # after each data load: hubs' HAL links into QLMT_HAL_STORE
 python -m pytest tests/ -q              # SPARQL builder conformance tests (W3C + SPARQL 1.1 suites)
 ```
@@ -42,9 +41,9 @@ HF_HUB_OFFLINE=1 $PY -m sparql_service --store ../vectors/data/mds/vectors.lmdb 
 $PY -m pytest tests/test_lux_embed.py tests/test_facet_dump.py tests/test_labels.py tests/test_sparql_service.py tests/test_lmdb_vector_store.py -q
 ```
 
-The servers are three-line shims over `qleverlux/server.py` (`serve` / `serve_dev`), which is also
-runnable as `python -m qleverlux.server [--dev|--hypercorn|--hypercorn-workers]`, granian when no mode is
-given. A mode is not a setting, so `--workers 8` there is the worker count. granian replaced hypercorn as the
+`serve.py` is a shim over `qleverlux/server.py`'s `main`, so it is the same as
+`python -m qleverlux.server [--dev|--hypercorn|--hypercorn-workers]`, granian when no mode is
+given (`uvicorn-serve.py` and `workers.py` were folded into it). A mode is not a setting, so `--workers 8` there is the worker count. granian replaced hypercorn as the
 default: with four workers and identical golden replays, it served 25-55% more requests a second over
 HTTP/1.1 and 1.5-5 times as many over HTTPS/2, at up to half the CPU per request, and hypercorn dropped
 connections under HTTP/2 that granian did not. hypercorn is no longer in `requirements.txt`; its two modes
@@ -60,7 +59,7 @@ opened by the app's lifespan handler, so nothing has to remember to do it. `prel
 shim over `qleverlux/preload.py` (`python -m qleverlux.preload`).
 
 The tests cover `qleverlux/sparql/` (the query object model), the escaping helpers, the import boundary and the
-vector code; the request path and translator have none, so treat the compiled output as the contract when changing it — see "Verifying a change" below. `tester.py` is the fastest
+vector code; the request path and translator have none, so treat the compiled output as the contract when changing it — see "Verifying a change" below. `tools/tester.py` is the fastest
 feedback loop for query-translation changes: it exercises the parser → JsonReader → SparqlTranslator chain
 without needing QLever running.
 
@@ -100,6 +99,7 @@ qleverlux/
   vectors/           lmdb_vector_store: the store lux_embed writes and sparql_service reads (not imported here)
 lux_embed/           offline vector build: record LMDB + QLever facets -> cards -> embeddings -> HNSW graph
 sparql_service/      the vector SERVICE QLever calls for `similar`; its README is the query contract
+tools/               standalone scripts: tester.py (query -> SPARQL REPL), strip_records.py (record LMDB without items/works)
 ```
 
 Dependencies point one way: `api` → `services` → (`query`, `clients`, `presentation`) → `sparql`. Nothing under

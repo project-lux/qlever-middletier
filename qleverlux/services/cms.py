@@ -14,9 +14,9 @@ section rather than failing.
 
 Edits on disk show up without a restart: every request compares the files'
 modification times with those last loaded and rereads them if anything
-changed. That is a handful of stat calls, and it works under ``workers.py``,
-where each process holds its own copy and a reload endpoint would reach only
-the one worker that took the request. A file caught half-written or left as
+changed. That is a handful of stat calls, and it works under ``serve.py``'s
+workers, where each process holds its own copy and a reload endpoint would
+reach only the one worker that took the request. A file caught half-written or left as
 invalid JSON keeps the previous content in service until it parses.
 """
 

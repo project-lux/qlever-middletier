@@ -1,0 +1,3901 @@
+[
+  {
+    "type": "node--landing_page_image",
+    "id": "24655457-bf9e-4263-b176-e6224cdf1658",
+    "attributes": {
+      "drupal_internal__nid": 21,
+      "drupal_internal__vid": 22,
+      "status": true,
+      "title": "Florida perforate reindeer lichen (Cladonia perforata). Endemic to Florida.",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:706a217c-b129-4118-9804-f6f9d736f4f1/318,157,2927,1350/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/e472b01a-b9ef-4140-ae68-ccbf8b8126ec",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/e472b01a-b9ef-4140-ae68-ccbf8b8126ec"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": {
+          "type": "file--file",
+          "id": "5f3b132b-974c-42fb-a70a-e974b1e31307",
+          "meta": {
+            "alt": "Light silver-gray multi-branched tree-like plant against a black background.",
+            "title": "",
+            "width": 3484,
+            "height": 2608,
+            "drupal_internal__target_id": 18
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "94313a9c-561b-4b75-a9c5-e87993d31c22",
+    "attributes": {
+      "drupal_internal__nid": 24,
+      "drupal_internal__vid": 25,
+      "status": true,
+      "title": "Le café de nuit (The Night Café)",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:3b072179-2fc7-42bc-87cc-9ee4d782b270/815,713,5852,2704/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/6a76f826-54e7-4b94-8fee-f043b29bb2b8",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/6a76f826-54e7-4b94-8fee-f043b29bb2b8"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "6d15ff6f-c307-4bdd-a80f-b57b8daadcf2",
+    "attributes": {
+      "drupal_internal__nid": 25,
+      "drupal_internal__vid": 26,
+      "status": true,
+      "title": "The Declaration of Independence, July 4, 1776",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:4b836cfe-f3de-47b7-9899-31df7970b30b/491,604,4877,2254/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/00f66ca9-ed31-4a84-bcf9-4e3ab693f130",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "view/object/00f66ca9-ed31-4a84-bcf9-4e3ab693f130"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "4845da6d-c28d-4af2-ae44-fe65f02a0e10",
+    "attributes": {
+      "drupal_internal__nid": 28,
+      "drupal_internal__vid": 29,
+      "status": true,
+      "title": "Amethyst geode with calcite and goethite, Uruguay. Brush Collection. ",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:8eea86af-e660-41a7-bbd8-f61778714613/288,677,4881,2253/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/9a595c41-e562-41f7-8bbf-d5ac93f12e57",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/9a595c41-e562-41f7-8bbf-d5ac93f12e57"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": {
+          "type": "file--file",
+          "id": "6b9f3936-ea55-4c9d-ad87-8df2736731f5",
+          "meta": {
+            "alt": "Large hollow triangular geode of small purple crystals and clear large crystals",
+            "title": "",
+            "width": 5364,
+            "height": 3879,
+            "drupal_internal__target_id": 14
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "28fccbce-2da0-4f8e-b5d5-b97f27c0d1cc",
+    "attributes": {
+      "drupal_internal__nid": 29,
+      "drupal_internal__vid": 30,
+      "status": true,
+      "title": "Clay tablet with calculations for the diagonal of a square and square root of two in cuneiform. Old Babylonian, ca. 1900–1600 BCE.",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:cb47f8eb-3425-453c-ac85-f3bfc3c04827/1591,245,2919,1353/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/908bc125-b177-47ff-b7a8-3ec202202b64",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/908bc125-b177-47ff-b7a8-3ec202202b64"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": {
+          "type": "file--file",
+          "id": "21ea4c70-b152-4053-98ff-eef74390f1be",
+          "meta": {
+            "alt": "Round reddish flattened clay disk marked with symbols and lines forming a rectangle divided by diagonals. ",
+            "title": "",
+            "width": 4896,
+            "height": 3281,
+            "drupal_internal__target_id": 15
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "d0b9c095-460d-4275-b1d5-cde272310146",
+    "attributes": {
+      "drupal_internal__nid": 31,
+      "drupal_internal__vid": 32,
+      "status": true,
+      "title": "The late 7th century CE Mahaparinivara sutra from China's Sui dynasty, which recounts the Buddha’s final days, was discovered in 1900 at Dunhuang on the Silk Road.",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:0250ed3c-3daa-4bec-a693-a5e5b6ab4242/0,1079,7804,3621/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/169d5d1a-2a94-4497-8e89-f223d4661c4b",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/169d5d1a-2a94-4497-8e89-f223d4661c4b"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": {
+          "type": "file--file",
+          "id": "1ea2fbde-6c78-4fda-81a4-977cb4d63160",
+          "meta": {
+            "alt": "Light brown paper with many columns of neatly handwritten boxy Chinese script characters.",
+            "title": "",
+            "width": 3000,
+            "height": 2113,
+            "drupal_internal__target_id": 17
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "39b6e9db-040b-4854-8a28-9898168bf15d",
+    "attributes": {
+      "drupal_internal__nid": 33,
+      "drupal_internal__vid": 34,
+      "status": true,
+      "title": "Silver teapot, maker Paul Revere (1735–1818), American, made in Boston, Massachusetts. Mabel Brady Garvan Collection.  ",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:4f59c5f7-d928-48f4-8c65-60ff0307f4dd/65,302,2922,1356/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/f1cf9720-75cd-436a-913c-4a42218690a0",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/f1cf9720-75cd-436a-913c-4a42218690a0"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": {
+          "type": "file--file",
+          "id": "a7723474-5cc7-4755-b094-7ae0930c29ea",
+          "meta": {
+            "alt": "Engraved silver teapot with black handle and pinecone finial at top.",
+            "title": "",
+            "width": 3000,
+            "height": 1994,
+            "drupal_internal__target_id": 21
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "968ba594-6d19-4797-ab13-c60dde4cd510",
+    "attributes": {
+      "drupal_internal__nid": 34,
+      "drupal_internal__vid": 35,
+      "status": true,
+      "title": "Two-handled silver bowl, maker Jeremiah Dummer (1645–1718), American, made in Boston, Massachusetts. Mabel Brady Garvan Collection.      ",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:7317a920-4e7b-470f-aeca-4c989e48c549/49,313,2922,1350/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/4f4f2247-b8d5-453a-ac72-763bda27e863",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/4f4f2247-b8d5-453a-ac72-763bda27e863"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": {
+          "type": "file--file",
+          "id": "4685a10a-73d6-4abe-b4ab-aee979ef4024",
+          "meta": {
+            "alt": "Carved silver low open bowl with flowers, vines, numbers and letters.",
+            "title": "",
+            "width": 3000,
+            "height": 2021,
+            "drupal_internal__target_id": 22
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "68f3e7d7-3d1f-45f2-97be-d6ba4667f272",
+    "attributes": {
+      "drupal_internal__nid": 35,
+      "drupal_internal__vid": 36,
+      "status": true,
+      "title": "Chest, probably Ponderosa pine and iron. American, made in Rio Abajo region, New Mexico, 1775–1825. Mabel Brady Garvan Collection.",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:666af0b2-4d32-4785-8353-0ab8d799e94c/57,500,2926,1348/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/c5e84f7d-fe3f-4020-98a3-d24c8125c155",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/c5e84f7d-fe3f-4020-98a3-d24c8125c155"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": {
+          "type": "file--file",
+          "id": "a080f427-264d-4393-8b72-28bc18a029e3",
+          "meta": {
+            "alt": "Long low wooden chest with large metal lock and carved panels with stylized horses, flowers, and leaves.",
+            "title": "",
+            "width": 3000,
+            "height": 1994,
+            "drupal_internal__target_id": 23
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "5edc2840-9e83-437c-92db-d20141c1b1ca",
+    "attributes": {
+      "drupal_internal__nid": 36,
+      "drupal_internal__vid": 37,
+      "status": true,
+      "title": "Quilt, cotton, variation of the “Blazing Sun” pattern, maker member of the Isaac Powers family, American, 1825–1850.",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:ecce693b-c866-4f25-8770-5547528ed736/307,864,3906,1803/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/04e437e8-7e0d-4cf4-bf10-3af1037b297a",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/04e437e8-7e0d-4cf4-bf10-3af1037b297a"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": {
+          "type": "file--file",
+          "id": "723d1334-f905-464e-ac40-7dc593243f92",
+          "meta": {
+            "alt": "Square checkerboard pattern quilt with beige and rust stars in squares surrounded by beige and rust triangles anda rust-olive floral border.",
+            "title": "",
+            "width": 2983,
+            "height": 3000,
+            "drupal_internal__target_id": 24
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "7066b8d4-6597-45f4-9811-2f3ea2711ddf",
+    "attributes": {
+      "drupal_internal__nid": 37,
+      "drupal_internal__vid": 38,
+      "status": true,
+      "title": "Wool rug, attributed to the Bigelow-Hartford Carpet Company, American, ca. 1928.",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:72ec05b5-40aa-4032-8bea-f459a9cde8b8/338,0,4876,2252/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/52fb7a60-b0e3-43bf-aa83-bcf141dfe34e",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/52fb7a60-b0e3-43bf-aa83-bcf141dfe34e"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": {
+          "type": "file--file",
+          "id": "deaab3e5-50d9-4e2e-8449-4deddaa8d589",
+          "meta": {
+            "alt": "Rectangular dark rug with identical geometric patterns at each end in blue, beige, brown, black and rust.",
+            "title": "",
+            "width": 3000,
+            "height": 1590,
+            "drupal_internal__target_id": 25
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "ff7dc595-a85f-496b-8316-41fc0fa2b9f3",
+    "attributes": {
+      "drupal_internal__nid": 76,
+      "drupal_internal__vid": 135,
+      "status": true,
+      "title": "Woman's skirt (tolge). Longitudinal stripes of red, blue, and white. L.: 44', W.: 21'. Ifugao, Northern Luzon, Philippines.",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:afba74a4-160f-4578-88f6-eb7428725778/163,237,2925,1350/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/c57a6f53-1e8e-44b0-9800-5e12ebbbe1d9",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/c57a6f53-1e8e-44b0-9800-5e12ebbbe1d9"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": {
+          "type": "file--file",
+          "id": "502fb5a9-31d2-4833-86bc-5eccb0d2045e",
+          "meta": {
+            "alt": "Photograph of a woman's skirt",
+            "title": "",
+            "width": 1950,
+            "height": 900,
+            "drupal_internal__target_id": 38
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "5f505c07-91b6-4e66-b40a-ffc1019229fd",
+    "attributes": {
+      "drupal_internal__nid": 79,
+      "drupal_internal__vid": 138,
+      "status": true,
+      "title": "Jar. Entemena votive inscription, No28-29. Late Early Dynastic. Clay.",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:8c3c1558-0ce2-4af2-821e-964a680b525e/618,1081,5851,2707/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/55be3cb2-a2ab-48ae-9815-f2955df8b4ff",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/55be3cb2-a2ab-48ae-9815-f2955df8b4ff"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": {
+          "type": "file--file",
+          "id": "b1e73c18-ad00-47cb-bd0f-b311e86326fb",
+          "meta": {
+            "alt": "Photograph of a Babylonian jar",
+            "title": "",
+            "width": 1950,
+            "height": 900,
+            "drupal_internal__target_id": 41
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "a389ef5b-df20-405d-96e2-9d7dd91b5389",
+    "attributes": {
+      "drupal_internal__nid": 80,
+      "drupal_internal__vid": 139,
+      "status": true,
+      "title": "Mask. Hawawa face, vertically ribbed hair or hat, large ears, facial decoration on cheeks and jaws. Wide grinning mouth exposes teeth. Two holes pierced in front of ears. Traces of red paint under chin. Clay.",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:2f7d1151-676b-4a21-b333-8a6905395c45/79,2754,4878,2255/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/b509b02e-ce48-4535-b1e6-334582b4fe47",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/b509b02e-ce48-4535-b1e6-334582b4fe47"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": {
+          "type": "file--file",
+          "id": "20abc8ea-9c83-41f7-bc46-444edea6a7b0",
+          "meta": {
+            "alt": "Photo of a Hawawa face mask",
+            "title": "",
+            "width": 1950,
+            "height": 900,
+            "drupal_internal__target_id": 42
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "dbd40797-c819-471f-829c-de36262da0fb",
+    "attributes": {
+      "drupal_internal__nid": 82,
+      "drupal_internal__vid": 141,
+      "status": true,
+      "title": "Round tablet. Obv drawing of square with diagonal and inscribed numbers; rev drawing of rectangle with inscribed diagonal but numbers badly preserved and unable to be restored; mathematical text, Obv: problem shows how the diagonal of a square is calculat",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:cb47f8eb-3425-453c-ac85-f3bfc3c04827/1591,924,2925,1353/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/908bc125-b177-47ff-b7a8-3ec202202b64",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/908bc125-b177-47ff-b7a8-3ec202202b64"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": {
+          "type": "file--file",
+          "id": "2282846a-3d91-4049-9154-07d306682943",
+          "meta": {
+            "alt": "Photo of a round tablet",
+            "title": "",
+            "width": 1950,
+            "height": 900,
+            "drupal_internal__target_id": 44
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "c897d8db-72a8-43f1-b439-581bbb1a9fe8",
+    "attributes": {
+      "drupal_internal__nid": 101,
+      "drupal_internal__vid": 160,
+      "status": true,
+      "title": "Vasum (Hystrivasum) horridum (Heilprin, 1897)",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:dd195517-a3ce-4fa9-91fc-cd25f44be589/39,168,4309,1938/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/d02d270f-eeb4-4309-8be7-7085867b0b95",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/d02d270f-eeb4-4309-8be7-7085867b0b95"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "c9c48c44-4dd0-4065-8b7c-e00eb32eefe4",
+    "attributes": {
+      "drupal_internal__nid": 106,
+      "drupal_internal__vid": 171,
+      "status": true,
+      "title": "Tablet. Hymn to Inanna--nin-me-$ar2-ra--lines 1-52. Old Babylonian. Clay.",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:95632fc0-f533-44e7-938e-adfd97e3a2bc/521,738,5849,2725/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/f1d61b31-3941-4d60-8719-ed69f4fc8e59",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/f1d61b31-3941-4d60-8719-ed69f4fc8e59"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "eb0f335b-2eca-4cbc-9bb9-481ef32d31f0",
+    "attributes": {
+      "drupal_internal__nid": 107,
+      "drupal_internal__vid": 172,
+      "status": true,
+      "title": "Cylinder seal. Frontal hero contesting with buffalo; bullman fighting lion; inscription above goat. Akkadian. Rock crystal.",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:8ab3c4f8-ddff-42ba-ab16-2f98f7041dee/308,221,1947,907/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/3773b513-e901-499d-9134-5dd1da7353b7",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/3773b513-e901-499d-9134-5dd1da7353b7"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "eaeb0489-31e0-4231-a74c-8803b7698440",
+    "attributes": {
+      "drupal_internal__nid": 108,
+      "drupal_internal__vid": 173,
+      "status": true,
+      "title": "Cylinder Seal. Bull, very deeply cut into the stone. Uruk IV. Light brown stone.",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:db7c1150-1a20-4b87-b224-09c0e7279530/90,705,5850,2700/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/9a11fe4e-00b8-4a22-b0d7-164a5e0674dc",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/9a11fe4e-00b8-4a22-b0d7-164a5e0674dc"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "10a975f9-e6ea-4ed4-9753-0eefef8a4f9d",
+    "attributes": {
+      "drupal_internal__nid": 128,
+      "drupal_internal__vid": 222,
+      "status": true,
+      "title": "Plan of Fair Haven, New Haven Co., Conn",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://collections.library.yale.edu/iiif/2/15691327/185,123,7802,3608/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/daa0d588-10d9-4401-8e51-96baf45a9b18",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/daa0d588-10d9-4401-8e51-96baf45a9b18"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "4e7e3d2e-192a-4580-a10c-8bd5177d12ce",
+    "attributes": {
+      "drupal_internal__nid": 129,
+      "drupal_internal__vid": 226,
+      "status": true,
+      "title": "Two-Handled Bowl",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:7317a920-4e7b-470f-aeca-4c989e48c549/34,332,2926,1350/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/4f4f2247-b8d5-453a-ac72-763bda27e863",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/4f4f2247-b8d5-453a-ac72-763bda27e863"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "623f20b1-7ee0-46c4-bcf3-38bf7cb12064",
+    "attributes": {
+      "drupal_internal__nid": 130,
+      "drupal_internal__vid": 227,
+      "status": true,
+      "title": "Grover Cleveland and Thomas A. Hendricks Bandanna",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:8d4e9a20-066b-48c6-af3b-f5bb99f76b38/193,1356,4873,2254/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/66f1a058-0c69-4ef1-a2d6-a5aeaa74613e",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/66f1a058-0c69-4ef1-a2d6-a5aeaa74613e"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "f7d51b66-0f17-4cbd-a6eb-c31f1cff37d2",
+    "attributes": {
+      "drupal_internal__nid": 131,
+      "drupal_internal__vid": 228,
+      "status": true,
+      "title": "Lift-Top Chest with Drawer",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:701ad377-8c91-4d04-81c4-b731950ce57e/152,933,7802,3602/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/ed9ec5f2-b2cb-4fde-b4c4-1456aaf9fdbe",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/ed9ec5f2-b2cb-4fde-b4c4-1456aaf9fdbe"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "315f232e-5721-4006-8bca-fa2f721b9558",
+    "attributes": {
+      "drupal_internal__nid": 132,
+      "drupal_internal__vid": 229,
+      "status": true,
+      "title": "Goelet Cup for the Schooner Lasca",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:0a4f0995-bca4-424e-a9eb-30cc2519f27c/270,574,8781,4045/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/0b0547de-d78e-447e-90a8-089d77711e1b",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/0b0547de-d78e-447e-90a8-089d77711e1b"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "91030f9e-c4db-4ece-9a04-26a88cf6c421",
+    "attributes": {
+      "drupal_internal__nid": 134,
+      "drupal_internal__vid": 250,
+      "status": true,
+      "title": "A connoisseur examining a Cooper [graphic] / Js. Gy. del. et fecit ad vivam.",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://collections.library.yale.edu/iiif/2/11811465/408,1698,3898,1803/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/visual/829c5577-bece-48ff-854f-5f118fad82c2",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/visual/829c5577-bece-48ff-854f-5f118fad82c2"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "0460b20a-19cb-4f39-8a54-165a1287c1ff",
+    "attributes": {
+      "drupal_internal__nid": 135,
+      "drupal_internal__vid": 252,
+      "status": true,
+      "title": "Seattle, 1889",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://collections.library.yale.edu/iiif/2/15822872/826,232,9756,4508/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/text/856d17b6-0903-4a55-abb9-5f71d307192c",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/text/856d17b6-0903-4a55-abb9-5f71d307192c"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "454fa9be-2fd1-489a-9027-12483326a13f",
+    "attributes": {
+      "drupal_internal__nid": 136,
+      "drupal_internal__vid": 253,
+      "status": true,
+      "title": "Faraḥ nāmah",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://collections.library.yale.edu/iiif/2/12289275/370,1205,2927,1352/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/text/6a685555-484b-4b08-a208-7b5a214b969a",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/text/6a685555-484b-4b08-a208-7b5a214b969a"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "75baf0d8-bd8a-4a60-98cb-c96de962c068",
+    "attributes": {
+      "drupal_internal__nid": 137,
+      "drupal_internal__vid": 254,
+      "status": true,
+      "title": "The King of Brobdingnag and Gulliver",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://collections.library.yale.edu/iiif/2/32349223/160,1873,4877,2250/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/8f6da0ec-7c65-41a3-8557-a30041caebbe",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/8f6da0ec-7c65-41a3-8557-a30041caebbe"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "4b122c0f-c32c-4b9f-9186-1b0bd41c19c8",
+    "attributes": {
+      "drupal_internal__nid": 169,
+      "drupal_internal__vid": 297,
+      "status": true,
+      "title": "Marble figure of a woman",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:0ea34725-dc2c-4ee8-a3f9-4afb7230c9bb/46,598,5268,2431/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/a90e393e-8d77-4571-92c9-5e6a45f47ae3",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/a90e393e-8d77-4571-92c9-5e6a45f47ae3"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "7efe457e-ffc9-4374-8ec9-28e922fb4a83",
+    "attributes": {
+      "drupal_internal__nid": 170,
+      "drupal_internal__vid": 298,
+      "status": true,
+      "title": "Running Gorgon",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:46f2b0d6-4cfe-4bc8-87cd-b345c4a35dca/20,624,1951,903/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/839063a3-722e-403c-a29a-bfa41eeb7b83",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/839063a3-722e-403c-a29a-bfa41eeb7b83"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "869f5e33-b27f-469b-9347-d32fee8c788f",
+    "attributes": {
+      "drupal_internal__nid": 171,
+      "drupal_internal__vid": 299,
+      "status": true,
+      "title": "Model of a Ballgame with Spectators",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:ce147dde-8b93-4262-8776-fca4b8bee576/0,729,1950,902/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/5f649256-eb2f-4aa4-8067-caf4c96f8583",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/5f649256-eb2f-4aa4-8067-caf4c96f8583"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "576a9959-7d64-48f6-b474-aa1c5b8db3d7",
+    "attributes": {
+      "drupal_internal__nid": 172,
+      "drupal_internal__vid": 300,
+      "status": true,
+      "title": "Lidded Vessel with Peccaries, Bird, and Fish",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:b978a6a9-9b4d-4e76-a040-5b720cbe4f28/56,427,1951,899/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/7d7dc612-fdbc-4695-b793-48fd8b51c61e",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/7d7dc612-fdbc-4695-b793-48fd8b51c61e"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "5ee1762a-d9bd-4943-b996-33ca152929f8",
+    "attributes": {
+      "drupal_internal__nid": 173,
+      "drupal_internal__vid": 301,
+      "status": true,
+      "title": "Captain Cold, or Ut-ha-wah (Onondaga, ca. 1770–1845)",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:1d58fa8a-6fee-4c01-996b-8d0c0cd974e3/72,578,3707,1711/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/9dbf02e2-9f09-4682-ba72-d7a8a56903ea",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/9dbf02e2-9f09-4682-ba72-d7a8a56903ea"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "032b36de-3023-47d5-b4f0-1086e1938e8e",
+    "attributes": {
+      "drupal_internal__nid": 175,
+      "drupal_internal__vid": 303,
+      "status": true,
+      "title": "Christian Processional Cross",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:de2e20fa-c308-4c19-846e-cb0f3b7ab0d5/0,767,3742,1727/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/acc436f5-2e08-4971-afb6-0e42aa14e4ad",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/acc436f5-2e08-4971-afb6-0e42aa14e4ad"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "5b26c396-4699-47e9-83b6-910080ed7f6d",
+    "attributes": {
+      "drupal_internal__nid": 176,
+      "drupal_internal__vid": 304,
+      "status": true,
+      "title": "Mask Representing a Beautiful Mother (D'mba)",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:d1914f7d-be47-475d-aedf-be136271cb9e/0,401,4067,1877/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/a57374de-db63-4d24-b4cd-59171c89f996",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/a57374de-db63-4d24-b4cd-59171c89f996"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "1eca50aa-e653-4a47-8f26-6d03abafe073",
+    "attributes": {
+      "drupal_internal__nid": 177,
+      "drupal_internal__vid": 305,
+      "status": true,
+      "title": "Mask Representing a Male Ancestor (Chihongo)",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:4ee03c69-d02a-4400-a085-edc88b7099b2/0,1800,3734,1723/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/4ef17bf0-1aee-4dfb-b00a-e29097d6b641",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/4ef17bf0-1aee-4dfb-b00a-e29097d6b641"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "bfad7c6d-d590-4f63-8b85-4520b34838fd",
+    "attributes": {
+      "drupal_internal__nid": 183,
+      "drupal_internal__vid": 312,
+      "status": true,
+      "title": "Mosaic Floor with Views of Alexandria and Memphis",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:9bc22355-eaa0-4617-a151-29785ecce4d0/0,1169,9646,4452/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/6ab8ccb4-1156-49bb-aa48-05480c120ebf",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/6ab8ccb4-1156-49bb-aa48-05480c120ebf"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "6b05f40f-4b03-4f31-b75f-bbb82b310ac1",
+    "attributes": {
+      "drupal_internal__nid": 184,
+      "drupal_internal__vid": 313,
+      "status": true,
+      "title": "Relief: Human-headed genie watering sacred tree",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:84ba57ed-a8a6-428f-8e5d-ee06ad7dbf88/0,0,1840,849/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/1fe20651-a173-4380-91e7-e08aea5dc557",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/1fe20651-a173-4380-91e7-e08aea5dc557"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "4faabd4c-9734-4f50-94e4-a83fd54c1f0a",
+    "attributes": {
+      "drupal_internal__nid": 185,
+      "drupal_internal__vid": 314,
+      "status": true,
+      "title": "Nolan Amphora showing Athena and Hermes",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:4ccd075d-a1e2-4805-8a91-9e060b198430/0,279,2019,932/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/b63c3558-7406-4991-ad78-afdc257e16f0",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/b63c3558-7406-4991-ad78-afdc257e16f0"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "ed430dbe-502d-45ee-8da9-54c60ea67fed",
+    "attributes": {
+      "drupal_internal__nid": 186,
+      "drupal_internal__vid": 315,
+      "status": true,
+      "title": "Black-Figure Hydria",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:2a5cb8d8-49ac-4089-9b4f-dcea7a115317/143,1787,4572,2110/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/0f115a33-1f52-4a99-a064-40bb1bd2d104",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/0f115a33-1f52-4a99-a064-40bb1bd2d104"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "e51d305b-57da-48e1-be88-c27bb2174e4b",
+    "attributes": {
+      "drupal_internal__nid": 187,
+      "drupal_internal__vid": 316,
+      "status": true,
+      "title": "Portrait of Marcus Aurelius (A.D. 121-180)",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:f4795c0a-cec3-4c79-b530-107c106ac414/89,1371,5240,2419/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/925ce0dd-3f21-47e6-a328-c5f241877a6b",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/925ce0dd-3f21-47e6-a328-c5f241877a6b"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "39a2ff72-7f0a-40f0-be9e-68c332de5126",
+    "attributes": {
+      "drupal_internal__nid": 93,
+      "drupal_internal__vid": 358,
+      "status": true,
+      "title": "Vacuum chamber from Ernest O. Lawrence’s third cyclotron, with a 27-inch (68.6 centimeter) accelerating chamber that could reach energies of nearly 5 million electron volts. ",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:bfa2507f-1d5d-4225-b2df-5135ec641706/0,808,2925,1350/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/330619d9-4927-4258-8129-3de62f5aad9a",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/330619d9-4927-4258-8129-3de62f5aad9a"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": {
+          "type": "file--file",
+          "id": "8dfe20c4-df3c-4b20-820a-5f0bae3f4e3b",
+          "meta": {
+            "alt": "Photo of a vacuum chamber",
+            "title": "",
+            "width": 1950,
+            "height": 900,
+            "drupal_internal__target_id": 56
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "a1ba13b2-ae64-4298-94d0-5dc673307db5",
+    "attributes": {
+      "drupal_internal__nid": 78,
+      "drupal_internal__vid": 361,
+      "status": true,
+      "title": "A traditional Polynesian tapa, or bark cloth, from Tonga, with red and brown floral and cross geometric designs split into three horizontal panels.",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:1315e0c8-b5ea-434b-9f15-63f1d32e3da4/150,0,1952,900/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/7b1eef1a-8b65-4fd0-ae32-c74df0b9c7ac",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/7b1eef1a-8b65-4fd0-ae32-c74df0b9c7ac"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": {
+          "type": "file--file",
+          "id": "b6e8ea17-9c0c-4cce-affa-98191d765805",
+          "meta": {
+            "alt": "A rectangular cloth with red, brown, and white geometric designs in three horizontal sections.",
+            "title": "",
+            "width": 1950,
+            "height": 900,
+            "drupal_internal__target_id": 40
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "785a9d62-5e87-44c4-b701-4421fa7ddd78",
+    "attributes": {
+      "drupal_internal__nid": 99,
+      "drupal_internal__vid": 363,
+      "status": true,
+      "title": "This extinct Paleozoic sea lily, Gilbertsocrinus from Indiana, USA, was a stalked marine crinoid related to sea stars and urchins.",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:1ca1c737-4600-4058-83c6-1ff63a760014/505,78,1950,901/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/f9e5082e-4346-4946-9146-5084f1049612",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/f9e5082e-4346-4946-9146-5084f1049612"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": {
+          "type": "file--file",
+          "id": "79950118-da10-4583-be2b-7b4bfb308aff",
+          "meta": {
+            "alt": "Light beige, highly detailed fossilized sea animal with tentacles and long segmented stalk.",
+            "title": "",
+            "width": 1950,
+            "height": 900,
+            "drupal_internal__target_id": 62
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "66bece98-5617-492a-8bb6-25854d66667a",
+    "attributes": {
+      "drupal_internal__nid": 231,
+      "drupal_internal__vid": 366,
+      "status": true,
+      "title": "Red-Plumed Bird-of-Paradise (Paradisea Apoda Raggiana), Southeastern New Guinea",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ycba:9e3dc191-76aa-496c-ae60-f5bbd58c5428/8,427,4577,2113/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/95104856-5807-46ae-9c34-685e360eb534",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": {
+        "uri": "https://collections.britishart.yale.edu/catalog/tms:12995",
+        "title": "",
+        "options": []
+      },
+      "field_url_path": "/view/object/95104856-5807-46ae-9c34-685e360eb534"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "1f3839d4-93ad-468c-8329-4df2c0070078",
+    "attributes": {
+      "drupal_internal__nid": 92,
+      "drupal_internal__vid": 367,
+      "status": true,
+      "title": "Battery-operated multiple-choice apparatus designed to assess ideational behavior. Wood and brass, designed by Robert M. Yerkes at the Boston State Psychopathic Hospital in 1913. ",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:86192587-3a25-438f-8340-91ad94f32b55/384,2903,6824,3152/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/d6e0a8ee-ba57-47c4-9d6c-9742962e1abe",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/d6e0a8ee-ba57-47c4-9d6c-9742962e1abe"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": {
+          "type": "file--file",
+          "id": "99cd5e04-73d0-4dc6-8865-e0ce2a4e8ad8",
+          "meta": {
+            "alt": "Wooden box with open lid, rows of sliding keys, sockets and small light bulbs, and two plugs with black and red wires.",
+            "title": "",
+            "width": 1950,
+            "height": 900,
+            "drupal_internal__target_id": 55
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "0eb3fef8-dfb1-4eb1-b900-7333d95819e9",
+    "attributes": {
+      "drupal_internal__nid": 90,
+      "drupal_internal__vid": 369,
+      "status": true,
+      "title": "This Culpeper-style “double microscope,” bought in London in 1734, was Yale’s first, and is its oldest known surviving scientific instrument. ",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:bcb42f3d-b429-4e7a-9a0c-da1a8b914294/40,671,1949,898/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/36216249-86ce-4ee4-b265-9a59f6e327b4",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/36216249-86ce-4ee4-b265-9a59f6e327b4"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": {
+          "type": "file--file",
+          "id": "c7b1bf2d-bb9e-4a4e-86db-35707e15724d",
+          "meta": {
+            "alt": "A wooden and shark skin cylinder with an eyepiece on top and small lens at bottom sits on a brass three-legged support on a low wooden stand that holds an adjustable mirror.",
+            "title": "",
+            "width": 1950,
+            "height": 900,
+            "drupal_internal__target_id": 53
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "c54780db-40dc-4f82-94b4-de16f5acbaa0",
+    "attributes": {
+      "drupal_internal__nid": 91,
+      "drupal_internal__vid": 370,
+      "status": true,
+      "title": "Used in navigation and surveying, this is one of only four existing astrolabes made in Georg Hartmann’s Nüremberg workshop in 1537. ",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:1ffdda41-78cc-4fce-bbaf-ce4d3585d0bb/215,367,9751,4496/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/4070678c-8f0a-4d56-a9ec-dc1ed5b6fc83",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/4070678c-8f0a-4d56-a9ec-dc1ed5b6fc83"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": {
+          "type": "file--file",
+          "id": "84cea70b-7826-4b28-b907-1d06e47d718f",
+          "meta": {
+            "alt": "Round brass instrument with moveable rings, a central arm, and engraved numbers and words.",
+            "title": "",
+            "width": 1950,
+            "height": 900,
+            "drupal_internal__target_id": 54
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "edd7da3e-c95a-4f67-8d35-7b74dccd4a9a",
+    "attributes": {
+      "drupal_internal__nid": 89,
+      "drupal_internal__vid": 372,
+      "status": true,
+      "title": "Double cylinder electrical machine. Wood, glass, wood, glass, sealing wax, brass, silk, and tin foil. Possibly 18th century, undated, maker unknown. ",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:ffa1fd38-db2e-4afb-a9eb-32b7480eb4d8/60,461,2925,1350/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/086979c8-3111-43d8-af8b-98e5778f17ca",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/086979c8-3111-43d8-af8b-98e5778f17ca"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": {
+          "type": "file--file",
+          "id": "280bbcb3-ea21-43cd-a9b8-74ffa28425da",
+          "meta": {
+            "alt": "Two large glass cylinders with internal glass rods and round handled wooden cranks on one end sit on a wooden base.",
+            "title": "",
+            "width": 1950,
+            "height": 900,
+            "drupal_internal__target_id": 51
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "4e6275d4-8947-415f-b817-9fd5edb7e229",
+    "attributes": {
+      "drupal_internal__nid": 83,
+      "drupal_internal__vid": 402,
+      "status": true,
+      "title": "Votive inscription of the deity Kadashman-Turgu for the ancient Mesopotamian god Ninurta on a lapis lazuli disk. Middle Babylonian,  ca. 1400-1100 BCE. ",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:d508d58d-1673-4be5-bf6d-f1ccc8c22398/159,440,4877,2257/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/85d54172-e86c-4673-83b3-7c8737f3dffb",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/85d54172-e86c-4673-83b3-7c8737f3dffb"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": {
+          "type": "file--file",
+          "id": "8c035aab-fd75-43b9-9a81-4743783e85ca",
+          "meta": {
+            "alt": "Roughly round, deep blue stone disk with some gold and with carved inscriptions between five horizontal carved lines.",
+            "title": "",
+            "width": 1950,
+            "height": 900,
+            "drupal_internal__target_id": 46
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "53e01dc5-7e3c-4112-9e68-ac00705f496d",
+    "attributes": {
+      "drupal_internal__nid": 86,
+      "drupal_internal__vid": 403,
+      "status": true,
+      "title": "Chalcedony duck weight with kid suckling a goat engraved on bottom. Neo-Babylonian.",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:82ca4454-7e79-45a4-8d2f-db317c97cea5/327,957,8780,4051/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/85838a8c-d42e-4f08-9b7d-42477efdf2ed",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/85838a8c-d42e-4f08-9b7d-42477efdf2ed"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": {
+          "type": "file--file",
+          "id": "1d87bbde-fcaf-422e-9d0d-c55d64f35d34",
+          "meta": {
+            "alt": "Two views of a light blue and gold stone carved in the shape of a resting duck, and view of the underside carved with goats, trees, a crescent moon and star.",
+            "title": "",
+            "width": 1950,
+            "height": 900,
+            "drupal_internal__target_id": 48
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "a4f1eebd-9b42-461f-a656-08b4ec14328a",
+    "attributes": {
+      "drupal_internal__nid": 97,
+      "drupal_internal__vid": 404,
+      "status": true,
+      "title": "Fossil of the Early Cambrian trilobite Olenellus getzi Dunbar, 1925, from Pennsylvania, USA.",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:5bab45ce-1584-489c-bd5f-36cb134141d6/227,1205,4873,2249/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/2aaec581-685d-4e11-a6d6-7c07d185f404",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/2aaec581-685d-4e11-a6d6-7c07d185f404"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": {
+          "type": "file--file",
+          "id": "b5fa5119-fb76-44c0-ac27-fc9fda723620",
+          "meta": {
+            "alt": "Fossilized gold-colored impression of a segmented shelled animal with a shield-shaped head and two antennae.",
+            "title": "",
+            "width": 1950,
+            "height": 900,
+            "drupal_internal__target_id": 60
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "97c054fd-cae8-474e-be2a-825c2579082c",
+    "attributes": {
+      "drupal_internal__nid": 96,
+      "drupal_internal__vid": 405,
+      "status": true,
+      "title": "X-ray radiographs of the icefish Cryodraco atkinsoni Regan, 1914, from the Ross Sea, Antarctica.",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:c6a9d102-48b9-4df3-9360-c668c06ba6ac/5,640,3899,1800/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/a8bcc1d8-58ea-45ec-9349-ef3321907118",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/a8bcc1d8-58ea-45ec-9349-ef3321907118"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": {
+          "type": "file--file",
+          "id": "676994e0-b4bb-46d0-b069-26a091d517b5",
+          "meta": {
+            "alt": "Black-and-white image of two fish showing skeletal features such as fins, jaws, and spine, and internal organs.",
+            "title": "",
+            "width": 1950,
+            "height": 900,
+            "drupal_internal__target_id": 59
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "60ec001b-6c16-4a8c-be6e-18d4ec1e8b84",
+    "attributes": {
+      "drupal_internal__nid": 98,
+      "drupal_internal__vid": 466,
+      "status": true,
+      "title": "Fossil of an undetermined Pliocene Ichneumonidae insect encased in amber from Tanzania.",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:5acaf7b8-f022-4684-9bc6-89844c17864a/463,505,1950,901/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/4aeb723a-a02d-471d-ae60-73d1574bd7b8",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/4aeb723a-a02d-471d-ae60-73d1574bd7b8"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": {
+          "type": "file--file",
+          "id": "6307a5e3-bcf8-4c66-b7ce-ff143c4485df",
+          "meta": {
+            "alt": "An insect encased in clear yellow amber.",
+            "title": "",
+            "width": 1950,
+            "height": 900,
+            "drupal_internal__target_id": 61
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "09c699f1-ab9c-456f-b05a-6465a402520f",
+    "attributes": {
+      "drupal_internal__nid": 284,
+      "drupal_internal__vid": 544,
+      "status": true,
+      "title": "Very slippy-weather",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://collections.library.yale.edu/iiif/2/32348796/244,1219,2799,1292/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/visual/7e0b7854-4665-42aa-892d-8cdffc08ba24",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/visual/7e0b7854-4665-42aa-892d-8cdffc08ba24"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "0ae60547-4d67-4f99-9054-c235faeec4cd",
+    "attributes": {
+      "drupal_internal__nid": 285,
+      "drupal_internal__vid": 545,
+      "status": true,
+      "title": "Plate of the muscles",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://collections.library.yale.edu/iiif/2/32338454/0,380,3375,1558/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/visual/3f99988e-06a9-4c9b-950d-781a6673968c",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/visual/3f99988e-06a9-4c9b-950d-781a6673968c"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "f96da001-cc14-4457-8698-7426f2a0ef49",
+    "attributes": {
+      "drupal_internal__nid": 287,
+      "drupal_internal__vid": 557,
+      "status": true,
+      "title": "Bethune, Mary McLeod",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://collections.library.yale.edu/iiif/2/1091700/0,954,3623,1672/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/2ebde756-a09f-47af-adfa-b20add978450",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/2ebde756-a09f-47af-adfa-b20add978450"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "99f5eedc-24fa-411b-b757-b4bb1d3e2105",
+    "attributes": {
+      "drupal_internal__nid": 23,
+      "drupal_internal__vid": 558,
+      "status": true,
+      "title": "Mermaids, [1905], GEN MSS 551",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://collections.library.yale.edu/iiif/2/16696651/472,90,2926,1355/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/8a6d144b-9de5-44f9-845c-62b17f33dade",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/8a6d144b-9de5-44f9-845c-62b17f33dade"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "e6af9600-a252-4124-afc1-66abb64ce317",
+    "attributes": {
+      "drupal_internal__nid": 288,
+      "drupal_internal__vid": 562,
+      "status": true,
+      "title": "Mina Loy, Lamps photographs",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://collections.library.yale.edu/iiif/2/16598988/133,143,1729,798/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/dedeae04-d25b-41c6-b5db-ef33053b44f1",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/object/dedeae04-d25b-41c6-b5db-ef33053b44f1"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "da59afc2-2d37-40b2-be1e-e559c6254c16",
+    "attributes": {
+      "drupal_internal__nid": 105,
+      "drupal_internal__vid": 563,
+      "status": true,
+      "title": "Clay tablet with mathematical text. Old Babylonian, about 1900–1600 BCE. ",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:7fa084ca-d628-445e-9c43-0aa24cff8c0d/1143,679,3621,1804/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/908bc125-b177-47ff-b7a8-3ec202202b64",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/908bc125-b177-47ff-b7a8-3ec202202b64"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "35aa4a28-b9ef-4553-889c-1d93b4762aba",
+    "attributes": {
+      "drupal_internal__nid": 139,
+      "drupal_internal__vid": 567,
+      "status": true,
+      "title": "Du Bois, W. E. B. (William Edward Burghardt), 1946 July 18",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://collections.library.yale.edu/iiif/2/1088391/111,1261,3511,1617/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/961d9192-7db9-444f-a96c-dcdf041dc350",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/961d9192-7db9-444f-a96c-dcdf041dc350"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "2b484ca3-45af-4576-9c1f-008b611a3c38",
+    "attributes": {
+      "drupal_internal__nid": 283,
+      "drupal_internal__vid": 594,
+      "status": true,
+      "title": "Testing the Sirius",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://collections.library.yale.edu/iiif/2/32285794/720,1539,4110,1897/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/6e79b96c-8fee-4da1-aa2e-1e590904fcab",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/6e79b96c-8fee-4da1-aa2e-1e590904fcab"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "fb9587c0-1ca6-408a-a28e-dcd83e6fdc18",
+    "attributes": {
+      "drupal_internal__nid": 127,
+      "drupal_internal__vid": 765,
+      "status": true,
+      "title": "Gradual",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://collections.library.yale.edu/iiif/2/16037198/443,424,6831,3147/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-prd.collections.yale.edu/view/text/30230fce-df2a-4500-b657-78343d9935ad",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/text/30230fce-df2a-4500-b657-78343d9935ad"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "6cd8ae25-45a8-48f3-b48d-01d47f41097c",
+    "attributes": {
+      "drupal_internal__nid": 141,
+      "drupal_internal__vid": 766,
+      "status": true,
+      "title": "Birth certificate, passports, visas",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://collections.library.yale.edu/iiif/2/32264311/0,0,3314,1527/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-prd.collections.yale.edu/view/object/bd9c31d8-4639-4aff-ac55-51623a97ca86",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/bd9c31d8-4639-4aff-ac55-51623a97ca86"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "62fac824-43f0-471d-83bb-1d240553d39d",
+    "attributes": {
+      "drupal_internal__nid": 230,
+      "drupal_internal__vid": 876,
+      "status": true,
+      "title": "William Henry Fox Talbot, The Building of Nelson’s Column, ca.1843",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ycba:3318a30d-091f-418d-ab95-e2ed36ea6fb0/0,1342,5670,2617/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/938bcd48-51ec-41fb-8a7c-72fc2853672f",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": {
+        "uri": "https://collections.britishart.yale.edu/catalog/tms:74636",
+        "title": "",
+        "options": []
+      },
+      "field_url_path": "/view/object/938bcd48-51ec-41fb-8a7c-72fc2853672f"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "7c62aa35-3b0d-41a5-bd92-afc558d4c041",
+    "attributes": {
+      "drupal_internal__nid": 119,
+      "drupal_internal__vid": 877,
+      "status": true,
+      "title": "Sir Edwin Henry Landseer, Portrait of Mr. Van Amburgh, As He Appeared with His Animals at the London Theatres, 1846-1847",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ycba:145c67d5-4d28-4d36-af79-cc97d91507f0/4051,853,1950,900/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-prd.collections.yale.edu/view/object/1fcb17b6-ee18-498f-be52-3eed21aa6e60",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/1fcb17b6-ee18-498f-be52-3eed21aa6e60"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "983d7094-9948-4fe8-b031-ae1d489e7871",
+    "attributes": {
+      "drupal_internal__nid": 117,
+      "drupal_internal__vid": 878,
+      "status": true,
+      "title": "Joseph Mallord William Turner, Mer de Glace, in the Valley of Chamouni, Switzerland, 1803",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ycba:754b7be3-71ac-4613-945a-889d59f013a2/79,1594,7579,3498/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-prd.collections.yale.edu/view/object/17101e7b-cd93-436e-8a2f-b4d3d174458e",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/17101e7b-cd93-436e-8a2f-b4d3d174458e"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "7fcf5f55-aacf-44b9-bb6a-88b4c8e29056",
+    "attributes": {
+      "drupal_internal__nid": 88,
+      "drupal_internal__vid": 879,
+      "status": true,
+      "title": "Samuel Palmer, The Harvest Moon, ca. 1833",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ycba:a9fb0a49-b8a0-45a3-bd40-1784c0f1f114/24,2025,5941,2742/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-prd.collections.yale.edu/view/object/143692ed-3e1c-4df7-beb0-6da5a5738d62",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/143692ed-3e1c-4df7-beb0-6da5a5738d62"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "9f9721d3-9093-44ed-866f-6d8892c663bb",
+    "attributes": {
+      "drupal_internal__nid": 116,
+      "drupal_internal__vid": 880,
+      "status": true,
+      "title": "William Henry Fox Talbot, Veronica in Bloom, between 1843 and 1844",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ycba:bb5a8e6a-6f0e-43a8-bfe0-86b08698c837/3068,9829,7714,3560/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-prd.collections.yale.edu/view/object/3ea3fae5-0f52-4ad9-ba55-fd91bdb075b9",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/3ea3fae5-0f52-4ad9-ba55-fd91bdb075b9"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "7c121d4c-f8ec-42df-8f08-07168b3caaa6",
+    "attributes": {
+      "drupal_internal__nid": 111,
+      "drupal_internal__vid": 883,
+      "status": true,
+      "title": "Joseph Gott, A Greek Boxer Waiting His Turn, ca. 1838",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ycba:b9e6e6fb-c866-42c3-8e87-6d13df7d8f80/583,428,7305,3372/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-prd.collections.yale.edu/view/object/f9d349df-fabd-4bb2-a179-f882a71f0ab0",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/f9d349df-fabd-4bb2-a179-f882a71f0ab0"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "e5e1710f-6f52-4815-a894-570df3c14343",
+    "attributes": {
+      "drupal_internal__nid": 178,
+      "drupal_internal__vid": 885,
+      "status": true,
+      "title": " James Ward, A Human Skeleton, undated",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ycba:7d35cbff-aeda-49f5-b444-ae7377fbdc0a/416,635,5177,2389/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-prd.collections.yale.edu/view/object/94cb2c08-aa3c-42e0-8120-a875b3bce75c",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/94cb2c08-aa3c-42e0-8120-a875b3bce75c"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "78ea877f-b7fb-4266-af66-276397736d1b",
+    "attributes": {
+      "drupal_internal__nid": 180,
+      "drupal_internal__vid": 887,
+      "status": true,
+      "title": "William Bell Scott, Ailsa Craig, 1860",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ycba:558c67bc-30b9-4d36-a302-fa1bfe38ce43/132,1826,9548,4407/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-prd.collections.yale.edu/view/object/80b2b14c-4a9b-448d-9f90-ce98ea197576",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/80b2b14c-4a9b-448d-9f90-ce98ea197576"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "3f4c0387-ccf0-4956-9906-6cc2651af4ef",
+    "attributes": {
+      "drupal_internal__nid": 181,
+      "drupal_internal__vid": 888,
+      "status": true,
+      "title": "Spencer Frederick Gore, Design for Deer Hunting Mural in the Cabaret Theatre Club, 1912",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ycba:375e6e61-c0f1-483d-b712-b9950b31bcf4/107,375,8718,4024/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-prd.collections.yale.edu/view/object/e2296c8d-562d-4027-9263-f5b9f798bdb6",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/e2296c8d-562d-4027-9263-f5b9f798bdb6"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "211403b3-263e-49e0-aec2-518908694bb3",
+    "attributes": {
+      "drupal_internal__nid": 229,
+      "drupal_internal__vid": 889,
+      "status": true,
+      "title": "Joseph Mallord William Turner, Dort or Dordrecht: The Dort Packet-Boat from Rotterdam Becalmed, 1818",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ycba:4f227f08-7842-46cc-b05a-e3c6a4614cc1/100,2128,14370,6632/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/047181f4-2fdf-43fd-abbe-f16d7f9edc10",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": {
+        "uri": "https://collections.britishart.yale.edu/catalog/tms:34",
+        "title": "",
+        "options": []
+      },
+      "field_url_path": "/view/object/047181f4-2fdf-43fd-abbe-f16d7f9edc10"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "f2176220-5b2b-4d75-afd7-60f0651474c5",
+    "attributes": {
+      "drupal_internal__nid": 133,
+      "drupal_internal__vid": 890,
+      "status": true,
+      "title": "John Frederick Lewis, A Frank Encampment in the Desert of Mount Sinai. 1842 - The Convent of St. Catherine in the Distance, 1856",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ycba:bec6eb82-924c-4342-a199-ea2d7270996b/525,142,5854,2702/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux.collections.yale.edu/view/object/d4288f69-bc46-449b-9e93-32a483c0f6ec",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/d4288f69-bc46-449b-9e93-32a483c0f6ec"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "754f0f9f-f82a-4a16-bdbe-f0cc38781def",
+    "attributes": {
+      "drupal_internal__nid": 109,
+      "drupal_internal__vid": 958,
+      "status": true,
+      "title": "Paul Sandby, A View of Vinters at Boxley, Kent, with Mr. Whatman's Turkey Paper Mills, 1794",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ycba:fc745e7e-915a-4aa1-ab51-e1a062558a4a/1677,2155,4141,1911/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/36c1501a-60bd-4ed5-a2b1-2118c9f9abcf",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/36c1501a-60bd-4ed5-a2b1-2118c9f9abcf"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "f061e6d9-5c22-4ac8-ba90-a560b9282c6c",
+    "attributes": {
+      "drupal_internal__nid": 126,
+      "drupal_internal__vid": 1032,
+      "status": true,
+      "title": "Cipher Manuscript",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://collections.library.yale.edu/iiif/2/1006249/412,0,6822,3153/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/f2ef32fe-88a6-43f5-aa5a-a3a249af190d",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/f2ef32fe-88a6-43f5-aa5a-a3a249af190d"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "8c26302c-5aef-4967-bd32-35a87aa42ffe",
+    "attributes": {
+      "drupal_internal__nid": 348,
+      "drupal_internal__vid": 1129,
+      "status": true,
+      "title": "Hass harpsichord (German): 4879.1960",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:2ef549c8-15a3-475c-bd5a-2d2f450d1f56/40,95,1820,840/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux.collections.yale.edu/view/object/ddcefcd8-132b-4fd9-89c3-79a982f01f19",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/ddcefcd8-132b-4fd9-89c3-79a982f01f19"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "c99a6256-db8d-455f-a98a-c94406b43864",
+    "attributes": {
+      "drupal_internal__nid": 359,
+      "drupal_internal__vid": 1130,
+      "status": true,
+      "title": "Taskin harpsichord (French): 4866.1957",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:cd8aaa9e-309d-4e3e-bfad-f23ed262adb2/7,126,1990,919/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux.collections.yale.edu/view/object/e33cb15d-2cc9-482a-b9b3-745d1c3544f8",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/e33cb15d-2cc9-482a-b9b3-745d1c3544f8"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "34e0370e-4ebb-40cc-8945-80f90bbc96f2",
+    "attributes": {
+      "drupal_internal__nid": 353,
+      "drupal_internal__vid": 1131,
+      "status": true,
+      "title": "Hurdy gurdy (French): 4835.1932",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:daedf918-9e8a-4dd4-b4d0-db7c6af7573b/18,1470,8551,3947/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux.collections.yale.edu/view/object/49930fa7-3def-4c59-8105-4df752768eed",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/49930fa7-3def-4c59-8105-4df752768eed"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "a6344518-606d-4a89-8f88-a28826a359cd",
+    "attributes": {
+      "drupal_internal__nid": 358,
+      "drupal_internal__vid": 1132,
+      "status": true,
+      "title": "Serpent (English): 3658.1967",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:fc98c252-e71b-4f46-aadf-3edd88f592ea/30,269,1487,686/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux.collections.yale.edu/view/object/85da17c2-37d7-48e2-8133-dfeaabf8703a",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/85da17c2-37d7-48e2-8133-dfeaabf8703a"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "9ce62961-4571-4170-b30a-49ca32db2d74",
+    "attributes": {
+      "drupal_internal__nid": 350,
+      "drupal_internal__vid": 1142,
+      "status": true,
+      "title": "Conch trumpet (Peruvian, Moche): 3750.1972",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:24f1cc95-a25b-430e-b89b-11a338ecda0d/300,343,1400,646/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux.collections.yale.edu/view/object/6a61c248-3e9d-40cb-9d1f-cb095c5f4226",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/6a61c248-3e9d-40cb-9d1f-cb095c5f4226"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "84c2ff9b-c4e3-468e-848a-e1ba9a81ea75",
+    "attributes": {
+      "drupal_internal__nid": 349,
+      "drupal_internal__vid": 1143,
+      "status": true,
+      "title": "Stainer violin (Austrian): 4738.1962",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:d122ccb8-e0ec-4345-93fc-f8900003a4e7/0,987,1329,613/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux.collections.yale.edu/view/object/7e2eb7f8-cbe9-4490-87f2-5e93d799af3f",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/7e2eb7f8-cbe9-4490-87f2-5e93d799af3f"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "1cb9036f-edbb-4b99-9471-a6305b6302d3",
+    "attributes": {
+      "drupal_internal__nid": 357,
+      "drupal_internal__vid": 1144,
+      "status": true,
+      "title": "Ruckers harpsichord (Flemish): 4878.1960",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:d77b85f5-edc2-45f1-be08-b4ad8748101d/307,416,1470,678/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux.collections.yale.edu/view/object/3c5aa37c-dc86-4605-beba-1c6ea0af0d7a",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/3c5aa37c-dc86-4605-beba-1c6ea0af0d7a"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "f3b42070-ac6b-4e30-8385-588d831ded4a",
+    "attributes": {
+      "drupal_internal__nid": 352,
+      "drupal_internal__vid": 1145,
+      "status": true,
+      "title": "Triple-neck guitar (French): 4582.1960",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:e01f6334-ea43-4096-ace5-0e013bd9772e/0,194,1329,613/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux.collections.yale.edu/view/object/a2413eaa-f16a-4054-8f9d-86052bf350d0",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/a2413eaa-f16a-4054-8f9d-86052bf350d0"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "ac921ae9-ed21-41c7-b847-4f1da82e30f1",
+    "attributes": {
+      "drupal_internal__nid": 351,
+      "drupal_internal__vid": 1146,
+      "status": true,
+      "title": "Table bell (Chinese): 1164.1972",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:612133dc-9810-42e0-84ae-d18d044d0b7d/440,1555,4743,2189/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux.collections.yale.edu/view/object/5ae73415-cb75-483d-8bda-04db5b6b89f4",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/5ae73415-cb75-483d-8bda-04db5b6b89f4"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "f53fb72d-73fb-4f2c-acc0-eb00b7c3710a",
+    "attributes": {
+      "drupal_internal__nid": 354,
+      "drupal_internal__vid": 1147,
+      "status": true,
+      "title": "Streicher grand piano (Austrian, woman maker), 4974.1900",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:1aa73e33-f68c-43dd-8e7c-c2c9c7dfe8b2/3,620,1794,828/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux.collections.yale.edu/view/object/c965c9f8-363f-4a72-a6fb-7093f097c7ac",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/c965c9f8-363f-4a72-a6fb-7093f097c7ac"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "76e5344d-c0e1-44b6-b9b2-9ff54c2ea610",
+    "attributes": {
+      "drupal_internal__nid": 356,
+      "drupal_internal__vid": 1148,
+      "status": true,
+      "title": "Mbonga (African): 1078.1972",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:9dee90f1-d9b3-4efb-a716-f64b423b3e2c/999,1578,4712,2175/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux.collections.yale.edu/view/object/d2cecac3-4efc-4bf4-932d-32f0f0169eb7",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/d2cecac3-4efc-4bf4-932d-32f0f0169eb7"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "d73e1446-ae3a-4b04-b0d3-2b50bfe83056",
+    "attributes": {
+      "drupal_internal__nid": 84,
+      "drupal_internal__vid": 1973,
+      "status": true,
+      "title": "Helmingham Herbal and Bestiary, folios 16v-17r (detail), circa 1500, watercolor and gouache on parchment.  ",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [
+        "1"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ycba:2ddd1f05-477e-4a59-a826-6d349bea16b5/581,290,6224,2873/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/76b1228d-c7cb-4d55-8ad1-99ce4cfbd71a",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/76b1228d-c7cb-4d55-8ad1-99ce4cfbd71a"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "dfa2b96f-1e2e-449c-980a-e57d142029c0",
+    "attributes": {
+      "drupal_internal__nid": 182,
+      "drupal_internal__vid": 1999,
+      "status": true,
+      "title": "John Robert Cozens, The Lake of Albano and Castle Gandolfo, ca. 1779",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [
+        "1"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ycba:95b7ecd2-c296-4b89-82b0-c1648a6ebc57/8,1612,7325,3381/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/55c26e2a-0384-4f14-b07a-7267adcb049b",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/55c26e2a-0384-4f14-b07a-7267adcb049b"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "093fe900-cd49-419c-bc2e-e3ca4a624bb1",
+    "attributes": {
+      "drupal_internal__nid": 179,
+      "drupal_internal__vid": 2000,
+      "status": true,
+      "title": "Baptista Boazio, The Famouse West Indian Voyadge, [London]:1589?.",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [
+        "1"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ycba:1dc614dd-e5d7-4b4b-8b0e-c1a07c4ca19a/184,238,6510,3005/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-prd.collections.yale.edu/view/object/6b9ddea0-4e72-40b1-a8e4-b142618be27b",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/6b9ddea0-4e72-40b1-a8e4-b142618be27b"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "67f5fde4-6a94-41e6-9f89-af8bf249ef83",
+    "attributes": {
+      "drupal_internal__nid": 118,
+      "drupal_internal__vid": 2001,
+      "status": true,
+      "title": "Negretti & Zambra, Stereographoscope, London, circa 1875, wood, brass, glass.",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [
+        "1"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ycba:5f1ff72b-20e8-4e8a-9f81-e88c8af03609/33,1245,7382,3407/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-prd.collections.yale.edu/view/text/f9491e96-7bf1-47b7-92b6-9726335fb654",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/text/f9491e96-7bf1-47b7-92b6-9726335fb654"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--landing_page_image",
+    "id": "254eae58-203f-4c85-80c5-7110212aed39",
+    "attributes": {
+      "drupal_internal__nid": 228,
+      "drupal_internal__vid": 2002,
+      "status": true,
+      "title": "Reeves & Sons, Box of pigments and implements for painting on china, London: ca. 1880, wood box, with pigments, varnish, glass muller, ceramic palettes, and brushes.",
+      "promote": false,
+      "sticky": false,
+      "field_chit_unit": [
+        "1"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ycba:bce290b6-7991-4c4b-866b-2c7f3c69bf3d/272,864,3133,1446/1950,900/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_landing_page_image_link": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/object/269930f8-40ed-422d-8e32-92dbc3a0d44f",
+        "title": "",
+        "options": []
+      },
+      "field_link_to_unit_record": null,
+      "field_url_path": "/view/object/269930f8-40ed-422d-8e32-92dbc3a0d44f"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "860ea0e7-4f54-4948-bf08-04d9d40367a0",
+          "meta": {
+            "drupal_internal__target_id": "landing_page_image"
+          }
+        }
+      },
+      "field_landing_page_image": {
+        "data": null
+      }
+    }
+  }
+]

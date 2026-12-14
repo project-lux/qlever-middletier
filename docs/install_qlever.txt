@@ -1,0 +1,104 @@
+
+
+# Data Pipeline
+
+## Yale Spinup
+
+Create a new Ubuntu 24 spinup with at least 16 CPUs, 64G, 2Tb disk
+
+
+
+## Install postgres
+
+Postgres is now the only dependency for data management.
+
+### Macos
+* Install Postgres: https://postgresapp.com/
+* Optionally pgAdmin: https://www.pgadmin.org/download/pgadmin-4-macos/
+
+### Ubuntu
+
+sudo su -
+apt upgrade
+apt install postgresql python3-venv
+su - postgres
+createuser <username>
+createdb <username> --owner=<username>
+
+
+
+## Build the environment
+
+mkdir lux
+cd lux
+python3 -m venv ENV
+source ENV/bin/activate
+mkdir dev instance pipeline
+cd dev
+git clone https://github.com/project-lux/data-pipeline.git
+cd data-pipeline
+pip install -r requirements.txt
+pip install -e .
+pip install -e '.[google]'
+cd ../../pipeline
+lux initialize --no-redis --clone
+# Set the google sheets identifier in ~/.lux/default.env
+lux artifact --stale
+lux testinstall
+mkdir pg
+lux pg-tune --sql pg   # and follow the instructions, including restarting postgres
+lux config set system allow_network true
+
+lux download --source aat,ulan,tgn
+lux reconcile --baseline --skip-missing-indexes
+lux download --source lcsh,lcnaf,wikidata,dnb,geonames,wof
+
+
+
+
+
+
+
+# Qlever
+
+## Building the image
+
+sudo su -
+apt install python3-pip python3-venv
+apt update
+apt install -y wget gpg ca-certificates
+wget -qO - https://packages.qlever.dev/pub.asc | gpg --dearmor | sudo tee /usr/share/keyrings/qlever.gpg > /dev/null
+echo "deb [arch=amd64 signed-by=/usr/share/keyrings/qlever.gpg] https://packages.qlever.dev/ $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}") main" | tee /etc/apt/sources.list.d/qlever.list
+apt update
+apt install qlever
+logout
+
+python3 -m venv ENV
+source ENV/bin/activate
+pip install qlever
+
+
+## Building the indexes in an instance
+
+cd /data
+mkdir qlever
+cd qlever
+mkdir files
+cd files
+aws s3 sync s3://yale-lux-data/lux-nt/ .
+mv Qleverfile ..
+cd ..
+qlever index
+
+
+## Install qlever-ui
+
+git clone https://github.com/qlever-dev/qlever-ui.git
+cd qlever-ui
+echo "Edit $(pwd)/start.sh if you want to change the default host and/or port"
+python3 -m venv ENV
+source ENV/bin/activate
+pip install .
+python manage.py migrate
+echo "run 'python manage.py createsuperuser' and follow the instructions to create an admin"
+echo "Then run nohup ./start.sh &"

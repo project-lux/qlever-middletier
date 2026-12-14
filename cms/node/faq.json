@@ -1,0 +1,704 @@
+[
+  {
+    "type": "node--faq",
+    "id": "182cc1fe-893b-47db-bc03-02f4812a5b84",
+    "attributes": {
+      "drupal_internal__nid": 307,
+      "drupal_internal__vid": 636,
+      "status": true,
+      "title": "Can I get a list of collection managers, curators, or subject specialists for Yale’s collections?  ",
+      "body": "<p>There are separate lists for each of Yale's collecting units:</p>\n\n<ul>\n\t<li><a href=\"https://web.library.yale.edu/subject-specialists\">Yale University Library Subject Specialists</a></li>\n\t<li>Yale University Art Gallery: <a href=\"https://artgallery.yale.edu/research-and-learning/curatorial-areas\">Curatorial Areas</a> and <a href=\"https://artgallery.yale.edu/contact-us\">Directory&nbsp;</a></li>\n\t<li><a href=\"https://peabody.yale.edu/explore/collections\">Yale Peabody Museum Collections</a>&nbsp;</li>\n\t<li><a href=\"https://britishart.yale.edu/collections-departments\">Yale Center for British Art Collections Departments&nbsp;</a></li>\n</ul>",
+      "field_faq_tag": [
+        "1"
+      ],
+      "field_sort_weight": -15
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "04be3644-3510-4aa8-9bc8-991fd88c4de1",
+          "meta": {
+            "drupal_internal__target_id": "faq"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--faq",
+    "id": "a4846b24-3e45-4047-9789-3fe69de40ecb",
+    "attributes": {
+      "drupal_internal__nid": 309,
+      "drupal_internal__vid": 650,
+      "status": true,
+      "title": "Can I search in LUX using different languages or character sets?",
+      "body": "<p>LUX can search and render non-Latin scripts. Note that search results will depend on the underlying data. If you search in a non-Latin script, LUX records that do not contain those characters will not appear, even if they are in the target language. To successfully search in languages that use non-Latin scripts, searches may need to be transliterated into roman characters. Most cultural heritage units on campus use the Library of Congress romanization system, which you can learn more about <a href=\"https://www.loc.gov/catdir/cpso/roman.html\">here</a>. &nbsp;</p>",
+      "field_faq_tag": [
+        "2"
+      ],
+      "field_sort_weight": -19
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "04be3644-3510-4aa8-9bc8-991fd88c4de1",
+          "meta": {
+            "drupal_internal__target_id": "faq"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--faq",
+    "id": "4c53ef54-0336-47e7-928b-15b2e05850f5",
+    "attributes": {
+      "drupal_internal__nid": 318,
+      "drupal_internal__vid": 700,
+      "status": true,
+      "title": "Can I save links to LUX records in my browser or in citation tools?",
+      "body": "<p>Links to LUX records can be saved to your browser. LUX currently has no way to link or export to citation tools.&nbsp; Each Campus Division catalog offers different ways to export records to your citation manager.&nbsp; This is a planned LUX feature for the future.&nbsp;</p>",
+      "field_faq_tag": [
+        "5"
+      ],
+      "field_sort_weight": -14
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "04be3644-3510-4aa8-9bc8-991fd88c4de1",
+          "meta": {
+            "drupal_internal__target_id": "faq"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--faq",
+    "id": "d0a8966a-557f-4536-8fc9-9a31251c9a1e",
+    "attributes": {
+      "drupal_internal__nid": 293,
+      "drupal_internal__vid": 794,
+      "status": true,
+      "title": "What is LUX?",
+      "body": "<p>LUX is a single point of discovery for Yale’s cultural heritage and natural history items from Yale University Library, the Yale Center for British Art, the Yale Peabody Museum, and the Yale University Art Gallery. These collections include works of art, archives, books, scientific specimens, and other collection items held at the University. LUX also includes records for people, groups, places, concepts, and events connected to items in Yale’s collections. &nbsp;</p>",
+      "field_faq_tag": [
+        "1"
+      ],
+      "field_sort_weight": -25
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "04be3644-3510-4aa8-9bc8-991fd88c4de1",
+          "meta": {
+            "drupal_internal__target_id": "faq"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--faq",
+    "id": "3efe3678-b07e-423e-8af6-d0326e1d9bc3",
+    "attributes": {
+      "drupal_internal__nid": 306,
+      "drupal_internal__vid": 800,
+      "status": true,
+      "title": "Can I share LUX records and search results with others?",
+      "body": "<p>Yes, you can share, save, or bookmark the URL of&nbsp; any page in LUX, including individual records as well as search results. We aim to keep LUX links as persistent and stable as possible, but changes in the underlying data contributed to LUX could cause saved links to fail or show different results.</p>",
+      "field_faq_tag": [
+        "1"
+      ],
+      "field_sort_weight": -18
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "04be3644-3510-4aa8-9bc8-991fd88c4de1",
+          "meta": {
+            "drupal_internal__target_id": "faq"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--faq",
+    "id": "c8604391-549d-4cf9-9a22-58b05cc2a885",
+    "attributes": {
+      "drupal_internal__nid": 330,
+      "drupal_internal__vid": 813,
+      "status": true,
+      "title": "Can I bookmark, save or share my Advanced Search? ",
+      "body": "<p><span><span><span><span><span><span>Yes!&nbsp; LUX builds your search query into the URL.&nbsp; If you would like to save or share any LUX searches, just copy and paste the URL address into a document for saving or email/text to share.&nbsp; </span></span></span></span></span></span></p>",
+      "field_faq_tag": [
+        "3"
+      ],
+      "field_sort_weight": -17
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "04be3644-3510-4aa8-9bc8-991fd88c4de1",
+          "meta": {
+            "drupal_internal__target_id": "faq"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--faq",
+    "id": "1f307c54-e3bc-4be7-ae6a-52a6b41de554",
+    "attributes": {
+      "drupal_internal__nid": 314,
+      "drupal_internal__vid": 822,
+      "status": true,
+      "title": "Can I sort my results? And how are results ranked? ",
+      "body": "<p><span lang=\"EN\">By default, results are ranked by how often the search terms appear within the underlying data. &nbsp;&nbsp;Each tab in LUX offers sorting options, including a random option that shuffles the order of the displayed results. &nbsp;&nbsp; &nbsp;</span><span><span lang=\"EN\"><span></span></span></span></p>\n\n<p>&nbsp;</p>\n\n<p></p>",
+      "field_faq_tag": [
+        "4"
+      ],
+      "field_sort_weight": -16
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "04be3644-3510-4aa8-9bc8-991fd88c4de1",
+          "meta": {
+            "drupal_internal__target_id": "faq"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--faq",
+    "id": "f547aa1e-5244-4a6c-90fb-566c249ca44a",
+    "attributes": {
+      "drupal_internal__nid": 332,
+      "drupal_internal__vid": 918,
+      "status": true,
+      "title": "Technical Note about Advanced Search",
+      "body": "<p>The advanced search grammar is expressed in JSON and has the following rules:</p>\n\n<ul>\n\t<li>All types of search term are expressed as a JSON object, with the term itself given as the key of the object.</li>\n\t<li>There are three grouping terms, AND, OR, and NONE. Their value is an array of other terms, including grouping terms.</li>\n\t<li>Any relationship term that connects across types of record has a name, and a value which is another search term, expressed as a JSON object.</li>\n\t<li>Any terminal value, such as a string, URI, date or number, is expressed as a string or number.</li>\n\t<li>Additional details can be given with properties on the JSON object starting with _. This allows for comparison operators such as &gt;= to be specified, or to change the details listed in the gear options.</li>\n</ul>\n\n<p>&nbsp;</p>\n\n<p>{<br>\n&nbsp; &nbsp; \"AND\": [<br>\n&nbsp; &nbsp; &nbsp; &nbsp; {<br>\n&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; \"encounteredBy\": {\"id\": \"https://lux.collections.yale.edu/data/person/0e18b37e-cae6-4657-8d36-cebf83a5a36d\"}<br>\n&nbsp; &nbsp; &nbsp; &nbsp; },<br>\n&nbsp; &nbsp; &nbsp; &nbsp; {<br>\n&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; \"encounteredAt\": {<br>\n&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; \"OR\": [<br>\n&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\": \"wyoming\"},<br>\n&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br>\n&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; \"partOf\": {<br>\n&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; \"OR\": [<br>\n&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\": \"wyoming\"},<br>\n&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {<br>\n&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; \"partOf\": {<br>\n&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; \"OR\": [<br>\n&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {\"name\": \"wyoming\"}<br>\n&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ]<br>\n&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }<br>\n&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }<br>\n&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ]<br>\n&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }<br>\n&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }<br>\n&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ]<br>\n&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }<br>\n&nbsp; &nbsp; &nbsp; &nbsp; }<br>\n&nbsp; &nbsp; ]<br>\n}</p>\n\n<p>&nbsp;</p>\n",
+      "field_faq_tag": [
+        "3"
+      ],
+      "field_sort_weight": -11
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "04be3644-3510-4aa8-9bc8-991fd88c4de1",
+          "meta": {
+            "drupal_internal__target_id": "faq"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--faq",
+    "id": "86c846a1-febc-40fa-b842-9cafb05d2d5e",
+    "attributes": {
+      "drupal_internal__nid": 326,
+      "drupal_internal__vid": 931,
+      "status": true,
+      "title": "How do I use LUX?",
+      "body": "<p>Enter one or more words into the LUX search box and press enter or click on the magnifying glass icon to start your search. From there, you can browse the results, refine your search with filters, add new terms to your search, or click on the different tabs to see different kinds of LUX records that contain your search terms. For more information about searching, please click on the <strong>Simple Search</strong> and <strong>Advanced Search</strong> help buttons on the right. The help panels for <strong>Results Views</strong> and<strong> Item Records</strong> explain how to navigate LUX in more detail. To learn more about accessing and using items found in LUX, please read the information about<strong> Access to Collections</strong> and<strong> Rights and Usage</strong>.&nbsp;</p>",
+      "field_faq_tag": [
+        "1"
+      ],
+      "field_sort_weight": -23
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "04be3644-3510-4aa8-9bc8-991fd88c4de1",
+          "meta": {
+            "drupal_internal__target_id": "faq"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--faq",
+    "id": "d20877cb-42de-4492-a3e0-c82a83dd0332",
+    "attributes": {
+      "drupal_internal__nid": 304,
+      "drupal_internal__vid": 933,
+      "status": true,
+      "title": "What can I do with LUX?",
+      "body": "<p>Using LUX, you can discover objects and resources in libraries, cultural heritage and natural history collections across Yale, and the connections between them. You can then use LUX to explore further relationships with the people, places, concepts, and events connected to the items you find.&nbsp;</p>\n\n<p>Examples:<br>\n•&nbsp;&nbsp; &nbsp;Explore Yale's collections of objects related to armor and the representations of armor.<br>\n•&nbsp;&nbsp; &nbsp;See Objects collected by, and works about, James Jackson Jarves.<br>\n•&nbsp;&nbsp; &nbsp;Learn more about Dura Europos and collections in Yale’s museums and libraries.</p>\n\n<p>Use LUX to start your research, expand your research scope, or simply satisfy your curiosity about Yale's broad collections. You may be interested in LUX to help identify objects and their locations before planning a visit to Yale. You may be interested in LUX to start exploring materials in Yale's collections. Whatever you decide to use LUX for, it will complement nicely the resources you find outside of LUX in library and museum databases. LUX is for anyone and everyone to: study, learn, explore, discover, teach, and share.</p>",
+      "field_faq_tag": [
+        "1"
+      ],
+      "field_sort_weight": -21
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "04be3644-3510-4aa8-9bc8-991fd88c4de1",
+          "meta": {
+            "drupal_internal__target_id": "faq"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--faq",
+    "id": "c5e8d1ba-fd39-449a-9113-1584e36fb035",
+    "attributes": {
+      "drupal_internal__nid": 305,
+      "drupal_internal__vid": 934,
+      "status": true,
+      "title": "When might I want to use one of Yale’s other collection search portals? ",
+      "body": "<p>Although LUX brings together records for each of the Yale Campus Division collecting units, there are differences between what you can do in LUX and what you can find in the local catalog systems. &nbsp;</p>\n\n<p><strong>Yale Peabody Museum collections search</strong><br>\nLUX content is very similar to the Peabody Museum collections portal, but more details may be available via the portal, such as historical assessments of the type of specimen.</p>\n\n<p><strong>Yale Center for British Art collections search</strong><br>\nThe Yale Center for British Art (YCBA) collections search is somewhat different from LUX. The same collection data used in the YCBA collections search is used in LUX but presented and augmented differently. The YCBA catalog is focused on objects and items and does not have records for people, groups, places, or events. Both LUX and the YCBA collections search allow you to search across the YCBA’s art objects, rare books and manuscripts, archives, and reference library collections. However, the YCBA collections search offers additional information on YCBA exhibitions, links to other resources at the YCBA, and links to external bibliographic resources.</p>\n\n<p><strong>Yale University Art Gallery collections search</strong><br>\nLUX contains the same data as the Gallery’s collections search. LUX also has data from external sources that are not available through the Gallery’s search portal, allowing connections between the Gallery’s collection objects and other resources throughout Yale.&nbsp;</p>\n\n<p><strong>Yale Library’s Quicksearch</strong><br>\nLUX contains records from the Library’s online catalog (ORBIS) and the Archives at Yale Finding Aid database. It also includes digital images from the Library’s collections when there is a link from one of these two catalogs. LUX does not include the Law Library’s catalog (Morris). You will benefit from using both Quicksearch* and LUX for your research.</p>\n\n<ul>\n\t<li>Quicksearch provides access to journal articles and other content from external library-provided databases, and some digitized local material.</li>\n\t<li>Quicksearch provides access to all of Yale Library’s digitized collections.</li>\n\t<li>Quicksearch allows a comprehensive search of both ORBIS and Morris.</li>\n\t<li>Quicksearch allows you to order physical materials for pickup at a library, or for use in a library special collections reading room.</li>\n</ul>\n\n<p>*NOTE: Licensed electronic resources in Quicksearch require you to login in with your Yale University credentials. &nbsp;&nbsp;<br>\n&nbsp;</p>",
+      "field_faq_tag": [
+        "1"
+      ],
+      "field_sort_weight": -20
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "04be3644-3510-4aa8-9bc8-991fd88c4de1",
+          "meta": {
+            "drupal_internal__target_id": "faq"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--faq",
+    "id": "a90c65c6-2ec5-4c48-845c-7fed14dec78b",
+    "attributes": {
+      "drupal_internal__nid": 311,
+      "drupal_internal__vid": 935,
+      "status": true,
+      "title": "How can I specifically search for items held in more than one museum or library?",
+      "body": "<p>The Simple Search will search across all the Campus Divisions (museums and libraries) or Collections (departments, divisions, specific libraries) contributing records to LUX. Faceting to restrict your results to one museum or library will exclude other Campus Divisions from the set of results . To perform a more detailed search across divisions (for example, <em>show me ceramics held at the Yale Peabody Museum or the Yale University Art Galler</em>y), use the Advanced Search.</p>\n\n<p>Here is an example of an Advanced Search for ceramics held at the Yale Peabody Museum or Yale University Art Gallery: <a href=\"/view/results/objects?q={%22AND%22:[{%22OR%22:[{%22memberOf%22:{%22name%22:%22peabody%22}},{%22memberOf%22:{%22name%22:%22yale%20university%20art%20gallery%22}}]},{%22name%22:%22ceramics%22}]}\">View Search in LUX</a></p>",
+      "field_faq_tag": [
+        "2"
+      ],
+      "field_sort_weight": -17
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "04be3644-3510-4aa8-9bc8-991fd88c4de1",
+          "meta": {
+            "drupal_internal__target_id": "faq"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--faq",
+    "id": "1a6e8d44-8058-41f8-b7c4-f61328edbff0",
+    "attributes": {
+      "drupal_internal__nid": 319,
+      "drupal_internal__vid": 943,
+      "status": true,
+      "title": "What are Data Sources? ",
+      "body": "<p>Data Sources allows you to view the internal and external records that were used to build each record in LUX.</p>\n\n<ul>\n\t<li><strong>This record</strong>: display the JSON&nbsp;for this LUX record.</li>\n\t<li><strong>Yale Contributing Records</strong>: view Yale's museum and library records that contribute to&nbsp;this LUX record.</li>\n\t<li><strong>External Contributing Records</strong>: follow links to&nbsp;external authority records that contribute to this LUX record.</li>\n</ul>\n\n<p>JSON is a common method for exchanging data over the web. You can save this JSON document locally using your browser's save function.</p>",
+      "field_faq_tag": [
+        "5"
+      ],
+      "field_sort_weight": -12
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "04be3644-3510-4aa8-9bc8-991fd88c4de1",
+          "meta": {
+            "drupal_internal__target_id": "faq"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--faq",
+    "id": "11bfec73-cd23-4834-acf7-acb73f986ca8",
+    "attributes": {
+      "drupal_internal__nid": 315,
+      "drupal_internal__vid": 950,
+      "status": true,
+      "title": "Why doesn't this library object record have much information, and how do I see more? \t",
+      "body": "<p>Most<strong>&nbsp;Objects&nbsp;</strong>have a section called: \"<strong>This object includes the following works</strong>\" and these links will connect you to the corresponding&nbsp;<strong>Works</strong>&nbsp;page for this item.&nbsp; You will find the full bibliographic description here, as well as link to access the full record using the original catalog record for the item in the “<strong>How do I see it?</strong>” section.&nbsp;</p>\n\n<p>•&nbsp;&nbsp; &nbsp;Library identifiers, such as number and location information, appear on the Object record, along with direct links to an online version, when available. Yale users may be asked to log in for links to online resources.</p>\n\n<p>•&nbsp;&nbsp; &nbsp;Archival items provide a link to the Archives at Yale record from the Object record, under “How do I see it?” &nbsp;</p>\n\n<p>•&nbsp;&nbsp; &nbsp;Archival collections records (Finding Aids) will only appear under the Works tab.</p>",
+      "field_faq_tag": [
+        "5"
+      ],
+      "field_sort_weight": -20
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "04be3644-3510-4aa8-9bc8-991fd88c4de1",
+          "meta": {
+            "drupal_internal__target_id": "faq"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--faq",
+    "id": "6f405c67-2276-49b1-ae83-482d51b38358",
+    "attributes": {
+      "drupal_internal__nid": 316,
+      "drupal_internal__vid": 951,
+      "status": true,
+      "title": "Why can't I see subject headings or rights information on Object records?",
+      "body": "<p><span><span><span><span><span><span>If you are seeking subject information on items objects, please note that this information will be in the corresponding Work record for the item (Textual Work or Visual Item).&nbsp; Follow the link(s) provided in under: “<strong>This object includes the following works</strong>” to view this additional information.&nbsp; If there are subjects listed, the item's Work record will include a \"Subjects\" section. On the right-hand side of the screen the \"<strong>Can I re-use it?</strong>\" section will include rights information for the Work.&nbsp;&nbsp;&nbsp;&nbsp;</span></span></span></span></span></span></p>\n\n<p><span><span><span><span><span><span>Objects do not have a Subjects section. Intellectual property rights do not apply to them because they are physical things and have physical property rights instead, like ownership.</span></span></span></span></span></span></p>",
+      "field_faq_tag": [
+        "5"
+      ],
+      "field_sort_weight": -18
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "04be3644-3510-4aa8-9bc8-991fd88c4de1",
+          "meta": {
+            "drupal_internal__target_id": "faq"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--faq",
+    "id": "81f2965c-b4e9-4f9c-91d6-c0c7b8654abd",
+    "attributes": {
+      "drupal_internal__nid": 317,
+      "drupal_internal__vid": 952,
+      "status": true,
+      "title": "How do I use the image viewer?",
+      "body": "<p>The embedded Universal Viewer in LUX displays &nbsp;digital images from its collections using the IIIF (<a href=\"https://iiif.io/\">International Image Interoperability Framework</a>) standard.&nbsp;</p>\n\n<p>Click on the thumbnail image to open the image viewer. &nbsp;You may see multiple images. Click on one and roll over the image with your mouse to see the control icons. You can zoom in and out with the plus and minus icons , rotate the image using the turning arrow icon, and expand the view with the square full screen icon. In the lower left there is an icon to download the image.</p>\n\n<p></p>",
+      "field_faq_tag": [
+        "5"
+      ],
+      "field_sort_weight": -16
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "04be3644-3510-4aa8-9bc8-991fd88c4de1",
+          "meta": {
+            "drupal_internal__target_id": "faq"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--faq",
+    "id": "824b890d-df94-4d25-bee3-4ea953334ad0",
+    "attributes": {
+      "drupal_internal__nid": 331,
+      "drupal_internal__vid": 1027,
+      "status": true,
+      "title": "Can I browse all of the Advanced Search Options? ",
+      "body": "<p><span><span><span><span><span><span>The following lists show all of the Advanced Search dropdown options for each of the LUX Tab categories.&nbsp; As you construct your Advanced Search, you will see these options appear in the dropdown menus, along with the icon to show which Tab category you are adding to the search.</span></span></span></span></span></span></p>\n\n<p><strong><span><span><span><span><span><span>OBJECTS</span></span></span></span></span></span></strong></p>\n\n<ul>\n\t<li aria-level=\"1\" style=\"list-style-type:disc\"><strong>Anywhere</strong> - Search for Objects by terms anywhere in the record.</li>\n\t<li aria-level=\"1\"><strong>Are Online</strong> - Search for Works with Online Versions.</li>\n\t<li aria-level=\"1\"><strong>Categorized As</strong> - Search for Objects that are categorized with the specified Concept or Type terms.</li>\n\t<li aria-level=\"1\"><strong>Created At </strong>- Search for Objects that were created at the specified Places.</li>\n\t<li aria-level=\"1\"><strong>Created By -</strong> Search for Objects that were created by the specified People &amp; Groups.</li>\n\t<li aria-level=\"1\"><strong>Created Date -</strong> Search for Objects by the date on which they were created.</li>\n\t<li aria-level=\"1\"><strong>Created Using Technique -</strong> Search for Objects that were created using the specified Technique.</li>\n\t<li aria-level=\"1\"><strong>Dimension: Any -</strong> Search for Objects by selecting a comparison operator and entering a value to be compared against each of the object's dimensions. The unit is centimeters.</li>\n\t<li aria-level=\"1\"><strong>Dimension: Depth -</strong> Search for Objects by selecting a comparison operator and entering a value to be compared against the object's depth dimension. The unit is centimeters.</li>\n\t<li aria-level=\"1\"><strong>Dimension: Height -</strong> Search for Objects by selecting a comparison operator and entering a value to be compared against the object's height dimension. The unit is centimeters.</li>\n\t<li aria-level=\"1\"><strong>Dimension: Width -</strong> Search for Objects by selecting a comparison operator and entering a value to be compared against the object's width dimension. The unit is centimeters.</li>\n\t<li aria-level=\"1\"><strong>Encountered At -</strong> Search for Objects that were encountered or found at the specified Place. This is primarily used for Specimens.</li>\n\t<li aria-level=\"1\"><strong>Encountered By -</strong> Search for Objects that were encountered or found by the specified People &amp; Groups. This is primarily used for Specimens.</li>\n\t<li aria-level=\"1\"><strong>Encountered Date -</strong> Search for Objects by the date on which they were encountered or found.</li>\n\t<li aria-level=\"1\"><strong>Have Digital Image -</strong> Search for Objects for which digital images are available.</li>\n\t<li aria-level=\"1\"><strong>ID -</strong> Search for Works by their LUX data URI (starting with https://lux.collections.yale.edu/data/work/ and followed by a UUID, not the URI with /view/ in it).</li>\n\t<li aria-level=\"1\"><strong>Identifier -</strong> Search for Works by a string identifier, such as a call number, or an external authority URI, such as BNF, DNB or wikidata.</li>\n\t<li aria-level=\"1\"><strong>Include Works -</strong> Search for Objects that include the specified Works. Use this option to include additional criteria from Works records in your search.</li>\n\t<li aria-level=\"1\"><strong>Language -</strong> Search for Works in the specified Language.</li>\n\t<li aria-level=\"1\"><strong>Name -</strong> Enter term(s) to be found within the title or name of the Work.</li>\n\t<li aria-level=\"1\"><strong>Object Class -</strong> Search for records categorized as either a “Physical Object” or a “Digital Object”&nbsp;</li>\n\t<li aria-level=\"1\"><strong>Material -</strong> Search for Objects that are made of the specified Material (used primarily for art works).</li>\n\t<li><strong>Member of -</strong> Search for Objects that are members of the specified Collection, Exhibition or Archive.</li>\n</ul>\n\n<p>&nbsp;</p>\n\n<hr>\n<p><strong>WORKS</strong></p>\n\n<ul>\n\t<li aria-level=\"1\" style=\"list-style-type:disc\"><strong>About Concept </strong>- Search for Works that are about the specified Concept or Type terms.</li>\n\t<li aria-level=\"1\"><strong>About People &amp; Groups -</strong> Search for Works that are about the specified People &amp; Groups.</li>\n\t<li aria-level=\"1\"><strong>About Places -</strong> Search for Works that are about the specified Places.</li>\n\t<li aria-level=\"1\"><strong>Anywhere -</strong> Enter term(s) to be found anywhere in the record.</li>\n\t<li aria-level=\"1\"><strong>Are Online -</strong> Search for Works with Online Versions.</li>\n\t<li aria-level=\"1\"><strong>Are in the Public Domain -</strong> Search for Works that have been identified as public domain/no copyright materials.</li>\n\t<li aria-level=\"1\"><strong>Categorized As -</strong> Search for Works that are categorized with the specified Concept or Type terms.</li>\n\t<li aria-level=\"1\"><strong>Created At -</strong> Search for Works that were created at the specified Places.</li>\n\t<li aria-level=\"1\"><strong>Created By -</strong> Search for Works that were authored or created by the specified People &amp; Groups.</li>\n\t<li aria-level=\"1\"><strong>Created Date -</strong> Search for Works by the date on which they were authored or created. Note the difference with Publication Date.</li>\n\t<li aria-level=\"1\"><strong>Have Digital Image -</strong> Search for Works for which digital images are available.</li>\n\t<li aria-level=\"1\"><strong>ID - </strong>Search for Works by their LUX data URI (starting with https://lux.collections.yale.edu/data/work/ and followed by a UUID, not the URI with /view/ in it).</li>\n\t<li aria-level=\"1\"><strong>Identifier -</strong> Search for Works by a string identifier, such as a call number, or an external authority URI, such as BNF, DNB or wikidata.</li>\n\t<li aria-level=\"1\"><strong>Included In Objects -</strong> Search for Works that are included in the specified Objects. Use this option to include criteria from Objects in your search.</li>\n\t<li aria-level=\"1\"><strong>Language - </strong>Search for Works in the specified Language.</li>\n\t<li aria-level=\"1\"><strong>Name </strong>- Enter term(s) to be found within the title or name of the Work.</li>\n\t<li aria-level=\"1\"><strong>Published At -</strong> Search for Works that were published by the specified People &amp; Groups. Note the difference with Creation Place, which is where the text was originally created.</li>\n\t<li aria-level=\"1\"><strong>Published By -</strong> Search for Works that were published by the specified People &amp; Groups. Note the difference with Creation People &amp; Groups that originally wrote the text or conceived the work.</li>\n\t<li aria-level=\"1\"><strong>Published Date - </strong>Search for Works by the date on which they were published. Note the difference with Creation Date, which is when the work was originally conceived by its creator.</li>\n\t<li aria-level=\"1\"><strong>Work Class - </strong>Search for records categorized as either a “Visual Work” or a “Textual Work”.</li>\n</ul>\n\n<p>&nbsp;</p>\n\n<hr>\n<p><strong>PEOPLE &amp; GROUPS</strong></p>\n\n<ul>\n\t<li aria-level=\"1\" style=\"list-style-type:disc\"><strong>Anywhere -</strong> Search for People &amp; Groups by terms anywhere in the record.</li>\n\t<li aria-level=\"1\"><strong>Born/Formed At - </strong>Search for People &amp; Groups that were born or formed in the specified Place.</li>\n\t<li aria-level=\"1\"><strong>Born/Formed Date -</strong> Search People &amp; Groups by the date on which they were born or formed.</li>\n\t<li aria-level=\"1\"><strong>Carried Out -</strong> Search for People &amp; Groups that carried out the specified Event.</li>\n\t<li aria-level=\"1\"><strong>Categorized As - </strong>Search for People &amp; Groups that are categorized with the specified Concept or Type terms.</li>\n\t<li aria-level=\"1\"><strong>Created Object - </strong>Search for People &amp; Groups that created the specified Objects.</li>\n\t<li aria-level=\"1\"><strong>Created Works -</strong> Search for People &amp; Groups that authored or created the specified Works.</li>\n\t<li aria-level=\"1\"><strong>Curated - </strong>Search for Groups responsible for the curation of Yale's collections.</li>\n\t<li aria-level=\"1\"><strong>Died/Dissolved At -</strong> Search for People &amp; Groups that died or were dissolved in the specified Place.</li>\n\t<li aria-level=\"1\"><strong>Died/Dissolved Date -</strong> Search for People &amp; Groups by the date on which they died or were dissolved.</li>\n\t<li aria-level=\"1\"><strong>Encountered - </strong>Search for People &amp; Groups that encountered or found the specified Objects.</li>\n\t<li aria-level=\"1\"><strong>Founded By -</strong> Search for Groups by the specified People that were responsible for their foundation.</li>\n\t<li aria-level=\"1\"><strong>Founded Group -</strong> Search for People who were responsible for the foundation of the specified Groups.</li>\n\t<li aria-level=\"1\"><strong>Gender -</strong> Search for People by the specified Gender. This information comes from external sources, and gender information may not match expected results.</li>\n\t<li aria-level=\"1\"><strong>Have Digital Image -</strong> Search for People &amp; Groups for which digital images are available.</li>\n\t<li aria-level=\"1\"><strong>Have Member&nbsp;-</strong> Search for Groups that have the specified People &amp; Groups as members.</li>\n\t<li aria-level=\"1\"><strong>ID -</strong> Search for People &amp; Groups by their LUX data URI (starting with https://lux.collections.yale.edu/data/agent/ and followed by a UUID, not the URI with /view/ in it).</li>\n\t<li aria-level=\"1\"><strong>Identifier -</strong> Search for People &amp; Groups by a string identifier or an external authority URI, such as ULAN, VIAF or wikidata.</li>\n\t<li aria-level=\"1\"><strong>Influenced - </strong>Search for People &amp; Groups that influenced the specified Concepts.</li>\n\t<li aria-level=\"1\"><strong>Member of -</strong> Search for People &amp; Groups that are members of other Groups.</li>\n\t<li aria-level=\"1\"><strong>Name -</strong> Enter term(s) to be found within the title or name of the Person or Group.</li>\n\t<li aria-level=\"1\"><strong>Nationality -</strong> Search for People &amp; Groups with the specified Nationality.</li>\n\t<li aria-level=\"1\"><strong>Occupation -</strong> Search for a People &amp; Groups with the specified Occupation.</li>\n\t<li aria-level=\"1\"><strong>Person or Group Class -</strong> Search only records that are a Person or search only for records that are a Group.</li>\n\t<li aria-level=\"1\"><strong>Professionally Active At -</strong> Search for People &amp; Groups that were professionally active in the specified Places.</li>\n\t<li aria-level=\"1\"><strong>Professionally Active Date -</strong> Search for People &amp; Groups by the dates on which they were professionally active.</li>\n\t<li aria-level=\"1\"><strong>Published -</strong> Search for People &amp; Groups that published the specified Works.</li>\n\t<li aria-level=\"1\"><strong>Subject Of -</strong> Search for People &amp; Groups that are the subject of the specified Works.</li>\n</ul>\n\n<p>&nbsp;</p>\n\n<hr>\n<p><strong>PLACES</strong></p>\n\n<ul>\n\t<li><strong>Anywhere</strong> - Search for Places by terms anywhere in the record.</li>\n\t<li><strong>Categorized As </strong>- Search for Places that are categorized with the specified Concept or Type terms.</li>\n\t<li><strong>Have&nbsp;Digital Image</strong> - Search for Places for which digital images are available.</li>\n\t<li><strong>ID</strong> - Search for Places by their LUX data URI (starting with https://lux.collections.yale.edu/data/place/ and followed by a UUID, not the URI with /view/ in it).</li>\n\t<li><strong>Identifier</strong> - Search for Places by a string identifier or an external authority URI, such as TGN, Geonames or wikidata.</li>\n\t<li><strong>Influenced -</strong> Search for Places that influenced the specified Concepts.&nbsp;</li>\n\t<li><strong>Name </strong>- Enter term(s) to be found within the title or name of the Place.</li>\n\t<li><strong>Part Of</strong> - Search for Places that are within the specified Place.</li>\n\t<li><strong>Place of Activity Of </strong>- Search for Places where the specified People &amp; Groups were professionally active.</li>\n\t<li><strong>Place of Birth/Formation Of </strong>- Search for Places where People &amp; Groups were born or formed.</li>\n\t<li><strong>Place of Creation Of</strong> - Search for Places where Works were Created.</li>\n\t<li><strong>Place of Creation Of </strong>- Search for Places where the specified Objects were created.</li>\n\t<li><strong>Place of Death Of </strong>- Search for Places where the specified People &amp; Groups died or were dissolved.</li>\n\t<li><strong>Place of Encounter Of </strong>- Search for Places where the specified Objects were encountered.</li>\n\t<li><strong>Place of Event </strong>- Search for Places where the specified Events occurred.</li>\n\t<li><strong>Place of Publication Of&nbsp;</strong>- Search for Places where the specified Works were published.</li>\n\t<li><strong>Subject Of </strong>- Search for Places that are the subject of the specified Works.</li>\n</ul>\n\n<p>&nbsp;</p>\n\n<hr>\n<p><strong>CONCEPTS</strong></p>\n\n<ul>\n\t<li><strong>Anywhere </strong>- Search for Concept &amp; Types by terms anywhere in the record.</li>\n\t<li><strong>Broader Concept</strong> - Search for Concept terms that are hierarchically narrower than the specified broader term.</li>\n\t<li><strong>Categorized As</strong> - Search for Concept and Type terms that are categorized with the specified Concept or Type terms.</li>\n\t<li><strong>Category for Concepts&nbsp;</strong>- Search for Concept and Type terms that are the category of the specified Concept &amp; Type terms.</li>\n\t<li><strong>Category for Events&nbsp;</strong>- Search for Concept and Type terms that are the category of the specified Events.</li>\n\t<li><strong>Category for Objects&nbsp;</strong>- Search for Concept and Type terms that are the category of the specified Objects.</li>\n\t<li><strong>Category for People &amp; Groups </strong>- Search for Concept and Type terms that are the category of the specified People &amp; Groups.</li>\n\t<li><strong>Category for Places</strong> - Search for Concept and Type terms that are the category of the specified Places.</li>\n\t<li><strong>Category for Works&nbsp;</strong>- Search for Concept and Type terms that are the category of the specified Works.</li>\n\t<li><strong>Concept Class -</strong> Search for records categorized as either a \"Measurement Unit\", \"Language\", \"Material\", \"Currency\", or a \"General Concept\".</li>\n\t<li><strong>Gender of </strong>- Search for Concept terms that describe the Gender of the specified People &amp; Groups. This information comes from external sources, and gender information may not match expected results.</li>\n\t<li><strong>Has Digital Image</strong> - Search for Concept and Type terms for which digital images are available.</li>\n\t<li><strong>ID</strong> - Search for Concept or Type terms by their LUX data URI (starting with https://lux.collections.yale.edu/data/concept/ and followed by a UUID, not the URI with /view/ in it).</li>\n\t<li><strong>Identifier </strong>- Search for Concept or Type terms by a string identifier or an external authority URI, such as AAT, LCSH or wikidata.</li>\n\t<li><strong>Influenced -</strong> Search for Concepts that influenced that specified Concepts.&nbsp;</li>\n\t<li><strong>Influenced By Concepts -</strong> Search for concepts which are influenced by the specified Concepts.&nbsp;</li>\n\t<li><strong>Influenced By Events -</strong> Search for Concepts which are influenced by the specified Events.</li>\n\t<li><strong>Influenced By People &amp; Groups -</strong> Search for Concepts which are influenced by the specified People &amp; Groups.&nbsp;</li>\n\t<li><strong>Influenced By Places -</strong> Search for Concepts which are influenced by the specified Places.&nbsp;</li>\n\t<li><strong>Language of Work</strong> - Search for Concept terms that describe the Language of the specified Work.</li>\n\t<li><strong>Material Of </strong>- Search for Concepts that are the material of the specified Object (used primarily for art works).</li>\n\t<li><strong>Name </strong>- Enter term(s) to be found within the title or name of the Concept or Type.</li>\n\t<li><strong>Narrower Concept</strong> - Search for Concept terms that are hierarchically broader than the specified Narrower term.</li>\n\t<li><strong>Nationality Of </strong>- Search for Concept terms that describe the Nationality of the specified People &amp; Groups.</li>\n\t<li><strong>Occupation Of </strong>- Search for Concept terms that describe the Occupation of the specified People &amp; Groups.</li>\n\t<li><strong>Subject Of </strong>- Search for Concept &amp; Type terms that are the subject of the specified Works.</li>\n\t<li><strong>Technique Of </strong>- Search for Concept and Type terms that are the creation technique of the specified Objects</li>\n</ul>\n\n<p>&nbsp;</p>\n\n<hr>\n<p><strong>EVENTS</strong></p>\n\n<ul>\n\t<li><strong>Anywhere</strong> - Search for Events by terms anywhere in the record.</li>\n\t<li><strong>Carried Out By</strong> - Search for Events that were carried out by the specified People &amp; Groups</li>\n\t<li><strong>Categorized As </strong>- Search for Events that are categorized with the specified Concept or Type terms.</li>\n\t<li><strong>End Date</strong> - Search for Events by the date on which they ended.</li>\n\t<li><strong>Event Class </strong>- Search for records categorized as either a \"Period\" or an \"Activity\".</li>\n\t<li><strong>ID </strong>- Search for Events by their LUX data URI (starting with https://lux.collections.yale.edu/data/event/ and followed by a UUID, not the URI with /view/ in it).</li>\n\t<li><strong>Identifier </strong>- Search for Events by a string identifier, such as an Accession Number, or an external authority URI, such as VIAF or wikidata.</li>\n\t<li><strong>Influenced -</strong> Search for Events that influenced the specified Concepts.&nbsp;</li>\n\t<li><strong>Name</strong> - Enter term(s) to be found within the title or name of the Event.</li>\n\t<li><strong>Start Date</strong> - Search for Events by the date on which they started.</li>\n\t<li><strong>Took Place At</strong> - Search for Events which occurred at the specified Place.</li>\n\t<li><strong>Used </strong>- Search for Events which used the specified records.</li>\n</ul>\n\n<p>&nbsp;</p>\n\n<p>&nbsp;</p>\n",
+      "field_faq_tag": [
+        "3"
+      ],
+      "field_sort_weight": -15
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "04be3644-3510-4aa8-9bc8-991fd88c4de1",
+          "meta": {
+            "drupal_internal__target_id": "faq"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--faq",
+    "id": "e513058c-9d4f-4320-9457-dd6cd4add1d9",
+    "attributes": {
+      "drupal_internal__nid": 313,
+      "drupal_internal__vid": 1028,
+      "status": true,
+      "title": "Why is it important to look at both the Objects and Works tabs?",
+      "body": "<p>LUX distinguishes objects from works, and many items in LUX have separate or parallel Object and Works records. &nbsp;<br>\n<br>\n•&nbsp;&nbsp; &nbsp;<strong>Objects </strong>results include information about the characteristics of the physical or digital object. Specimens, art objects, and individual copies of library materials will appear as objects.<br>\n•&nbsp;&nbsp; &nbsp;<strong>Works </strong>records describe the content of an artwork or contain the full bibliographic description of content of a textual item. Texts, archival materials, and visual content are found under Works.<br>\n•&nbsp;&nbsp; &nbsp;<strong>Objects </strong>and <strong>Works </strong>have completely different options for filtering, via facets in the left column.</p>\n\n<p>Most LUX records have a box that indicates links&nbsp;between <strong>Objects</strong> and <strong>Works.</strong>&nbsp; &nbsp;</p>\n\n<p>What does this mean?</p>\n\n<ul>\n\t<li>The Object record for the &nbsp;Yale Art Gallery’s painting by John Trumbull called <a href=\"/view/visual/1abc1218-5538-4698-8cd9-7fdd691a6276\"><em>The Declaration of Independence, July 4, 1776</em></a> includes the digital image, detailed information about the object, a link to the record in the Gallery catalog, and more. It does not list all the subject headings and people depicted. Follow the link to the <strong>Visual Item</strong> to see the full description of this painting’s visual content, along with a copyright statement.&nbsp; Follow the link back to the <strong>Physical Item</strong>&nbsp;to return to the <strong>Object </strong>record.&nbsp;</li>\n\t<li>Artworks from the Yale Center for British Art have detailed descriptions on the <strong>Object </strong>record with links to <strong>Works</strong>, like the example above. However, items such as prints, archives, reference materials, and other rare books and manuscripts will have more detailed records under <strong>Works</strong>. For these items, it is important to follow the&nbsp;links to the <strong>Visual Item</strong>&nbsp;or <strong>Textual Work</strong>&nbsp;to see a fuller description of the text or visual work. &nbsp;</li>\n\t<li>This latter case &nbsp;is even more apparent for materials from the Yale Library’s collections. &nbsp;In the Objects tab, Library objects can be filtered by Item Type (books, archival items, etc.), Collection, or Campus Division. You should always follow the link from an object to the <strong>Textual Work</strong>&nbsp;record&nbsp;to see a fuller bibliographic description.&nbsp;</li>\n\t<li>Use the <strong>Works </strong>tab to explore a rich set of facets and filters about the visual and textual works represented in LUX. &nbsp;Remember, this tab is describing content, not objects, so call numbers, accession numbers, and location information will NOT appear on a Works record. Follow the&nbsp;link to the&nbsp;<strong>Physical Item</strong>&nbsp;to see more information about a specific physical or digital copy. One work record may have multiple copies <strong>Physical Items</strong>&nbsp;listed.</li>\n</ul>\n\n<p>What can you find in Works?</p>\n\n<ul>\n\t<li>Explore textual records and works by or about a person or group.</li>\n\t<li>Find people or subjects depicted in artworks or mentioned in text.</li>\n\t<li>Filter by language or date.</li>\n</ul>\n\n<p><strong>Note:</strong> Yale Peabody Museum specimens are only found in the Objects tab.</p>\n\n<p><strong>Note: </strong>Archival collections are only found in the Works tab, but specific archival items can be found in the Objects tab.</p>",
+      "field_faq_tag": [
+        "4"
+      ],
+      "field_sort_weight": -19
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "04be3644-3510-4aa8-9bc8-991fd88c4de1",
+          "meta": {
+            "drupal_internal__target_id": "faq"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--faq",
+    "id": "46420c3f-1983-4e24-a2bd-f9651f120b8e",
+    "attributes": {
+      "drupal_internal__nid": 308,
+      "drupal_internal__vid": 1057,
+      "status": true,
+      "title": "How do I search LUX?\t",
+      "body": "<p>Enter one or more search terms (keywords) into the LUX search box:</p><ul><li>Use double quotation marks to search for two or more adjacent terms as a phrase: “<em>george washington carver\"</em><ul><li>Note that each search term is stemmed and wildcarded by default in simple search.</li><li>Use Advanced Search gear options to turn off stemming and wildcarding.</li><li>Example: <a href=\"/view/results/objects?q=%7B%22text%22%3A%22%5C%22the+bluest+eye%5C%22%22%2C%22_lang%22%3A%22en%22%7D&amp;sq=%22the+bluest+eye%22\"><em>\"The Bluest Eye\"</em></a> in simple search will retrieve results for <em>\"blue eyes\"</em> as adjacent terms.&nbsp;</li><li>Example:<em> </em><a href=\"/view/results/objects?q=%7B%22AND%22%3A%5B%7B%22text%22%3A%22%5C%22the+bluest+eye%5C%22%22%2C%22_lang%22%3A%22en%22%2C%22_options%22%3A%5B%22unstemmed%22%2C%22unwildcarded%22%5D%7D%5D%7D\"><em>\"The Bluest Eye\"</em></a> in advanced search with stemming and wildcarding turned off in the gear options will retrieve results for only the words <em>\"the\"</em>, &nbsp;<em>\"bluest\"</em> and <em>\"eye\"</em> as adjacent terms.&nbsp;</li></ul></li><li>Connect multiple keywords or phrases with: <strong>AND</strong>, <strong>OR</strong>, or <strong>-</strong>&nbsp;(hyphen), where AND combines terms, OR includes either term, and – excludes a term.<ul><li><em>dog AND cat s</em>earches for records that contain both dog and cat&nbsp;</li><li><em>dog OR cat</em>&nbsp;searches for records that contain either dog or cat&nbsp;</li><li><em>dog -cat s</em>earches for records that contain dog, but not cat</li></ul></li><li>Group search terms or phrases with parentheses:<strong> (term AND term) OR (term AND term)</strong>.<ul><li><em>(dog OR cat) AND chicken -duck s</em>earches for records that contain either dog or cat, and contain chicken, but do not contain duck</li></ul></li><li>Common words (such as a, an, the) will be ignored</li></ul><p>&nbsp;<br>Wildcard searching uses a symbol to replace a character or a string of characters to search for variant spellings:</p><ul><li>A minimum of three characters is required.</li><li>An asterisk symbol (<strong>*</strong>) will replace multiple characters.<ul><li><em>child*</em> could find child, children and childhood..</li></ul></li><li>A question mark symbol (?) will replace a single character.<ul><li><em>wom?n </em>could find women, woman, womxn, and womyn</li></ul></li><li>Multiple wildcards can be used in a single search term or phrase</li><li>The wildcard search can begin with an asterisk, but the string needs to have at least three more characters&nbsp;&nbsp;<br>&nbsp;</li></ul>",
+      "field_faq_tag": [
+        "2"
+      ],
+      "field_sort_weight": -20
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "04be3644-3510-4aa8-9bc8-991fd88c4de1",
+          "meta": {
+            "drupal_internal__target_id": "faq"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--faq",
+    "id": "7b51605c-1669-4d43-aca4-7b700c7fb25f",
+    "attributes": {
+      "drupal_internal__nid": 296,
+      "drupal_internal__vid": 1067,
+      "status": true,
+      "title": "When would I want to use Advanced Search?",
+      "body": "<p>There are endless reasons and opportunities for using Advanced Search to explore across Yale’s cultural heritage collections. LUX uses a data model that creates billions of relationships that can be explored via Advanced Search and also encountered as you navigate through LUX.</p><p><strong>Please note</strong>: Advanced Search features do not currently appear on mobile devices. Users of mobile devices will see the following error message: Lux is optimized for desktop use. Some features are not available on mobile devices.</p><p>You can use Advanced Search options to specify where your search terms appear across different kinds of LUX records, or you can use LUX to target very specific data in one specific place. This allows you to create specific and targeted search queries that are unique to LUX.</p><p>Compare the following examples:</p><ul><li>A <a href=\"/view/results/objects/?q=%7B%22AND%22%3A%5B%7B%22text%22%3A%22othniel%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22marsh%22%2C%22_lang%22%3A%22en%22%7D%5D%7D&amp;sq=othniel+marsh\">simple LUX keyword search</a> for Othniel Marsh will return records that have the words othniel and marsh anywhere in any record. You can see that there are results in multiple tabs: Objects, Works, People &amp; Groups, and Concepts</li><li>A more targeted Advanced Search is generated by the system from a “Show All results” link: <a href=\"/view/results/objects?q=%7B%22AND%22%3A%5B%7B%22producedBy%22%3A%7B%22id%22%3A%22https%3A%2F%2Flux.collections.yale.edu%2Fdata%2Fperson%2Fe24b2be2-1cb9-4152-a50d-855fdfbcb4c9%22%7D%7D%2C%7B%22classification%22%3A%7B%22id%22%3A%22https%3A%2F%2Flux.collections.yale.edu%2Fdata%2Fconcept%2Fe9f947cd-c8c4-4852-a72e-f62fc6de6388%22%7D%7D%5D%7D\">Gelatin Silver Prints by the artist Minor White</a>. Click on the [+] to view the search.</li><li>Another Advanced Search provides a complex example to search broadly across concepts to retrieve results from the Library, the Peabody Museum and the Art Gallery:<br><a href=\"/view/results/objects?q=%7B&quot;OR&quot;%3A%5B%7B&quot;AND&quot;%3A%5B%7B&quot;OR&quot;%3A%5B%7B&quot;name&quot;%3A&quot;Yosemite&quot;%7D%2C%7B&quot;encounteredAt&quot;%3A%7B&quot;name&quot;%3A&quot;Yosemite&quot;%7D%7D%5D%7D%2C%7B&quot;OR&quot;%3A%5B%7B&quot;AND&quot;%3A%5B%7B&quot;encounteredDate&quot;%3A&quot;1850-12-31&quot;%2C&quot;_comp&quot;%3A&quot;&gt;&quot;%7D%2C%7B&quot;encounteredDate&quot;%3A&quot;1900-01-01&quot;%2C&quot;_comp&quot;%3A&quot;&lt;&quot;%7D%5D%7D%2C%7B&quot;AND&quot;%3A%5B%7B&quot;producedDate&quot;%3A&quot;1850-12-31&quot;%2C&quot;_comp&quot;%3A&quot;&gt;&quot;%7D%2C%7B&quot;producedDate&quot;%3A&quot;1900-01-01&quot;%2C&quot;_comp&quot;%3A&quot;&lt;&quot;%7D%5D%7D%5D%7D%2C%7B&quot;classification&quot;%3A%7B&quot;OR&quot;%3A%5B%7B&quot;name&quot;%3A&quot;painting&quot;%7D%2C%7B&quot;name&quot;%3A&quot;print&quot;%7D%2C%7B&quot;name&quot;%3A&quot;plant&quot;%7D%2C%7B&quot;name&quot;%3A&quot;drawing&quot;%7D%2C%7B&quot;name&quot;%3A&quot;photo*&quot;%7D%5D%7D%7D%5D%7D%2C%7B&quot;carries&quot;%3A%7B&quot;AND&quot;%3A%5B%7B&quot;OR&quot;%3A%5B%7B&quot;aboutPlace&quot;%3A%7B&quot;name&quot;%3A&quot;yosemite&quot;%7D%7D%2C%7B&quot;aboutConcept&quot;%3A%7B&quot;name&quot;%3A&quot;yosemite&quot;%7D%7D%5D%7D%2C%7B&quot;OR&quot;%3A%5B%7B&quot;AND&quot;%3A%5B%7B&quot;createdDate&quot;%3A&quot;1850-12-31&quot;%2C&quot;_comp&quot;%3A&quot;&gt;&quot;%7D%2C%7B&quot;createdDate&quot;%3A&quot;1900-01-01&quot;%2C&quot;_comp&quot;%3A&quot;&lt;&quot;%7D%5D%7D%2C%7B&quot;AND&quot;%3A%5B%7B&quot;publishedDate&quot;%3A&quot;1850-12-31&quot;%2C&quot;_comp&quot;%3A&quot;&gt;&quot;%7D%2C%7B&quot;publishedDate&quot;%3A&quot;1900-01-01&quot;%2C&quot;_comp&quot;%3A&quot;&lt;&quot;%7D%5D%7D%5D%7D%5D%7D%7D%5D%7D\">Find plants, paintings, and photographic prints produced/encountered in Yosemite in the latter half of the 19th century.</a></li></ul><p>Here are a few more common uses of Advanced Search. You can follow these links and edit the search to have it meet your needs:</p><ul><li>Connect information from across different kinds of LUX records.<ul><li><a href=\"/view/results/objects?q=%7B%22AND%22:%5b%7B%22classification%22:%7B%22name%22:%22painting%22%7D%7D,%7B%22carries%22:%7B%22aboutAgent%22:%7B%22encountered%22:%7B%22classification%22:%7B%22name%22:%22fossil%22%7D%7D%7D%7D%7D%5d%7D\">Find paintings of people who encountered fossils</a>.<br><em>objects classified as paintings&nbsp;that include works about people &amp; groups that encountered objects classified as fossil</em></li></ul></li><li>Finding items in more than one collection (member of…)<ul><li><a href=\"/view/results/objects?q=%7B%22AND%22:[%7B%22OR%22:[%7B%22memberOf%22:%7B%22name%22:%22peabody%22%7D%7D,%7B%22memberOf%22:%7B%22name%22:%22yale%20university%20art%20gallery%22%7D%7D]%7D,%7B%22name%22:%22ceramics%22%7D]%7D\">Items with the word ceramics in the name held at the Yale Peabody Museum or Yale University Art Gallery</a>.</li></ul></li><li>Limiting results to only Museum collections (not member of Yale University Library collections)<ul><li><a href=\"/view/results/objects?q=%7B%22AND%22%3A%5B%7B%22NOT%22%3A%5B%7B%22memberOf%22%3A%7B%22name%22%3A%22library%22%7D%7D%5D%7D%2C%7B%22OR%22%3A%5B%7B%22text%22%3A%22botany%22%7D%2C%7B%22text%22%3A%22flowers%22%7D%2C%7B%22text%22%3A%22plants%22%7D%5D%7D%5D%7D\">Search for Objects that mention botany, flowers or plants, without seeing results from the Library collections</a>.</li></ul></li><li>Using Advanced Search criteria from both Objects and Works<ul><li><a href=\"/view/results/objects?q=%7B&quot;AND&quot;%3A%5B%7B&quot;carries&quot;%3A%7B&quot;AND&quot;%3A%5B%7B&quot;createdBy&quot;%3A%7B&quot;name&quot;%3A&quot;shakespeare&quot;%7D%7D%2C%7B&quot;publishedDate&quot;%3A&quot;1623-01-01&quot;%2C&quot;_comp&quot;%3A&quot;%3D&quot;%7D%5D%7D%7D%2C%7B&quot;name&quot;%3A&quot;+Mr.+William+Shakespeares+comedies%2C+histories+%26+tragedies+%3A+published+according+to+the+true+originall+copies&quot;%2C&quot;_options&quot;%3A%5B&quot;unstemmed&quot;%2C&quot;unwildcarded&quot;%5D%2C&quot;_complete&quot;%3Atrue%7D%5D%7D\">How can I find Yale’s copies of Shakespeare’s First Folio?</a></li><li><a href=\"/view/results/objects?q=%7B%22OR%22:[%7B%22AND%22:[%7B%22classification%22:%7B%22name%22:%22sculpture%22%7D%7D,%7B%22material%22:%7B%22name%22:%22bronze%22%7D%7D]%7D,%7B%22AND%22:[%7B%22carries%22:%7B%22AND%22:[%7B%22classification%22:%7B%22name%22:%22sculpture%22%7D%7D,%7B%22text%22:%22bronze%22%7D]%7D%7D,%7B%22NOT%22:[%7B%22memberOf%22:%7B%22name%22:%22internet%22%7D%7D]%7D]%7D]%7D\">What bronze sculptures does Yale have in its library and museum collections?</a></li></ul></li></ul>",
+      "field_faq_tag": [
+        "3"
+      ],
+      "field_sort_weight": -25
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "04be3644-3510-4aa8-9bc8-991fd88c4de1",
+          "meta": {
+            "drupal_internal__target_id": "faq"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--faq",
+    "id": "b9cba93a-ed90-4ce4-820f-d40b77b77785",
+    "attributes": {
+      "drupal_internal__nid": 334,
+      "drupal_internal__vid": 1069,
+      "status": true,
+      "title": "Creating an Advanced Search",
+      "body": "<p>There are three ways to craft an Advanced Search in LUX</p><ol><li><strong>Edit an Advanced Search from a Simple Search</strong><br>As you search in LUX, you always have the option at the top of the screen to <strong>Switch to Advanced Search</strong>.&nbsp; This allows you to add additional specific search criteria to your current search.</li><li><strong>Edit an Advanced Search from a link</strong><br>As you navigate through LUX, you may find yourself on a results page that shows a collapsed Advanced Search, that shows a <strong>[+]</strong> icon.&nbsp; Open this icon to see the system generated Advanced Search that brought you to this page. You may edit and change these searches to get different results. &nbsp; By looking at these systems searches, you will gain a deeper understanding of how Advanced Search works.&nbsp; Note, the system replaces the ID with the primary name of the search term, and this text field cannot be edited.</li><li><strong>Start an Advanced Search through the landing page.</strong><br>To explore advanced search through the landing page you must click the <strong>Advanced Search</strong> button below the search bar.&nbsp; Select one of the six available types to explore: Objects, Works, People or Groups, Places, Concepts and Events.&nbsp; This will bring to the start of the <strong>Advanced Search</strong> query builder.</li></ol><ul><li>A more targeted <strong>Advanced Search</strong> retrieves records for <a href=\"/view/results/objects?q=%7B%22AND%22:[%7B%22encounteredBy%22:%7B%22id%22:%22https://lux.collections.yale.edu/data/person/0e18b37e-cae6-4657-8d36-cebf83a5a36d%22%7D%7D,%7B%22encounteredAt%22:%7B%22OR%22:[%7B%22name%22:%22nebraska%22%7D,%7B%22partOf%22:%7B%22OR%22:[%7B%22name%22:%22nebraska%22%7D,%7B%22partOf%22:%7B%22OR%22:[%7B%22name%22:%22nebraska%22%7D]%7D%7D]%7D%7D]%7D%7D]%7D\">fossils that a Person named Othniel Charles Marsh found in a place called Nebraska or any place that is part of a place called Nebraska.</a></li><li>Another Advanced Search provides a complex example to search broadly across concepts to retrieve results from the Library, the Peabody Museum and the Art Gallery:<br><a href=\"/view/results/objects?q=%7B%22OR%22%3A%5B%7B%22AND%22%3A%5B%7B%22OR%22%3A%5B%7B%22name%22%3A%22Yosemite%22%7D%2C%7B%22encounteredAt%22%3A%7B%22name%22%3A%22Yosemite%22%7D%7D%5D%7D%2C%7B%22OR%22%3A%5B%7B%22AND%22%3A%5B%7B%22encounteredDate%22%3A%221850-12-31%22%2C%22_comp%22%3A%22%3E%22%7D%2C%7B%22encounteredDate%22%3A%221900-01-01%22%2C%22_comp%22%3A%22%3C%22%7D%5D%7D%2C%7B%22AND%22%3A%5B%7B%22producedDate%22%3A%221850-12-31%22%2C%22_comp%22%3A%22%3E%22%7D%2C%7B%22producedDate%22%3A%221900-01-01%22%2C%22_comp%22%3A%22%3C%22%7D%5D%7D%5D%7D%2C%7B%22classification%22%3A%7B%22OR%22%3A%5B%7B%22name%22%3A%22painting%22%7D%2C%7B%22name%22%3A%22print%22%7D%2C%7B%22name%22%3A%22plant%22%7D%2C%7B%22name%22%3A%22drawing%22%7D%2C%7B%22name%22%3A%22photo*%22%7D%5D%7D%7D%5D%7D%2C%7B%22carries%22%3A%7B%22AND%22%3A%5B%7B%22OR%22%3A%5B%7B%22aboutPlace%22%3A%7B%22name%22%3A%22yosemite%22%7D%7D%2C%7B%22aboutConcept%22%3A%7B%22name%22%3A%22yosemite%22%7D%7D%5D%7D%2C%7B%22OR%22%3A%5B%7B%22AND%22%3A%5B%7B%22createdDate%22%3A%221850-12-31%22%2C%22_comp%22%3A%22%3E%22%7D%2C%7B%22createdDate%22%3A%221900-01-01%22%2C%22_comp%22%3A%22%3C%22%7D%5D%7D%2C%7B%22AND%22%3A%5B%7B%22publishedDate%22%3A%221850-12-31%22%2C%22_comp%22%3A%22%3E%22%7D%2C%7B%22publishedDate%22%3A%221900-01-01%22%2C%22_comp%22%3A%22%3C%22%7D%5D%7D%5D%7D%5D%7D%7D%5D%7D\">Find plants, paintings, and photographic prints produced/encountered in Yosemite in the latter half of the 19th century.&nbsp;</a></li></ul><p><strong>Contextual Help</strong></p><p>As you start to work with Advanced Search, notice the <strong>Help</strong> block on the right side of the screen.&nbsp; As you <strong>make selections</strong> or <strong>hover over options</strong> in Advanced Search, the text in this block will change to help you choose the best option.&nbsp;</p>",
+      "field_faq_tag": [
+        "3"
+      ],
+      "field_sort_weight": -23
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "04be3644-3510-4aa8-9bc8-991fd88c4de1",
+          "meta": {
+            "drupal_internal__target_id": "faq"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--faq",
+    "id": "1ceaada8-4008-4b6e-957e-0ebe029f993e",
+    "attributes": {
+      "drupal_internal__nid": 312,
+      "drupal_internal__vid": 1164,
+      "status": true,
+      "title": "What are each of these tabs? ",
+      "body": "<p>The top bar of tabs in LUX provides a unique set of results, customized for each category (or record type). Each tab has its own set of facets and ways of exploring Yale’s cultural heritage collections data. Through these tabs, LUX exposes new relationships and pathways for exploring &nbsp;these collections. &nbsp;</p><p>Your results will show estimates for your search for the each of six main entity tabs. Each tab offers different facets and links to explore Yale's collections:</p><p>•&nbsp;&nbsp; &nbsp;<strong>Objects</strong>: These are records about physical and digital collection items. They describe artworks, specimens, and physical or digital copies of library items.<br>&nbsp;<br>•&nbsp;&nbsp; &nbsp;<strong>Works</strong>:&nbsp;These are records about linguistic, visual, and archival works (the content included in an object, or the arrangement of objects). They include bibliographic descriptions of library and archival collections, as well as information about the content depicted in visual works. &nbsp;</p><p>•&nbsp;&nbsp; &nbsp;<strong>Collections</strong>:&nbsp;These are records about archival and departmental collections, as well as exhibition sets and other collections of items.</p><p>•&nbsp;&nbsp; &nbsp;<strong>People &amp; Groups</strong>: These are records about people and groups represented in or otherwise connected to Yale's cultural heritage collections. They link to objects and works created or encountered by, about, or depicting these people and groups, and also link to many other relationships to explore, including other people and groups, locations, and concepts.</p><p>•&nbsp;&nbsp; &nbsp;<strong>Places</strong>: These are records about geographic locations represented in or otherwise connected to Yale's cultural heritage collections. They frequently include a map, geographic hierarchy, and links to objects and works directly connected to the place, along with many other people and concept relationships to explore.</p><p>•&nbsp;&nbsp; &nbsp;<strong>Concepts</strong>: These are records about conceptual subjects – not people or places – represented in or otherwise connected to Yale's cultural heritage collections. They include lists of works related to the concept and provide a hierarchy to explore, as well as connections to related places and people.&nbsp;</p><p>•&nbsp;&nbsp; &nbsp;<strong>Events</strong>: These are records about exhibitions, time periods, and other related events. They include lists of Yale objects that are part of these events.&nbsp;</p>",
+      "field_faq_tag": [
+        "4"
+      ],
+      "field_sort_weight": -20
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "04be3644-3510-4aa8-9bc8-991fd88c4de1",
+          "meta": {
+            "drupal_internal__target_id": "faq"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--faq",
+    "id": "a4dec281-1cce-4a32-9bed-2dc5b0f6ceaf",
+    "attributes": {
+      "drupal_internal__nid": 335,
+      "drupal_internal__vid": 1167,
+      "status": true,
+      "title": "Additional Advanced Search Examples",
+      "body": "<p><strong>OBJECTS:</strong></p><p>Start here to find records about physical and digital collection items. These records describe artworks, specimens, and physical or digital copies of library items.</p><ul><li><a href=\"/view/results/objects?q=%7B%22AND%22%3A%5B%7B%22carries%22%3A%7B%22aboutPlace%22%3A%7B%22OR%22%3A%5B%7B%22name%22%3A%22california%22%7D%2C%7B%22partOf%22%3A%7B%22OR%22%3A%5B%7B%22name%22%3A%22california%22%7D%2C%7B%22partOf%22%3A%7B%22name%22%3A%22california%22%7D%7D%5D%7D%7D%5D%7D%7D%7D%2C%7B%22classification%22%3A%7B%22name%22%3A%22painting%22%7D%7D%2C%7B%22producedBy%22%3A%7B%22startAt%22%3A%7B%22OR%22%3A%5B%7B%22name%22%3A%22europe%22%7D%2C%7B%22partOf%22%3A%7B%22OR%22%3A%5B%7B%22name%22%3A%22europe%22%7D%2C%7B%22partOf%22%3A%7B%22name%22%3A%22europe%22%7D%7D%5D%7D%7D%5D%7D%7D%7D%2C%7B%22producedDate%22%3A%221800-01-01%22%2C%22_comp%22%3A%22%3E%3D%22%7D%2C%7B%22producedDate%22%3A%221900-01-01%22%2C%22_comp%22%3A%22%3C%3D%22%7D%5D%7D\">Which paintings of California landscapes in the 19th Century were painted by Europeans?</a></li><li><a href=\"/view/results/objects?q=%7B%22AND%22:[%7B%22name%22:%22dirus%22%7D,%7B%22encounteredAt%22:%7B%22OR%22:[%7B%22name%22:%22california%22%7D,%7B%22partOf%22:%7B%22name%22:%22california%22%7D%7D,%7B%22partOf%22:%7B%22partOf%22:%7B%22name%22:%22california%22%7D%7D%7D]%7D%7D]%7D\">How can I find Canus Dirus specimens found anywhere in California?</a></li><li><a href=\"/view/results/objects?q=%7B%22AND%22:[%7B%22OR%22:[%7B%22memberOf%22:%7B%22name%22:%22peabody%22%7D%7D,%7B%22memberOf%22:%7B%22name%22:%22yale%20university%20art%20gallery%22%7D%7D]%7D,%7B%22name%22:%22ceramics%22%7D]%7D\">How can I explore ceramics in both the Yale Peabody Museum and the Yale Art Gallery collections?</a></li><li><a href=\"/view/results/objects?q=%7B%22AND%22%3A%5B%7B%22OR%22%3A%5B%7B%22carries%22%3A%7B%22aboutConcept%22%3A%7B%22name%22%3A%22dogs%22%7D%7D%7D%2C%7B%22name%22%3A%22dogs%22%7D%5D%7D%2C%7B%22hasDigitalImage%22%3A1%7D%5D%7D&amp;view=grid\">How can I find Objects with digital images (grid view) that include works about dogs, or objects that have dog in the title?</a></li><li><a href=\"/view/results/objects?q=%7B%22OR%22%3A%5B%7B%22encounteredBy%22%3A%7B%22startAt%22%3A%7B%22name%22%3A%22New+Haven%22%7D%7D%7D%2C%7B%22producedBy%22%3A%7B%22startAt%22%3A%7B%22name%22%3A%22New+Haven%22%7D%7D%7D%5D%7D\">Objects encountered OR produced by people who were born in New Haven.</a></li><li><a href=\"/view/results/objects?q=%7B&quot;AND&quot;%3A%5B%7B&quot;producedAt&quot;%3A%7B&quot;OR&quot;%3A%5B%7B&quot;id&quot;%3A&quot;https%3A%2F%2Flux.collections.yale.edu%2Fdata%2Fplace%2Fa52d0f47-f894-4134-b990-8291bead400f&quot;%7D%2C%7B&quot;partOf&quot;%3A%7B&quot;id&quot;%3A&quot;https%3A%2F%2Flux.collections.yale.edu%2Fdata%2Fplace%2Fa52d0f47-f894-4134-b990-8291bead400f&quot;%7D%7D%5D%7D%7D%2C%7B&quot;producedDate&quot;%3A&quot;1700-01-01&quot;%2C&quot;_comp&quot;%3A&quot;&gt;%3D&quot;%7D%2C%7B&quot;producedDate&quot;%3A&quot;1800-01-01&quot;%2C&quot;_comp&quot;%3A&quot;&lt;&quot;%7D%5D%7D\">What objects&nbsp;does Yale have that were&nbsp;created in&nbsp;London in the 18th century?</a></li></ul><p><strong>WORKS:</strong></p><p>Start here to find records about linguistic, visual, and archival works (the content included in an object, or the arrangement of objects). These records include bibliographic descriptions of library and archival collections, as well as information about the content depicted in visual works.&nbsp;</p><ul><li><a href=\"/view/results/works?q=%7B%22AND%22%3A%5B%7B%22createdBy%22%3A%7B%22gender%22%3A%7B%22name%22%3A%22female%22%7D%7D%7D%2C%7B%22createdBy%22%3A%7B%22startAt%22%3A%7B%22classification%22%3A%7B%22name%22%3A%22city%22%7D%7D%7D%7D%5D%7D&amp;wp=1&amp;wf=%7B%22AND%22%3A%5B%7B%22aboutPlace%22%3A%7B%22id%22%3A%22https%3A%2F%2Flux.collections.yale.edu%2Fdata%2Fplace%2Ff14804ea-6bd1-4bfb-9394-6f5428c83c34%22%7D%7D%5D%7D&amp;facetRequest=true\">Works by Women born in places categorized as cities.</a></li><li><a href=\"/view/results/works?q=%7B%22OR%22%3A%5B%7B%22aboutConcept%22%3A%7B%22name%22%3A%22juvenile+literature%22%7D%7D%2C%7B%22createdBy%22%3A%7B%22text%22%3A%22children%27s+literature%22%7D%7D%5D%7D\">Works about children’s literature or works created by people or groups that refer to juvenile literature.</a></li><li><a href=\"/view/results/works?q=%7B%22AND%22%3A%5B%7B%22aboutAgent%22%3A%7B%22name%22%3A%22gertrude+stein%22%7D%7D%2C%7B%22classification%22%3A%7B%22name%22%3A%22archives%22%7D%7D%5D%7D\">Archival Collections that reference Gertrude Stein.</a></li><li><a href=\"/view/results/works?q=%7B%22AND%22%3A%5B%7B%22OR%22%3A%5B%7B%22aboutAgent%22%3A%7B%22name%22%3A%22cleopatra%22%7D%7D%2C%7B%22aboutConcept%22%3A%7B%22name%22%3A%22cleopatra%22%7D%7D%5D%7D%2C%7B%22language%22%3A%7B%22name%22%3A%22german%22%7D%7D%5D%7D\">Works in German about Cleopatra.</a></li></ul><p><strong>COLLECTIONS:&nbsp;</strong></p><p>Start here to find records about archival and departmental collections, as well as exhibition sets and other collections of items.</p><ul><li><a style=\"border-width:0px;font:inherit;margin:0px;padding:0px;vertical-align:baseline;\" href=\"/view/results/collections?q=%7B%22AND%22%3A%5B%7B%22aboutAgent%22%3A%7B%22gender%22%3A%7B%22name%22%3A%22female%22%7D%7D%7D%2C%7B%22classification%22%3A%7B%22name%22%3A%22archives%22%7D%7D%5D%7D\" data-auth=\"NotApplicable\" rel=\"noopener noreferrer\" target=\"_blank\" data-linkindex=\"0\" title=\"https://lux.collections.yale.edu/view/results/collections?q=%7B%22AND%22%3A%5B%7B%22aboutAgent%22%3A%7B%22gender%22%3A%7B%22name%22%3A%22female%22%7D%7D%7D%2C%7B%22classification%22%3A%7B%22name%22%3A%22archives%22%7D%7D%5D%7D\">Collections categorized as archives about people categorized as women</a>.</li><li><a style=\"border-width:0px;font:inherit;margin:0px;padding:0px;vertical-align:baseline;\" href=\"/view/results/collections?q=%7B%22AND%22%3A%5B%7B%22aboutConcept%22%3A%7B%22name%22%3A%22Mines+and+minerals%22%7D%7D%5D%7D\" data-auth=\"NotApplicable\" rel=\"noopener noreferrer\" target=\"_blank\" data-linkindex=\"1\" title=\"https://lux.collections.yale.edu/view/results/collections?q=%7B%22AND%22%3A%5B%7B%22aboutConcept%22%3A%7B%22name%22%3A%22Mines+and+minerals%22%7D%7D%5D%7D\">Collections about Mines and Minerals</a>.</li><li><a style=\"border-width:0px;font:inherit;margin:0px;padding:0px;vertical-align:baseline;\" href=\"/view/results/collections?q=%7B%22AND%22%3A%5B%7B%22aboutPlace%22%3A%7B%22name%22%3A%22united+states%22%7D%7D%2C%7B%22aboutConcept%22%3A%7B%22name%22%3A%22history%22%7D%7D%2C%7B%22aboutEvent%22%3A%7B%22name%22%3A%221783-1865%22%7D%7D%5D%7D\" data-auth=\"NotApplicable\" rel=\"noopener noreferrer\" target=\"_blank\" data-linkindex=\"2\" title=\"https://lux.collections.yale.edu/view/results/collections?q=%7B%22AND%22%3A%5B%7B%22aboutPlace%22%3A%7B%22name%22%3A%22united+states%22%7D%7D%2C%7B%22aboutConcept%22%3A%7B%22name%22%3A%22history%22%7D%7D%2C%7B%22aboutEvent%22%3A%7B%22name%22%3A%221783-1865%22%7D%7D%5D%7D\">Collections about United States History during the period 1783-1865</a>.</li><li><a style=\"border-width:0px;font:inherit;margin:0px;padding:0px;vertical-align:baseline;\" href=\"/view/results/collections?q=%7B%22OR%22%3A%5B%7B%22aboutAgent%22%3A%7B%22name%22%3A%22Gertrude+Stein%22%7D%7D%2C%7B%22containingItem%22%3A%7B%22carries%22%3A%7B%22aboutAgent%22%3A%7B%22name%22%3A%22Gertrude+Stein%22%7D%7D%7D%7D%5D%7D\" data-auth=\"NotApplicable\" rel=\"noopener noreferrer\" target=\"_blank\" data-linkindex=\"3\" title=\"https://lux.collections.yale.edu/view/results/collections?q=%7B%22OR%22%3A%5B%7B%22aboutAgent%22%3A%7B%22id%22%3A%22https%3A%2F%2Flux.collections.yale.edu%2Fdata%2Fperson%2F92184684-c157-4cda-8f51-e9a4b542abe1%22%7D%7D%2C%7B%22containingItem%22%3A%7B%22carries%22%3A%7B%22aboutAgent%22%3A%7B%22id%22%3A%22https%3A%2F%2Flux.collections.yale.edu%2Fdata%2Fperson%2F92184684-c157-4cda-8f51-e9a4b542abe1%22%7D%7D%7D%7D%5D%7D\">Archives that contain materials by or about Gertrude Stein</a>.</li><li><a style=\"border-width:0px;font:inherit;margin:0px;padding:0px;vertical-align:baseline;\" href=\"/view/results/collections?q=%7B%22AND%22%3A%5B%7B%22aboutConcept%22%3A%7B%22name%22%3A%22yale+alumni+magazine%22%7D%7D%5D%7D\" data-auth=\"NotApplicable\" rel=\"noopener noreferrer\" target=\"_blank\" data-linkindex=\"4\" title=\"https://lux.collections.yale.edu/view/results/collections?q=%7B%22AND%22%3A%5B%7B%22aboutConcept%22%3A%7B%22name%22%3A%22yale+alumni+magazine%22%7D%7D%5D%7D\">Collections about the Yale Alumni Magazine</a>.</li></ul><p><strong>PEOPLE &amp; GROUPS:&nbsp;</strong></p><p>Start here to retrieve a list of people and groups represented in or otherwise connected to Yale's cultural heritage collections. These records link to objects and works created or encountered by, about, or depicting these people and groups, and also link to many other relationships to explore, including other people and groups, locations, and concepts.</p><ul><li><a href=\"/view/results/people?q=%7B%22OR%22:[%7B%22produced%22:%7B%22classification%22:%7B%22name%22:%22forgery%22%7D%7D%7D,%7B%22created%22:%7B%22OR%22:[%7B%22classification%22:%7B%22name%22:%22forgery%22%7D%7D]%7D%7D]%7D\">Who has created items in Yale's collections that are classified as forgeries?</a></li><li><a href=\"/view/results/objects?q=%7B%22AND%22%3A%5B%7B%22classification%22%3A%7B%22text%22%3A%22visual+work*%22%7D%7D%2C%7B%22name%22%3A%22hamlet%22%7D%2C%7B%22producedBy%22%3A%7B%22text%22%3A%22British%22%7D%7D%2C%7B%22AND%22%3A%5B%7B%22producedDate%22%3A%221800-01-01T00%3A00%3A00.000Z%22%2C%22_comp%22%3A%22%3E%3D%22%7D%2C%7B%22producedDate%22%3A%221900-01-01T00%3A00%3A00.000Z%22%2C%22_comp%22%3A%22%3C%22%7D%5D%7D%5D%7D\">What British artists illustrated Hamlet during the late nineteenth century?</a></li><li><a href=\"/view/results/objects?q=%7B%22AND%22:%5b%7B%22text%22:%22%5C%22modern%20art%5C%22%22%7D,%7B%22producedBy%22:%7B%22startAt%22:%7B%22OR%22:%5b%7B%22name%22:%22uruguay%22%7D,%7B%22partOf%22:%7B%22name%22:%22uruguay%22%7D%7D%5d%7D%7D%7D%5d%7D\">Does Yale have any works of modern art by artists born in Uruguay?</a></li><li><a href=\"/view/results/people?q=%7B&quot;AND&quot;%3A%5B%7B&quot;occupation&quot;%3A%7B&quot;name&quot;%3A&quot;botanist&quot;%7D%7D%2C%7B&quot;produced&quot;%3A%7B&quot;classification&quot;%3A%7B&quot;name&quot;%3A&quot;visual+work&quot;%7D%7D%7D%5D%7D\">People who created visual works in Yale collections AND are botanists.</a></li><li><a href=\"/view/results/people?q=%7B%22AND%22%3A%5B%7B%22OR%22%3A%5B%7B%22startAt%22%3A%7B%22name%22%3A%22nederland%22%7D%7D%2C%7B%22endAt%22%3A%7B%22name%22%3A%22nederland%22%7D%7D%2C%7B%22activeAt%22%3A%7B%22name%22%3A%22nederland%22%7D%7D%2C%7B%22nationality%22%3A%7B%22name%22%3A%22dutch%22%7D%7D%2C%7B%22nationality%22%3A%7B%22name%22%3A%22flemish%22%7D%7D%2C%7B%22nationality%22%3A%7B%22name%22%3A%22netherlandish%22%7D%7D%5D%7D%2C%7B%22produced%22%3A%7B%22memberOf%22%3A%7B%22name%22%3A%22yale+center+for+british+art%22%7D%7D%7D%5D%7D\">What artists in the YCBA collections have the nationality of Dutch, or Flemish or Netherlandish or have been born or died or were professionally active in the country of Nederland (today’s Netherlands)?</a></li></ul><p><strong>PLACES:</strong></p><p>Start here to retrieve a list of geographic locations represented in or otherwise connected to Yale's cultural heritage collections. These records frequently include a map, geographic hierarchy, and links to objects and works directly connected to the place, along with many other people and concept relationships to explore.</p><ul><li><a href=\"/view/results/places?q=%7B%22AND%22%3A%5B%7B%22encounteredHere%22%3A%7B%22encounteredBy%22%3A%7B%22name%22%3A%22john+bell+hatcher%22%7D%7D%7D%5D%7D\">Where did John Bell Hatcher find fossils?</a></li><li><a href=\"/view/results/places?q=%7B%22AND%22%3A%5B%7B%22classification%22%3A%7B%22name%22%3A%22cities%22%7D%7D%2C%7B%22partOf%22%3A%7B%22name%22%3A%22quebec%22%7D%7D%5D%7D\">Explore Yale’s collections through geographic regions, such as cities that are part of Quebec.</a></li></ul><p><strong>CONCEPTS:&nbsp;</strong></p><p>Start here to retrieve a list of conceptual subjects – not people or places – represented in or otherwise connected to Yale's cultural heritage collections. These records include lists of works related to the concept and provide a hierarchy to explore, as well as connections to related places and people.</p><p>Concepts are found through the use of “<strong>Categorized As</strong>” in Advanced Search and include:</p><ul><li>Subject classifications</li><li>Type classifications</li><li>Taxonomic classifications</li><li>Other classifications within the data, such as: Materials, Techniques, Occupations, etc.</li></ul><p>Searching for concepts is an excellent way to discover additional terms that you can use in LUX searches for expanded or more precise results sets. &nbsp;</p><ul><li><a href=\"/view/results/concepts?q=%7B%22OR%22%3A%5B%7B%22name%22%3A%22quercus%22%7D%2C%7B%22classification%22%3A%7B%22name%22%3A%22quercus%22%7D%7D%5D%7D\">Concepts with the name of Quercus or are categorized as Quercus.</a></li></ul><p>There are some considerations for using Concepts as a starting point for an Advanced Search</p><ul><li>Simple search is pretty effective for these, as you will retrieve a range of records</li><li>Concepts are very effective when drawn into other searches</li><li>Concepts are used very differently by each repository</li></ul><p><strong>EVENTS:&nbsp;</strong></p><p>Start here to find records about exhibitions, time periods, and other related events. These records include lists of Objects and/or Works that are part of these events.</p><ul><li><a href=\"/view/results/events?q=%7B%22AND%22%3A%5B%7B%22used%22%3A%7B%22containingItem%22%3A%7B%22producedBy%22%3A%7B%22id%22%3A%22https%3A%2F%2Flux.collections.yale.edu%2Fdata%2Fperson%2Ff778f2f8-6b04-44af-8bef-cbfb8eccdc6f%22%7D%7D%7D%7D%5D%7D\">What events used objects created by J.M.W. Turner?</a></li><li><a href=\"/view/results/events?q=%7B%22used%22%3A%7B%22containingItem%22%3A%7B%22carries%22%3A%7B%22aboutConcept%22%3A%7B%22name%22%3A%22zebra%22%7D%7D%7D%7D%7D\">Events that contain objects about or depicting zebras.</a></li><li><a href=\"/view/results/events?q=%7B%22AND%22%3A%5B%7B%22used%22%3A%7B%22containingItem%22%3A%7B%22AND%22%3A%5B%7B%22producedBy%22%3A%7B%22AND%22%3A%5B%7B%22activeAt%22%3A%7B%22id%22%3A%22https%3A%2F%2Flux.collections.yale.edu%2Fdata%2Fplace%2Fa52d0f47-f894-4134-b990-8291bead400f%22%7D%7D%5D%7D%7D%2C%7B%22producedDate%22%3A%221914-01-01%22%2C%22_comp%22%3A%22%3E%3D%22%7D%2C%7B%22producedDate%22%3A%221950-12-31T00%3A00%3A00.000Z%22%2C%22_comp%22%3A%22%3C%3D%22%7D%5D%7D%7D%7D%2C%7B%22classification%22%3A%7B%22name%22%3A%22exhibition%22%7D%7D%5D%7D\">What exhibitions contain objects by people that were professionally active in London between 1914 and 1950?</a></li></ul><p>There are some things to consider when using events to start an Advanced Search.</p><ul><li>Exhibition Data is limited to YCBA and YUAG at this point</li><li>Historical Periods are very inconsistent at this point in time. It is much better to use Simple Search for this kind of search and to look across all tabs in those search results.</li></ul>",
+      "field_faq_tag": [
+        "3"
+      ],
+      "field_sort_weight": -22
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "04be3644-3510-4aa8-9bc8-991fd88c4de1",
+          "meta": {
+            "drupal_internal__target_id": "faq"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--faq",
+    "id": "064a950a-7ff8-4120-ad37-d2b8239fd536",
+    "attributes": {
+      "drupal_internal__nid": 310,
+      "drupal_internal__vid": 1169,
+      "status": true,
+      "title": "What is “searched” in a LUX Simple Search?",
+      "body": "<p>In a Simple Search, LUX will find your search term(s) used anywhere in records across Objects, Works, Collections, People &amp; Groups, Places, Concepts, and Events. It also searches the names of the records referenced by the record; for example, the name of the artist will match paintings by that artist.</p><p>By default, LUX applies stemming to your search, which creates broader results by looking for variants of words (bird, birds, birding, birder). For this reason, you may see results that do not exactly match the terms you enter. The rationale is to provide a broad set of results in Simple Search that can be further refined with facets. You can use Advanced Search if you would like to turn off stemming&nbsp; (in the gear icon).&nbsp;</p><p>&nbsp;</p><p>&nbsp;</p>",
+      "field_faq_tag": [
+        "2"
+      ],
+      "field_sort_weight": -18
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "04be3644-3510-4aa8-9bc8-991fd88c4de1",
+          "meta": {
+            "drupal_internal__target_id": "faq"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--faq",
+    "id": "3011f033-434e-4a92-96de-011bfd671e74",
+    "attributes": {
+      "drupal_internal__nid": 303,
+      "drupal_internal__vid": 1171,
+      "status": true,
+      "title": "What kinds of information can I find in LUX?\t",
+      "body": "<p>LUX has nearly 40 million records from the following sources:</p><ul><li>Yale University Library catalog*</li><li>Archives at Yale finding aid catalog &nbsp;</li><li>Yale University Art Gallery collections search portal</li><li>Yale Center for British Art collections search portal</li><li>Yale Peabody Museum collections</li><li>Paul Mellon Centre (UK)</li><li>Morris Steinert Collection of Musical Instruments</li><li>Elizabethan Club of Yale University</li><li>Campus Art Collection</li></ul><p>These records, organized into categories, have been harmonized and enriched with information from sources beyond Yale, including: &nbsp;</p><ul><li><a href=\"https://www.getty.edu/research/tools/vocabularies/\">Getty Vocabularies</a> (ULAN, TGN, AAT)</li><li><a href=\"https://id.loc.gov/\">Library of Congress Authorities</a> (LCSH, LCNAF, LCDGT)</li><li>OCLC ’s <a href=\"https://www.oclc.org/en/viaf.html\">VIAF</a>, <a href=\"https://www.oclc.org/en/fast.html\">FAST</a></li><li><a href=\"https://data.bnf.fr/en/about\">BNF </a>(National Library of France)</li><li><a href=\"https://www.dnb.de/EN/Professionell/Metadatendienste/metadatendienste_node.html\">DNB</a>&nbsp;(National Library of Germany)</li><li><a href=\"https://www.ndl.go.jp/en/dlib/standards/opendataset/index.html\">National Library of Japan</a> Authorities</li><li><a href=\"https://bnelab.bne.es/en/data/\">National Library of Spain</a></li><li><a href=\"https://www.wikidata.org/wiki/Wikidata:Main_Page\">Wikidata</a></li><li><a href=\"https://www.geonames.org/\">GeoNames</a></li><li><a href=\"https://whosonfirst.org/\">Who’s on First</a></li><li><a href=\"https://www.gbif.org/\">Global Biodiversity Information Facility</a> (GBIF)</li><li><a href=\"https://commons.wikimedia.org/wiki/Main_Page\">Images from Wikimedia Commons</a></li><li><a href=\"https://orcid.org/\">ORCID</a></li><li><a href=\"https://ror.org/\">ROR</a> (Research Organization Registry)</li></ul><p>The enrichment process extracts knowledge from these and, where possible, associates it with the appropriate Person, Group, Place, and Concept records, along with a reference to the sources shown in the \"Data Sources” section.</p><p>*<strong>Note</strong>: LUX includes ORBIS, the primary Yale Library catalog, but not Morris, the catalog of the Yale Law Library.<br>&nbsp;</p>",
+      "field_faq_tag": [
+        "1"
+      ],
+      "field_sort_weight": -22
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "04be3644-3510-4aa8-9bc8-991fd88c4de1",
+          "meta": {
+            "drupal_internal__target_id": "faq"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--faq",
+    "id": "458075ff-fc0f-4faf-8e92-fe14cd8fff30",
+    "attributes": {
+      "drupal_internal__nid": 333,
+      "drupal_internal__vid": 1993,
+      "status": true,
+      "title": "Understanding the Advanced Search Interface",
+      "body": "<p>Advanced Search queries can be thought of as building blocks or sentence structure.&nbsp; In this example, note how elements from the LUX data are used within the query.</p><p>This question - <em>How can I find digital images of dogs? </em>- can be approached in three ways.</p><ol><li>A <a href=\"/view/results/objects/?q=%7B%22text%22%3A%22dogs%22%2C%22_lang%22%3A%22en%22%7D&amp;sq=dogs&amp;ip=1&amp;if=%7B%22AND%22%3A%5B%7B%22hasDigitalImage%22%3A1%7D%5D%7D&amp;facetRequest=true\">Simple Search</a> for the term dogs, faceted for digital images retrieves ~1500 records.</li><li>A basic <a href=\"/view/results/objects?q=%7B%22AND%22%3A%5B%7B%22hasDigitalImage%22%3A1%7D%2C%7B%22text%22%3A%22dog%22%7D%5D%7D\">Advanced Search</a> can be used to retrieve a similar set of results</li><li>A more complex <a href=\"/view/results/objects?q=%7B%22AND%22%3A%5B%7B%22OR%22%3A%5B%7B%22carries%22%3A%7B%22aboutConcept%22%3A%7B%22name%22%3A%22dogs%22%7D%7D%7D%2C%7B%22name%22%3A%22dogs%22%7D%5D%7D%2C%7B%22hasDigitalImage%22%3A1%7D%5D%7D&amp;view=list\">Advanced Search</a> for the same criteria can be expanded across Objects and Works to retrieve ~2100 records.&nbsp;</li></ol><p>If you look at this more complex <a href=\"/view/results/objects?q=%7B%22AND%22%3A%5B%7B%22OR%22%3A%5B%7B%22carries%22%3A%7B%22aboutConcept%22%3A%7B%22name%22%3A%22dogs%22%7D%7D%7D%2C%7B%22name%22%3A%22dogs%22%7D%5D%7D%2C%7B%22hasDigitalImage%22%3A1%7D%5D%7D&amp;view=list\">Advanced Search</a> structure more closely, you will see that it can be read like a sentence:</p><p><strong>Search for Objects that…&nbsp;</strong></p><ul><li><strong>Have all of</strong><ul><li><strong>Have any of</strong><ul><li><strong>Include Works</strong><ul><li><strong>About Concepts</strong><ul><li><strong>Name:</strong> <em>dogs</em></li></ul></li></ul></li><li><strong>Name: </strong><em>dogs</em></li></ul></li><li><strong>Have Digital Image:</strong> <em>Yes</em></li></ul></li></ul><p>In other words, this <a href=\"/view/results/objects?q=%7B%22AND%22%3A%5B%7B%22OR%22%3A%5B%7B%22carries%22%3A%7B%22aboutConcept%22%3A%7B%22name%22%3A%22dogs%22%7D%7D%7D%2C%7B%22name%22%3A%22dogs%22%7D%5D%7D%2C%7B%22hasDigitalImage%22%3A1%7D%5D%7D&amp;view=list\">Advanced Search</a> for digital images of dogs can be fully “read” as the following sentence:<br><br><em>Show me Objects (physical or digital) that include Works (intellectual content) about dogs or have dogs as a name (as opposed to finding dogs anywhere in the indexed record).&nbsp; And then only show me objects that have a digital image availabl</em>e.&nbsp;&nbsp;</p><p><strong>Getting Started</strong></p><p>There are three options from a new Advanced Search form:</p><ol><li>Select <strong>Multiple Fields</strong> to enter more than one search criterion. Multiple Fields will prompt you to select a grouping for those criteria by using one of these operators: ALL, ANY, NONE. </li><li>Use <strong>Single Field </strong>to select and search for a specific term. </li><li>Use <strong>Have Name</strong> if you just want to enter a term with no other criteria.&nbsp;&nbsp;</li></ol><p><strong>Multiple Field Operators</strong></p><p>These operators allow you to create nested sets of search parameters:</p><ul><li><strong>Have All of</strong>: A result matches if All of the included fields are found. This is similar to a Boolean AND operator. &nbsp;</li><li><strong>Have Any of</strong>: A result matches if Any of the included fields are found. This is similar to a Boolean OR operator. &nbsp;</li><li><strong>Have None of</strong>: A result matches if None of the included fields are found. This is similar to a Boolean NOT operator.</li></ul><p><strong>[Add Row] and Delete Row Options</strong></p><p>An <strong>[Add Row] </strong>button will appear aligned with a vertical connector to the section where the row is being added.&nbsp; For each <strong>[Add Row] </strong>option, you can select <strong>Have multiple fields</strong>, <strong>Have a single field</strong>, or <strong>Have Name</strong>.&nbsp;&nbsp;&nbsp;</p><p>To delete rows use the <strong>trash can icon</strong> on the right hand side of each row.&nbsp; To clear a search to start from scratch use “Clear Search” on the top right hand side.</p><p>Here are some examples that show how rows can be added as you build out an Advanced Search query:</p><ul><li><a href=\"/view/results/objects/?q=%7B%22text%22%3A%22dogs%22%2C%22_lang%22%3A%22en%22%7D&amp;ip=1&amp;if=%7B%22AND%22%3A%5B%7B%22hasDigitalImage%22%3A1%7D%5D%7D&amp;facetRequest=true\">Find images of dogs</a> (Objects only).</li><li><a href=\"/view/results/objects?q=%7B%22AND%22%3A%5B%7B%22text%22%3A%22dogs%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22cats%22%7D%5D%7D&amp;ip=1&amp;if=%7B%22AND%22%3A%5B%7B%22hasDigitalImage%22%3A1%7D%5D%7D&amp;facetRequest=true\">Find images of dogs AND cats&nbsp;</a> (Objects only).</li><li><a href=\"/view/results/objects?q=%7B%22AND%22%3A%5B%7B%22OR%22%3A%5B%7B%22text%22%3A%22dogs%22%7D%2C%7B%22text%22%3A%22cats%22%7D%5D%7D%2C%7B%22producedBy%22%3A%7B%22startAt%22%3A%7B%22name%22%3A%22london%22%7D%7D%7D%5D%7D&amp;ip=1&amp;if=%7B%22AND%22%3A%5B%7B%22hasDigitalImage%22%3A1%7D%5D%7D&amp;facetRequest=true\">Find images of dogs OR cats created by people born in London</a> (Objects only).</li><li><a href=\"/view/results/objects?q=%7B%22AND%22%3A%5B%7B%22OR%22%3A%5B%7B%22text%22%3A%22dogs%22%7D%2C%7B%22carries%22%3A%7B%22OR%22%3A%5B%7B%22aboutConcept%22%3A%7B%22name%22%3A%22cats%22%7D%7D%2C%7B%22aboutConcept%22%3A%7B%22name%22%3A%22dogs%22%7D%7D%5D%7D%7D%5D%7D%2C%7B%22producedBy%22%3A%7B%22startAt%22%3A%7B%22name%22%3A%22london%22%7D%7D%7D%5D%7D&amp;ip=1&amp;if=%7B%22AND%22%3A%5B%7B%22hasDigitalImage%22%3A1%7D%5D%7D&amp;facetRequest=true\">Find images of dogs OR cats created by people born in London</a> (Objects and Works).</li><li><a href=\"/view/results/objects?q=%7B%22AND%22%3A%5B%7B%22OR%22%3A%5B%7B%22text%22%3A%22dogs%22%7D%2C%7B%22text%22%3A%22cats%22%7D%2C%7B%22carries%22%3A%7B%22OR%22%3A%5B%7B%22aboutConcept%22%3A%7B%22name%22%3A%22cats%22%7D%7D%2C%7B%22aboutConcept%22%3A%7B%22name%22%3A%22dogs%22%7D%7D%5D%7D%7D%5D%7D%2C%7B%22producedBy%22%3A%7B%22startAt%22%3A%7B%22name%22%3A%22london%22%7D%7D%7D%2C%7B%22producedDate%22%3A%221950-01-01%22%2C%22_comp%22%3A%22%3E%3D%22%7D%5D%7D\">Find images of dogs OR cats created by people born in London that were created after 1950</a> (Objects and Works).</li></ul><p>Here are some examples, with a natural language description of the search, that show how Advanced Search can bring together data points from across Objects, Works, People &amp; Groups, Places and Events to answer these research questions.&nbsp; Be sure to look at how Multiple Field Operators and Single Field options help translate the search to an understandable string:</p><ul><li><a href=\"/view/results/objects?q=%7B%22AND%22:%5b%7B%22classification%22:%7B%22name%22:%22painting%22%7D%7D,%7B%22carries%22:%7B%22aboutAgent%22:%7B%22encountered%22:%7B%22classification%22:%7B%22name%22:%22fossil%22%7D%7D%7D%7D%7D%5d%7D\">Which paintings depict collectors of fossils?</a><br>Search for objects that are categorized as painting AND include works that are about people &amp; groups that encountered objects categorized as fossil.</li><li><a href=\"/view/results/objects?q=%7B%22OR%22%3A%5B%7B%22AND%22%3A%5B%7B%22OR%22%3A%5B%7B%22name%22%3A%22Yosemite%22%7D%2C%7B%22encounteredAt%22%3A%7B%22name%22%3A%22Yosemite%22%7D%7D%5D%7D%2C%7B%22OR%22%3A%5B%7B%22AND%22%3A%5B%7B%22encounteredDate%22%3A%221850-12-31%22%2C%22_comp%22%3A%22%3E%22%7D%2C%7B%22encounteredDate%22%3A%221900-01-01%22%2C%22_comp%22%3A%22%3C%22%7D%5D%7D%2C%7B%22AND%22%3A%5B%7B%22producedDate%22%3A%221850-12-31%22%2C%22_comp%22%3A%22%3E%22%7D%2C%7B%22producedDate%22%3A%221900-01-01%22%2C%22_comp%22%3A%22%3C%22%7D%5D%7D%5D%7D%2C%7B%22classification%22%3A%7B%22OR%22%3A%5B%7B%22name%22%3A%22painting%22%7D%2C%7B%22name%22%3A%22print%22%7D%2C%7B%22name%22%3A%22plant%22%7D%2C%7B%22name%22%3A%22drawing%22%7D%2C%7B%22name%22%3A%22photo*%22%7D%5D%7D%7D%5D%7D%2C%7B%22carries%22%3A%7B%22AND%22%3A%5B%7B%22OR%22%3A%5B%7B%22aboutPlace%22%3A%7B%22name%22%3A%22yosemite%22%7D%7D%2C%7B%22aboutConcept%22%3A%7B%22name%22%3A%22yosemite%22%7D%7D%5D%7D%2C%7B%22OR%22%3A%5B%7B%22AND%22%3A%5B%7B%22createdDate%22%3A%221850-12-31%22%2C%22_comp%22%3A%22%3E%22%7D%2C%7B%22createdDate%22%3A%221900-01-01%22%2C%22_comp%22%3A%22%3C%22%7D%5D%7D%2C%7B%22AND%22%3A%5B%7B%22publishedDate%22%3A%221850-12-31%22%2C%22_comp%22%3A%22%3E%22%7D%2C%7B%22publishedDate%22%3A%221900-01-01%22%2C%22_comp%22%3A%22%3C%22%7D%5D%7D%5D%7D%5D%7D%7D%5D%7D\">Plants, paintings, and photographic prints produced/encountered in Yosemite in the latter half of the 19th century.</a><br>Search for objects that …<ul><li>Are named Yosemite OR were encountered at Yosemite, that were encountered between 1850 and 1900 Or created between 1850 and 1900, that are categorized as painting OR print OR drawing OR plant.</li><li>Include works that are about places named Yosemite or about concepts named Yosemite, that were created OR published between 1850 and 1900.</li></ul></li></ul>",
+      "field_faq_tag": [
+        "3"
+      ],
+      "field_sort_weight": -24
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "04be3644-3510-4aa8-9bc8-991fd88c4de1",
+          "meta": {
+            "drupal_internal__target_id": "faq"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "node--faq",
+    "id": "543f0638-490a-424c-a458-f91822f14a7f",
+    "attributes": {
+      "drupal_internal__nid": 329,
+      "drupal_internal__vid": 1994,
+      "status": true,
+      "title": "What are these options in the Gear Icon? ",
+      "body": "<p>By default, searches for textual fields in Advanced Search are linguistically stemmed, which creates broader results by looking for variants of words. For example: “<em>birding</em>” is automatically stemmed to “<em>bird</em>” as is “<em>birds</em>” and thus all three terms will match. For this reason, you may see results that do not exactly match the terms you enter. The Gear icon allows you to turn off these options and apply other options.</p><p>Use these options to change the details on how your search term is matched against the information in the records.</p><ul><li><strong>Boosted </strong>- Treat this row as more important than other rows for determining the order of the results.</li><li><strong>Exact </strong>- find this complete search string, with no other terms.</li><li><strong>Case Sensitive</strong> - If checked, the case of the terms must match.</li><li><strong>Diacritic Sensitive </strong>- If checked, any diacritics on the characters must match.</li><li><strong>Punctuation Sensitive</strong> - If checked, any punctuation must match.</li><li><strong>Stemmed </strong>- If checked, any linguistic variant will match (birds will match bird and birding).</li><li><strong>Wildcarded</strong> - If checked, ? will match any one character, and * will match any number of characters, rather than the characters “?” and “*”.</li></ul>",
+      "field_faq_tag": [
+        "3"
+      ],
+      "field_sort_weight": -19
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "04be3644-3510-4aa8-9bc8-991fd88c4de1",
+          "meta": {
+            "drupal_internal__target_id": "faq"
+          }
+        }
+      }
+    }
+  }
+]

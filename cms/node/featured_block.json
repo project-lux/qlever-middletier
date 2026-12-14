@@ -1,0 +1,1367 @@
+[
+  {
+    "type": "node--featured_block",
+    "id": "17d1fa84-e324-4396-a1a7-387e53432b3b",
+    "attributes": {
+      "drupal_internal__nid": 62,
+      "drupal_internal__vid": 835,
+      "status": true,
+      "title": "18th-century Connecticut Coppers",
+      "body": "<p>Connecticut coins from the 18th century, medals related to the American Revolution, paper money, including Confederate notes representing virtually every issue of the Civil War period, are part of the Yale University Art Gallery's full numismatic collection, by far the largest assemblage at any American&nbsp;university. The collection is used for formal instruction in numismatics and to expand the horizons of historians, art historians, archaeologists, and the general public.</p>",
+      "field_chit_unit": [
+        "3"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:99305867-0c57-48f7-a496-fbb00daa3593/556,0,6721,3759/456,255/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_search": {
+        "uri": "https://lux.collections.yale.edu/view/results/objects?q=%7B%22AND%22%3A%5B%7B%22text%22%3A%22connecticut%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22copper%22%2C%22_lang%22%3A%22en%22%7D%5D%7D&sq=connecticut%20copper&ip=1&if=%7B%22AND%22%3A%5B%7B%22OR%22%3A%5B%7B%22memberOf%22%3A%7B%22curatedBy%22%3A%7B%22memberOf%22%3A%7B%22id%22%3A%22https%3A//lux.collections.yale.edu/data/group/befb0ec1-ad45-4875-b292-63982201a87e%22%7D%7D%7D%7D%2C%7B%22memberOf%22%3A%7B%22curatedBy%22%3A%7B%22id%22%3A%22https%3A//lux.collections.yale.edu/data/group/befb0ec1-ad45-4875-b292-63982201a87e%22%7D%7D%7D%5D%7D%5D%7D&facetRequest=true",
+        "title": "",
+        "options": []
+      },
+      "field_url_path": "/view/results/objects?q=%7B%22AND%22%3A%5B%7B%22text%22%3A%22connecticut%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22copper%22%2C%22_lang%22%3A%22en%22%7D%5D%7D&sq=connecticut%20copper&ip=1&if=%7B%22AND%22%3A%5B%7B%22OR%22%3A%5B%7B%22memberOf%22%3A%7B%22curatedBy%22%3A%7B%22memberOf%22%3A%7B%22id%22%3A%22https%3A//lux.collections.yale.edu/data/group/befb0ec1-ad45-4875-b292-63982201a87e%22%7D%7D%7D%7D%2C%7B%22memberOf%22%3A%7B%22curatedBy%22%3A%7B%22id%22%3A%22https%3A//lux.collections.yale.edu/data/group/befb0ec1-ad45-4875-b292-63982201a87e%22%7D%7D%7D%5D%7D%5D%7D&facetRequest=true"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "47aeefe6-2e32-4fbb-8932-ec5d15f19023",
+          "meta": {
+            "drupal_internal__target_id": "featured_block"
+          }
+        }
+      },
+      "field_featured_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--featured_block",
+    "id": "0f7eabb3-05ed-40b4-be47-97774dd60444",
+    "attributes": {
+      "drupal_internal__nid": 227,
+      "drupal_internal__vid": 841,
+      "status": true,
+      "title": "Yale University Art Gallery, American Painting and Sculpture",
+      "body": "<p>The collection of American paintings and sculpture at the Yale University Art Gallery offers a teaching resource unparalleled in any university museum and is considered among the greatest public collections of American art in the nation. Yale University has been collecting American art for more than 250 years. Since 1832, with the first art museum on a college campus in North America, established with John Trumbull’s paintings of the American Revolution, the collection has grown to include celebrated works of art from virtually every period in American history. Encompassing works like an exquisite 18th-century watercolor-on-ivory memorial portrait of a bride, paintings of the towering grandeur of the American West in the 19th century, and jazz-influenced abstractions of the early 20th century, the Gallery’s collection reflects the diversity and artistic ambitions of the&nbsp;nation.</p>",
+      "field_chit_unit": [
+        "3"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:a116ee58-f754-4c9d-87d5-94e999ba6e4d/27,232,4781,2674/456,255/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_search": {
+        "uri": "https://lux.collections.yale.edu/view/set/4aadad7e-0bce-4b00-a057-757a027b1c20",
+        "title": "",
+        "options": []
+      },
+      "field_url_path": "/view/set/4aadad7e-0bce-4b00-a057-757a027b1c20"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "47aeefe6-2e32-4fbb-8932-ec5d15f19023",
+          "meta": {
+            "drupal_internal__target_id": "featured_block"
+          }
+        }
+      },
+      "field_featured_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--featured_block",
+    "id": "2feb1621-69e1-4548-bb22-9be1e958b863",
+    "attributes": {
+      "drupal_internal__nid": 274,
+      "drupal_internal__vid": 850,
+      "status": true,
+      "title": "Yale Peabody Museum Herpetology Collection",
+      "body": "<p><span><span>This worldwide collection has over 23,000 specimens and specimen lots (including larvae) for over 300 amphibian and 1,300 reptile taxa, with more than 22,000 wet specimens and 2,500 skeletons. The collection dates to the mid-1800s and includes specimens from the Maine Amphibian and Reptile Atlas Project and the Connecticut Amphibian Monitoring Project.</span></span></p>",
+      "field_chit_unit": [
+        "2"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:e211126d-a3c1-4632-b8fc-2b36f25729c1/2016,804,2216,1239/456,255/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_search": {
+        "uri": "https://lux.collections.yale.edu/view/set/af5f3b46-7e58-4df9-b3bf-f3a258c93b25",
+        "title": "",
+        "options": []
+      },
+      "field_url_path": "/view/set/af5f3b46-7e58-4df9-b3bf-f3a258c93b25"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "47aeefe6-2e32-4fbb-8932-ec5d15f19023",
+          "meta": {
+            "drupal_internal__target_id": "featured_block"
+          }
+        }
+      },
+      "field_featured_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--featured_block",
+    "id": "1dd686ab-496e-4cb6-85d5-819834a98077",
+    "attributes": {
+      "drupal_internal__nid": 276,
+      "drupal_internal__vid": 851,
+      "status": true,
+      "title": "Yale Peabody Museum Ichthyology Collection",
+      "body": "<p><span><span><span>This worldwide <a>fishes</a> collection holds over 35,000 lots with over 289,000 specimens, emphasizing marine, especially deep-sea, species, and includes a complete coelacanth. The collection contains the Yale Fish Tissue Collection, histology slides, and several hundred mostly North American disarticulated skeletons, especially New England species.</span></span></span></p>",
+      "field_chit_unit": [
+        "2"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:49c85dff-29a4-4e6b-8dd7-e47e543f854e/449,1612,2418,1352/456,255/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_search": {
+        "uri": "https://lux.collections.yale.edu/view/set/a9ac59e7-178f-4f25-9bae-a0d27661f241",
+        "title": "",
+        "options": []
+      },
+      "field_url_path": "/view/set/a9ac59e7-178f-4f25-9bae-a0d27661f241"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "47aeefe6-2e32-4fbb-8932-ec5d15f19023",
+          "meta": {
+            "drupal_internal__target_id": "featured_block"
+          }
+        }
+      },
+      "field_featured_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--featured_block",
+    "id": "b2bbddc0-0df4-4f28-8307-ee2cb05bfd6e",
+    "attributes": {
+      "drupal_internal__nid": 279,
+      "drupal_internal__vid": 852,
+      "status": true,
+      "title": "Yale Peabody Museum Mammalogy Collection",
+      "body": "<p><span><span>All mammalian orders are represented, except neotropical marsupials, mainly as skins and skulls, but also postcranial skeletons and specimens in <a>alcohol, </a>including endangered species. Historically interesting captive specimens include P. T. Barnum’s circus animals, mounted champion show dogs, and Togo, the sled dog from 1925’s Alaskan diphtheria serum Iditarod.</span></span></p>",
+      "field_chit_unit": [
+        "2"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:90e7fa25-0dfd-4319-9c58-bb513b4e1550/348,414,1278,715/456,255/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_search": {
+        "uri": "https://lux.collections.yale.edu/view/set/37ca7b12-c19b-48f1-b0fb-8e4dd2c46b7b",
+        "title": "",
+        "options": []
+      },
+      "field_url_path": "/view/set/37ca7b12-c19b-48f1-b0fb-8e4dd2c46b7b"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "47aeefe6-2e32-4fbb-8932-ec5d15f19023",
+          "meta": {
+            "drupal_internal__target_id": "featured_block"
+          }
+        }
+      },
+      "field_featured_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--featured_block",
+    "id": "c1aa4e50-d45e-4e8c-9631-28204d28bc86",
+    "attributes": {
+      "drupal_internal__nid": 264,
+      "drupal_internal__vid": 853,
+      "status": true,
+      "title": "Yale Peabody Museum Botany Collection and Yale Herbarium",
+      "body": "<p><span><span><span>This repository of about 350,000 botany specimens is strong in pteridophytes, bryophytes, and grasses, mainly from North America, especially Connecticut and New England, with historically important materials from early collectors. The herbarium of record for southern New England from 1864 to 1955, it houses the Connecticut Botanical Society herbarium.</span></span></span></p>",
+      "field_chit_unit": [
+        "2"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:57785f0a-9493-48bd-a358-79197fe4ae8b/496,1899,1713,958/456,255/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_search": {
+        "uri": "https://lux.collections.yale.edu/view/group/721b577c-4029-4aa8-8751-24991f2842b7",
+        "title": "",
+        "options": []
+      },
+      "field_url_path": "/view/group/721b577c-4029-4aa8-8751-24991f2842b7"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "47aeefe6-2e32-4fbb-8932-ec5d15f19023",
+          "meta": {
+            "drupal_internal__target_id": "featured_block"
+          }
+        }
+      },
+      "field_featured_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--featured_block",
+    "id": "6300af15-2fb3-47cc-819e-ecaf68b59847",
+    "attributes": {
+      "drupal_internal__nid": 273,
+      "drupal_internal__vid": 854,
+      "status": true,
+      "title": "Yale Peabody Museum Babylonian Collection ",
+      "body": "<p><span><span><span>This research center for the cultures and languages of ancient Mesopotamia holds literary, legal, medical, and business texts in Sumerian, Akkadian, and Hittite. Among its cylinder seals, terracotta plaques, monumental bas-reliefs, and more than 45,000 tablets are the world’s oldest cookbooks, an early Gilgamesh account, and history’s first named author.</span></span></span></p>",
+      "field_chit_unit": [
+        "2"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:4bcf1bd4-eb9d-4e76-a1e3-a79b11134ec7/658,2057,3366,1882/456,255/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_search": {
+        "uri": "https://lux.collections.yale.edu/view/set/a996e468-616e-47b3-966a-ced654bc53a6",
+        "title": "",
+        "options": []
+      },
+      "field_url_path": "/view/set/a996e468-616e-47b3-966a-ced654bc53a6"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "47aeefe6-2e32-4fbb-8932-ec5d15f19023",
+          "meta": {
+            "drupal_internal__target_id": "featured_block"
+          }
+        }
+      },
+      "field_featured_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--featured_block",
+    "id": "5a17bf6e-1132-40a6-969a-4105cbb3114e",
+    "attributes": {
+      "drupal_internal__nid": 275,
+      "drupal_internal__vid": 855,
+      "status": true,
+      "title": "Yale Peabody Museum History of Science and Technology Collection",
+      "body": "<p><span><span>These 15,000 objects from over 500 years, mostly European and North American, include instruments for radiotelegraphy, transportation, entertainment, warfare, and the textile industry. Many shed light on centuries of research, teaching, and the effects of science, technology, engineering, and mathematics on everyday life, and connect to global themes.</span></span></p>",
+      "field_chit_unit": [
+        "2"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:f2ded51b-6ddf-4f5a-9fb4-bc913255cfd4/4743,1836,4397,2459/456,255/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_search": {
+        "uri": "https://lux.collections.yale.edu/view/set/ba8b778a-193f-491d-bfbe-559b35c42ecf",
+        "title": "",
+        "options": []
+      },
+      "field_url_path": "/view/set/ba8b778a-193f-491d-bfbe-559b35c42ecf"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "47aeefe6-2e32-4fbb-8932-ec5d15f19023",
+          "meta": {
+            "drupal_internal__target_id": "featured_block"
+          }
+        }
+      },
+      "field_featured_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--featured_block",
+    "id": "c5429feb-0b87-4f9a-9895-ff3175d20731",
+    "attributes": {
+      "drupal_internal__nid": 53,
+      "drupal_internal__vid": 856,
+      "status": true,
+      "title": "Yale Peabody Museum Entomology Collection",
+      "body": "<p><span><span>This worldwide insect collection of over 1.5 million curated specimens focuses on the Lepidoptera (butterflies and moths), North American Coleoptera (beetles), Heteroptera (“true bugs”), Hymenoptera (sawflies, wasps, bees, and ants), and Odonata (dragonflies and damselflies), along with “primitive groups” like Microcoryphia, Thysanura, Entotrophi.</span></span></p>",
+      "field_chit_unit": [
+        "2"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:26b939f5-9759-478f-9fc1-5700edde8619/1517,1293,2436,1363/456,255/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_search": {
+        "uri": "https://lux.collections.yale.edu/view/set/9b3042fc-dbcc-44ac-b0a9-88369803b0bb",
+        "title": "",
+        "options": []
+      },
+      "field_url_path": "/view/set/9b3042fc-dbcc-44ac-b0a9-88369803b0bb"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "47aeefe6-2e32-4fbb-8932-ec5d15f19023",
+          "meta": {
+            "drupal_internal__target_id": "featured_block"
+          }
+        }
+      },
+      "field_featured_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--featured_block",
+    "id": "18f694a4-c9e7-45fa-a0a3-5e53e9f42f92",
+    "attributes": {
+      "drupal_internal__nid": 272,
+      "drupal_internal__vid": 857,
+      "status": true,
+      "title": "Yale Peabody Museum Anthropology Collection",
+      "body": "<p><span><span>These diverse and worldwide archaeological, ethnological, and physical anthropology holdings contain over 300,000 records for at least 1.5 million items—from pottery and beads to boats and sculpture, field notes, photographs, slides, drawings, and maps—and include natural history materials of interest to botany, zoology, and paleontology scholars.</span></span></p>",
+      "field_chit_unit": [
+        "2"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:f6b0fedb-8c2f-4b03-8556-be6cd5587a15/1020,664,2743,1534/456,255/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_search": {
+        "uri": "https://lux.collections.yale.edu/view/set/00db6d99-fc28-4e41-b5b1-aa619f75e59a",
+        "title": "",
+        "options": []
+      },
+      "field_url_path": "/view/set/00db6d99-fc28-4e41-b5b1-aa619f75e59a"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "47aeefe6-2e32-4fbb-8932-ec5d15f19023",
+          "meta": {
+            "drupal_internal__target_id": "featured_block"
+          }
+        }
+      },
+      "field_featured_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--featured_block",
+    "id": "f697975e-b1c9-4adc-af9d-6a28d7d3043d",
+    "attributes": {
+      "drupal_internal__nid": 277,
+      "drupal_internal__vid": 858,
+      "status": true,
+      "title": "Yale Peabody Museum Invertebrate Paleontology Collection",
+      "body": "<p><span><span>Among the largest in North America in geographic, stratigraphic, and taxonomic representation, this collection of about 4.5 million specimens includes over 25,000 types and 1,500 holotypes. It is known for pioneering research in the processes of fossilization and is used for studies on climate, diversity, and ocean ecosystems through geologic time.</span></span></p>",
+      "field_chit_unit": [
+        "2"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:1777ce54-e13e-4bff-8906-f0401a731014/1462,1068,2194,1227/456,255/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_search": {
+        "uri": "https://lux.collections.yale.edu/view/set/3eeb2ec0-cd90-4ccc-b7bf-2672bdfbc442",
+        "title": "",
+        "options": []
+      },
+      "field_url_path": "/view/set/3eeb2ec0-cd90-4ccc-b7bf-2672bdfbc442"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "47aeefe6-2e32-4fbb-8932-ec5d15f19023",
+          "meta": {
+            "drupal_internal__target_id": "featured_block"
+          }
+        }
+      },
+      "field_featured_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--featured_block",
+    "id": "58bcd4f6-4ca0-486a-9d9e-5e60a607f89e",
+    "attributes": {
+      "drupal_internal__nid": 278,
+      "drupal_internal__vid": 859,
+      "status": true,
+      "title": "Yale Peabody Museum Invertebrate Zoology Collection",
+      "body": "<p><span><span>With a strong historical component from the late 1800s, this collection approaches 300,000 specimen lots of about 3 million individuals—thousands are type specimens of new species. It holds Western Atlantic, especially deepwater, invertebrates, tropical corals and other reef-dwelling animals, Bermuda invertebrates, and a worldwide collection of sponges.</span></span></p>",
+      "field_chit_unit": [
+        "2"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:84c53aab-084b-4a77-90e2-496b9b6d6abe/946,92,1466,820/456,255/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_search": {
+        "uri": "https://lux.collections.yale.edu/view/set/ef0600bb-ce93-4435-8fa4-d4ea6586a181",
+        "title": "",
+        "options": []
+      },
+      "field_url_path": "/view/set/ef0600bb-ce93-4435-8fa4-d4ea6586a181"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "47aeefe6-2e32-4fbb-8932-ec5d15f19023",
+          "meta": {
+            "drupal_internal__target_id": "featured_block"
+          }
+        }
+      },
+      "field_featured_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--featured_block",
+    "id": "384b54e9-c956-487f-9816-daf7ea62ea34",
+    "attributes": {
+      "drupal_internal__nid": 281,
+      "drupal_internal__vid": 860,
+      "status": true,
+      "title": "Yale Peabody Museum Paleobotany Collection",
+      "body": "<p><span><span>This collection, one of the most historically significant in the United States, includes plant fossils from the opening of the American West, materials from the United States Exploring Expedition of 1838–1842, and the world’s largest assemblage of cycadeoids, along with material from the New York Botanical Garden and Princeton University collections. </span></span></p>",
+      "field_chit_unit": [
+        "2"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:52a20ff0-4453-4a76-8b80-8c6c76c9800c/0,734,1304,729/456,255/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_search": {
+        "uri": "https://lux.collections.yale.edu/view/set/6f0fd787-d46a-4058-9009-9f0e08092bbe",
+        "title": "",
+        "options": []
+      },
+      "field_url_path": "/view/set/6f0fd787-d46a-4058-9009-9f0e08092bbe"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "47aeefe6-2e32-4fbb-8932-ec5d15f19023",
+          "meta": {
+            "drupal_internal__target_id": "featured_block"
+          }
+        }
+      },
+      "field_featured_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--featured_block",
+    "id": "724c987a-b370-48a4-9335-1caa1d6394b7",
+    "attributes": {
+      "drupal_internal__nid": 282,
+      "drupal_internal__vid": 861,
+      "status": true,
+      "title": "Yale Peabody Museum Vertebrate Paleontology Collection",
+      "body": "<p><span><span>With historically and scientifically significant specimens, this is among the oldest and most important vertebrate fossil and ichnofossil collection in North America. Its taxonomic breadth covers every vertebrate class, from Ordovician to Holocene. A history of expeditions plus materials from Princeton University have greatly added to the collection.</span></span></p>",
+      "field_chit_unit": [
+        "2"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:f2d55b1d-fcbf-415a-8942-341716a89f66/277,358,4364,2440/456,255/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_search": {
+        "uri": "https://lux.collections.yale.edu/view/set/1c73bc57-c1e1-4797-9e82-3ffadf51bdb0",
+        "title": "",
+        "options": []
+      },
+      "field_url_path": "/view/set/1c73bc57-c1e1-4797-9e82-3ffadf51bdb0"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "47aeefe6-2e32-4fbb-8932-ec5d15f19023",
+          "meta": {
+            "drupal_internal__target_id": "featured_block"
+          }
+        }
+      },
+      "field_featured_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--featured_block",
+    "id": "d20243ba-f675-413b-bbee-77774b494f75",
+    "attributes": {
+      "drupal_internal__nid": 57,
+      "drupal_internal__vid": 862,
+      "status": true,
+      "title": "Yale Peabody Museum Mineralogy and Meteoritics Collection",
+      "body": "<p><span><span>This scientifically and historically important collection holds more than 60,000 mineral and 100,000 rock specimens, with a large group of Connecticut minerals. The meteorite collection, begun in 1807, is the oldest in the United States and today contains several thousand specimens from over 400 localities, tektites, and other impact-related materials.</span></span></p>",
+      "field_chit_unit": [
+        "2"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:27986f4a-1ab5-41ac-a489-fc614c8653d5/924,0,1542,862/456,255/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_search": {
+        "uri": "https://lux.collections.yale.edu/view/set/3e12ac07-30b7-44cd-8b09-c5d9e4ed1562",
+        "title": "",
+        "options": []
+      },
+      "field_url_path": "/view/set/3e12ac07-30b7-44cd-8b09-c5d9e4ed1562"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "47aeefe6-2e32-4fbb-8932-ec5d15f19023",
+          "meta": {
+            "drupal_internal__target_id": "featured_block"
+          }
+        }
+      },
+      "field_featured_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--featured_block",
+    "id": "7fd051b1-5ff6-41b6-a7c0-58299f93c24b",
+    "attributes": {
+      "drupal_internal__nid": 280,
+      "drupal_internal__vid": 863,
+      "status": true,
+      "title": "Yale Peabody Museum Ornithology Collection",
+      "body": "<p><span><span><span>With more than 152,000 specimens of nearly 7,200 species worldwide—about 70% of global bird diversity—collected over 150 years, this collection is among the largest and most comprehensive in the Western Hemisphere. Most are prepared skins, along with skeletons, fluid-preserved specimens, cryo-preserved tissues, nests, and eggs of over 1,000 species.</span></span></span></p>",
+      "field_chit_unit": [
+        "2"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ypm:e2f112f0-a3f3-4bb4-bcb4-b5bb9d21ea4a/498,382,2218,1240/456,255/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_search": {
+        "uri": "https://lux.collections.yale.edu/view/set/6b66437e-d5ad-40da-b70e-821edb47eb7b",
+        "title": "",
+        "options": []
+      },
+      "field_url_path": "/view/set/6b66437e-d5ad-40da-b70e-821edb47eb7b"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "47aeefe6-2e32-4fbb-8932-ec5d15f19023",
+          "meta": {
+            "drupal_internal__target_id": "featured_block"
+          }
+        }
+      },
+      "field_featured_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--featured_block",
+    "id": "f1548ddd-b0ca-41b7-87e3-7e697abc0c1c",
+    "attributes": {
+      "drupal_internal__nid": 323,
+      "drupal_internal__vid": 898,
+      "status": true,
+      "title": "Yale Center for British Art Department of Prints and Drawings",
+      "body": "<p><span><span><span><span><span><span>The Department of Prints and Drawings at the Yale Center for British Art holds more than 20,000 drawings and watercolors, 35,000 prints, and 3,000 photographs from the sixteenth century to present. The collection is wide-ranging, from portrait miniatures to outstanding examples of eighteenth- and nineteenth-century watercolors, contemporary prints and photographs, and works relating to the former British Empire.&nbsp; </span></span></span></span></span></span></p>",
+      "field_chit_unit": [
+        "1"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ycba:dea908f9-0dec-4645-b762-ca3ad7a4877a/2787,1349,3605,2016/912,510/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_search": {
+        "uri": "https://lux.collections.yale.edu/view/group/2aaa9b33-959a-4e24-980b-b95824cde3df",
+        "title": "",
+        "options": []
+      },
+      "field_url_path": "/view/group/2aaa9b33-959a-4e24-980b-b95824cde3df"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "47aeefe6-2e32-4fbb-8932-ec5d15f19023",
+          "meta": {
+            "drupal_internal__target_id": "featured_block"
+          }
+        }
+      },
+      "field_featured_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--featured_block",
+    "id": "ed0a0124-9886-4ea3-9455-ed3c204d9297",
+    "attributes": {
+      "drupal_internal__nid": 324,
+      "drupal_internal__vid": 910,
+      "status": true,
+      "title": "Yale Center for British Art Department of Paintings and Sculpture",
+      "body": "<p><span><span><span><span><span><span>The Department of Paintings and Sculpture at the Yale Center for British Art holds over 2,000 paintings and 250 sculptures from the late medieval to the contemporary period, and is unrivaled in its comprehensive representation of painting from 1720 to 1850, especially portrait, landscape, and sporting art. Sculpture is represented by outstanding examples of portraits in different media, animalier bronzes, ideal marbles, and important modern and contemporary work.</span></span></span></span></span></span></p>",
+      "field_chit_unit": [
+        "1"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/ycba:4f227f08-7842-46cc-b05a-e3c6a4614cc1/749,2116,11822,6611/912,510/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_search": {
+        "uri": "https://lux.collections.yale.edu/view/group/aa5e0938-c727-419b-ae9c-4fe06eeb6991",
+        "title": "",
+        "options": []
+      },
+      "field_url_path": "/view/group/aa5e0938-c727-419b-ae9c-4fe06eeb6991"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "47aeefe6-2e32-4fbb-8932-ec5d15f19023",
+          "meta": {
+            "drupal_internal__target_id": "featured_block"
+          }
+        }
+      },
+      "field_featured_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--featured_block",
+    "id": "5c2c63cb-3206-43ab-8c7e-a9f7210041af",
+    "attributes": {
+      "drupal_internal__nid": 336,
+      "drupal_internal__vid": 1005,
+      "status": true,
+      "title": "The Swid Powell Collection",
+      "body": "<p>Nan Swid and Addie Powell established the firm of Swid Powell to bring postmodernism to the tabletop working with many of the leading architects and designers of the 1980s and ‘90s such as Frank Gehry, Robert Venturi, Michael Graves, Zaha Hadid, Robert A. M. Stern, and Calvin Klein. Nan Swid donated many objects the firm produced as well as prototypes and preliminary drawings to the Yale University Art Gallery. The Yale University Library Archives holds examples of the firm's brochures and publicity materials.</p>\n",
+      "field_chit_unit": [
+        "3"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:8adfbf10-e6eb-43c1-b6cf-461b0c88725a/264,1313,6692,3742/456,255/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_search": {
+        "uri": "https://lux.collections.yale.edu/view/results/people?q=%7B%22AND%22%3A%5B%7B%22text%22%3A%22swid%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22powell%22%2C%22_lang%22%3A%22en%22%7D%5D%7D&sq=swid+powell&wp=1&facetRequest=true",
+        "title": "",
+        "options": []
+      },
+      "field_url_path": "/view/results/people?q=%7B%22AND%22%3A%5B%7B%22text%22%3A%22swid%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22powell%22%2C%22_lang%22%3A%22en%22%7D%5D%7D&sq=swid+powell&wp=1&facetRequest=true"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "47aeefe6-2e32-4fbb-8932-ec5d15f19023",
+          "meta": {
+            "drupal_internal__target_id": "featured_block"
+          }
+        }
+      },
+      "field_featured_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--featured_block",
+    "id": "0b50b488-8720-4581-b134-db4995885ccb",
+    "attributes": {
+      "drupal_internal__nid": 337,
+      "drupal_internal__vid": 1014,
+      "status": true,
+      "title": "John C. Waddell Collection of American Design",
+      "body": "<p>Through furniture, ceramics, glass, metalware, and textiles, the John C. Waddell Collection at the Yale University Art Gallery explores the breadth of modernist design in America, from European emigree craftsmen introducing new aesthetics in the 1920s and the growing stature of the industrial designer during the Depression to the widescale embrace of modernism in the post-World War II era.</p>\n",
+      "field_chit_unit": [
+        "3"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:574e9c7b-8766-457f-91ac-b2c6a5af72cb/14,34,454,254/456,255/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_search": {
+        "uri": "https://lux.collections.yale.edu/view/results/objects/?q=%7B%22text%22%3A%22%5C%22John+C+Waddell+collection%5C%22%22%2C%22_lang%22%3A%22en%22%7D&sq=%22John+C+Waddell+collection%22",
+        "title": "",
+        "options": []
+      },
+      "field_url_path": "/view/results/objects/?q=%7B%22text%22%3A%22%5C%22John+C+Waddell+collection%5C%22%22%2C%22_lang%22%3A%22en%22%7D&sq=%22John+C+Waddell+collection%22"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "47aeefe6-2e32-4fbb-8932-ec5d15f19023",
+          "meta": {
+            "drupal_internal__target_id": "featured_block"
+          }
+        }
+      },
+      "field_featured_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--featured_block",
+    "id": "c40a7fe8-6928-4c79-9f63-e1c8837422ae",
+    "attributes": {
+      "drupal_internal__nid": 339,
+      "drupal_internal__vid": 1016,
+      "status": true,
+      "title": "The Mabel Brady Garvan Collection",
+      "body": "<p>The Mabel Brady Garvan Collection is one of the preeminent collections of American art in the country. Assembled by Francis P. Garvan, B.A 1897, and named in honor of his wife, it encompasses objects in all media including decorative arts, paintings, and prints ranging in date from the seventeenth through mid-nineteen centuries. LUX pulls together information about this collection from the Yale Center for British Art, the Yale Library, and the Yale University Art Gallery.</p>\n",
+      "field_chit_unit": [
+        "3"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:64101a02-6fe9-4d66-97be-e5c6a40567b2/142,666,5142,2875/456,255/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_search": {
+        "uri": "https://lux.collections.yale.edu/view/results/objects/?q=%7B%22text%22%3A%22%5C%22Mabel+Brady+Garvan+Collection%5C%22%22%2C%22_lang%22%3A%22en%22%7D&sq=%22Mabel+Brady+Garvan+Collection%22",
+        "title": "",
+        "options": []
+      },
+      "field_url_path": "/view/results/objects/?q=%7B%22text%22%3A%22%5C%22Mabel+Brady+Garvan+Collection%5C%22%22%2C%22_lang%22%3A%22en%22%7D&sq=%22Mabel+Brady+Garvan+Collection%22"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "47aeefe6-2e32-4fbb-8932-ec5d15f19023",
+          "meta": {
+            "drupal_internal__target_id": "featured_block"
+          }
+        }
+      },
+      "field_featured_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--featured_block",
+    "id": "c0572a9e-2235-4d06-84c8-f234caadda58",
+    "attributes": {
+      "drupal_internal__nid": 340,
+      "drupal_internal__vid": 1017,
+      "status": true,
+      "title": "Leslie P. and George H. Hume American Furniture Study Center",
+      "body": "<p>The Yale University Art Gallery’s Hume Furniture Study, located in the Collection Studies Center at Yale West Campus, is a working library of over 1,300 examples of furniture, clocks, and wooden objects, which were made in America or for the American market from the 17th century to the present. It also houses historic tools and joinery models that illuminate craft processes, as well as a collection of about 200 pieces of contemporary turned-wood and related sculpture.</p>\n",
+      "field_chit_unit": [
+        "3"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:f1c7bac3-3bcf-4edd-b684-1e82066153b5/1552,579,5150,2880/456,255/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_search": {
+        "uri": "https://lux.collections.yale.edu/view/results/objects/?q=%7B%22text%22%3A%22%5C%22hume+furniture+study%5C%22%22%2C%22_lang%22%3A%22en%22%7D&sq=%22hume+furniture+study%22",
+        "title": "",
+        "options": []
+      },
+      "field_url_path": "/view/results/objects/?q=%7B%22text%22%3A%22%5C%22hume+furniture+study%5C%22%22%2C%22_lang%22%3A%22en%22%7D&sq=%22hume+furniture+study%22"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "47aeefe6-2e32-4fbb-8932-ec5d15f19023",
+          "meta": {
+            "drupal_internal__target_id": "featured_block"
+          }
+        }
+      },
+      "field_featured_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--featured_block",
+    "id": "66f6c251-f0f6-4a3c-9db0-491e50f4a4ff",
+    "attributes": {
+      "drupal_internal__nid": 338,
+      "drupal_internal__vid": 1045,
+      "status": true,
+      "title": "Enamel Arts Foundation Collection",
+      "body": "<p>Established by collectors and scholars Bernard Jazzar and Harold Nelson, the Enamel Arts Foundation promotes awareness, understanding, and appreciation of modern enameling as a vibrant art form. A portion of the Foundation’s collection is now housed at the Yale University Art Gallery and includes work by many of the pioneers in the field, such as Kenneth F. Bates, William Harper, Sarah Perkins, and June Schwarcz.</p>\n",
+      "field_chit_unit": [
+        "3"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:4e056c61-e185-4d3b-b0c0-2e436d8d03a1/38,72,407,228/456,255/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_search": {
+        "uri": "https://lux.collections.yale.edu/view/results/objects/?q=%7B%22text%22%3A%22%5C%22Enamel+Arts+Foundation%5C%22%22%2C%22_lang%22%3A%22en%22%7D&sq=%22Enamel+Arts+Foundation%22&ip=1&facetRequest=true",
+        "title": "",
+        "options": []
+      },
+      "field_url_path": "/view/results/objects/?q=%7B%22text%22%3A%22%5C%22Enamel+Arts+Foundation%5C%22%22%2C%22_lang%22%3A%22en%22%7D&sq=%22Enamel+Arts+Foundation%22&ip=1&facetRequest=true"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "47aeefe6-2e32-4fbb-8932-ec5d15f19023",
+          "meta": {
+            "drupal_internal__target_id": "featured_block"
+          }
+        }
+      },
+      "field_featured_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--featured_block",
+    "id": "8236190f-f315-4536-ad1b-f2849435f212",
+    "attributes": {
+      "drupal_internal__nid": 258,
+      "drupal_internal__vid": 1048,
+      "status": true,
+      "title": "The Société Anonyme Collection",
+      "body": "<p><span><span><span><span><span><span>In 1920, artist and collector Katherine Dreier (1877–1952) formed a partnership with Marcel Duchamp (1887–1968) and Man Ray (1890–1976) to advocate for modern art in America: the Société Anonyme. Developed between the world wars, the Société Anonyme organized exhibitions, publications, and educational programs, and assembled a collection envisioned as the foundation of America’s first museum of modern art. Between 1941 and 1953, Dreier and Duchamp donated the wide-ranging collection, as well as most of Dreier’s own, to Yale through a series of gifts and bequests that transformed the Yale University Art Gallery into a center for the study of modernism.</span></span></span></span></span></span></p>",
+      "field_chit_unit": [
+        "3"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:73217a25-4b48-4ca9-aad2-a9701149d81c/1,21,474,265/456,255/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_search": {
+        "uri": "https://lux.collections.yale.edu/view/results/objects?q=%7B%22AND%22%3A%5B%7B%22text%22%3A%22Soci%C3%A9t%C3%A9%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22Anonyme%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22Collection%22%2C%22_lang%22%3A%22en%22%7D%5D%7D&sq=Soci%C3%A9t%C3%A9+Anonyme+Collection",
+        "title": "",
+        "options": []
+      },
+      "field_url_path": "/view/results/objects?q=%7B%22AND%22%3A%5B%7B%22text%22%3A%22Soci%C3%A9t%C3%A9%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22Anonyme%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22Collection%22%2C%22_lang%22%3A%22en%22%7D%5D%7D&sq=Soci%C3%A9t%C3%A9+Anonyme+Collection"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "47aeefe6-2e32-4fbb-8932-ec5d15f19023",
+          "meta": {
+            "drupal_internal__target_id": "featured_block"
+          }
+        }
+      },
+      "field_featured_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--featured_block",
+    "id": "1d283eb3-c5cf-4949-a6b5-ac9c17e7e83e",
+    "attributes": {
+      "drupal_internal__nid": 262,
+      "drupal_internal__vid": 1049,
+      "status": true,
+      "title": "Katharine Ordway Collection",
+      "body": "<p><span><span><span><span><span><span>In 1980, the Yale University Art Gallery received as a bequest the art collection of Katharine Ordway (1899–1979) and an endowment for its maintenance and conservation, as well as a generous fund enabling the Gallery to make new acquisitions in Ordway’s name. Ordway began collecting in the 1920s and acquired works of various styles and media. The collection comprises many significant works of art and continues to grow to this day.&nbsp;</span></span></span></span></span></span></p>",
+      "field_chit_unit": [
+        "3"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:823e9926-362a-4475-b856-ffdf73e08b96/1,264,286,160/456,255/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_search": {
+        "uri": "https://lux-front-tst.collections.yale.edu/view/results/objects?q=%7B%22AND%22%3A%5B%7B%22text%22%3A%22katharine%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22ordway%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22collection%22%2C%22_lang%22%3A%22en%22%7D%5D%7D&sq=katharine+ordway+collection",
+        "title": "",
+        "options": []
+      },
+      "field_url_path": "/view/results/objects?q=%7B%22AND%22%3A%5B%7B%22text%22%3A%22katharine%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22ordway%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22collection%22%2C%22_lang%22%3A%22en%22%7D%5D%7D&sq=katharine+ordway+collection"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "47aeefe6-2e32-4fbb-8932-ec5d15f19023",
+          "meta": {
+            "drupal_internal__target_id": "featured_block"
+          }
+        }
+      },
+      "field_featured_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--featured_block",
+    "id": "df428a64-316f-459d-8d1b-e0f86da43d86",
+    "attributes": {
+      "drupal_internal__nid": 256,
+      "drupal_internal__vid": 1050,
+      "status": true,
+      "title": "John Trumbull Collection",
+      "body": "<p><span><span><span><span><span><span>Painter, soldier, and diplomat Col. John Trumbull (1756–1843) established the Yale University Art Gallery when he gave his collection of paintings to Yale in exchange for a lifetime annuity and designed its first home, which opened to the public on October 25, 1832. Then as now, Trumbull was best known for his landmark series of eight paintings of the American Revolution.</span></span></span></span></span></span></p>",
+      "field_chit_unit": [
+        "3"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:4b836cfe-f3de-47b7-9899-31df7970b30b/6,330,5676,3174/456,255/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_search": {
+        "uri": "https://lux.collections.yale.edu/view/results/objects?q=%7B%22AND%22%3A%5B%7B%22text%22%3A%22John%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22Trumbull%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22collection%22%2C%22_lang%22%3A%22en%22%7D%5D%7D&sq=John+Trumbull+collection&ip=1&facetRequest=true&if=%7B%22AND%22%3A%5B%7B%22memberOf%22%3A%7B%22curatedBy%22%3A%7B%22OR%22%3A%5B%7B%22memberOf%22%3A%7B%22id%22%3A%22https%3A%2F%2Flux.collections.yale.edu%2Fdata%2Fgroup%2F41310ca5-8137-45fe-ac2c-a6a04e2235f1%22%7D%7D%2C%7B%22id%22%3A%22https%3A%2F%2Flux.collections.yale.edu%2Fdata%2Fgroup%2F41310ca5-8137-45fe-ac2c-a6a04e2235f1%22%7D%5D%7D%7D%7D%5D%7D",
+        "title": "",
+        "options": []
+      },
+      "field_url_path": "/view/results/objects?q=%7B%22AND%22%3A%5B%7B%22text%22%3A%22John%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22Trumbull%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22collection%22%2C%22_lang%22%3A%22en%22%7D%5D%7D&sq=John+Trumbull+collection&ip=1&facetRequest=true&if=%7B%22AND%22%3A%5B%7B%22memberOf%22%3A%7B%22curatedBy%22%3A%7B%22OR%22%3A%5B%7B%22memberOf%22%3A%7B%22id%22%3A%22https%3A%2F%2Flux.collections.yale.edu%2Fdata%2Fgroup%2F41310ca5-8137-45fe-ac2c-a6a04e2235f1%22%7D%7D%2C%7B%22id%22%3A%22https%3A%2F%2Flux.collections.yale.edu%2Fdata%2Fgroup%2F41310ca5-8137-45fe-ac2c-a6a04e2235f1%22%7D%5D%7D%7D%7D%5D%7D"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "47aeefe6-2e32-4fbb-8932-ec5d15f19023",
+          "meta": {
+            "drupal_internal__target_id": "featured_block"
+          }
+        }
+      },
+      "field_featured_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--featured_block",
+    "id": "9e00ef08-4b37-421e-b331-6a208df7d603",
+    "attributes": {
+      "drupal_internal__nid": 261,
+      "drupal_internal__vid": 1051,
+      "status": true,
+      "title": "Richard Brown Baker Collection",
+      "body": "<p><span><span><span><span><span><span>Richard Brown Baker (1912–2002, B.A. 1935) began collecting works by emerging artists in the 1940s, becoming one of the first collectors to actively embrace both Abstract Expressionism and Pop art. He eventually amassed a collection of more than 1,600 works from the postwar period, including works by such groundbreaking American artists as Jean-Michel Basquiat, Chuck Close, Franz Kline, Roy Lichtenstein, Robert Morris, Jackson Pollock, Robert Rauschenberg, and James Rosenquist, as well as European and Asian artists such as Alberto Burri, Jean Dubuffet, Georges Mathieu, Kurt Schwitters, and Jirō Yoshihara. Baker bequeathed the majority of his collection to the Yale University Art Gallery in 1995, and the balance to the Museum of Art, Rhode Island School of Design, in Providence.</span></span></span></span></span></span></p>",
+      "field_chit_unit": [
+        "3"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:3876cccf-ef2b-43bf-8952-2d194f790e89/109,0,283,158/456,255/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_search": {
+        "uri": "https://lux.collections.yale.edu/view/results/objects?q=%7B%22AND%22%3A%5B%7B%22text%22%3A%22Richard%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22Brown%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22Baker%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22collection%22%2C%22_lang%22%3A%22en%22%7D%5D%7D&sq=Richard+Brown+Baker+collection&ip=1&facetRequest=true",
+        "title": "",
+        "options": []
+      },
+      "field_url_path": "/view/results/objects?q=%7B%22AND%22%3A%5B%7B%22text%22%3A%22Richard%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22Brown%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22Baker%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22collection%22%2C%22_lang%22%3A%22en%22%7D%5D%7D&sq=Richard+Brown+Baker+collection&ip=1&facetRequest=true"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "47aeefe6-2e32-4fbb-8932-ec5d15f19023",
+          "meta": {
+            "drupal_internal__target_id": "featured_block"
+          }
+        }
+      },
+      "field_featured_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--featured_block",
+    "id": "85509149-060a-4c4b-a4c6-dce942fad23c",
+    "attributes": {
+      "drupal_internal__nid": 26,
+      "drupal_internal__vid": 1052,
+      "status": true,
+      "title": "Dura-Europos",
+      "body": "<p><span><span><span><span><span><span>The archaeological site of Dura-Europos, in modern Syria, is a fascinating crossroads of ancient cultures. It is known for the important finds unearthed during the excavations in the 1920s and 1930s sponsored by Yale University and the French Academy of Inscriptions and Letters. These discoveries included a shrine to the god Mithras, a synagogue whose assembly room walls were covered with painted biblical scenes, and one of the earliest Christian house churches. The collection of Dura-Europos at the Yale University Art Gallery comprises paintings, sculpture, and thousands of artifacts along with an extensive archive of excavation daybooks, drawings, diagrams, and photographs that allows the objects to be put into their archaeological and historical context, presenting a vivid picture of life in a Roman city in the third century A.D.</span></span></span></span></span></span></p>",
+      "field_chit_unit": [
+        "3"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:a43cb8fc-0393-4eaa-836b-a67da9ee3149/9,235,2995,1675/456,255/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_search": {
+        "uri": "https://lux.collections.yale.edu/view/results/objects?q=%7B%22text%22%3A%22Dura-Europos%22%2C%22_stemmed%22%3Afalse%2C%22_lang%22%3A%22en%22%7D&sq=%22Dura-Europos%22&ip=1&facetRequest=true",
+        "title": "",
+        "options": []
+      },
+      "field_url_path": "/view/results/objects?q=%7B%22text%22%3A%22Dura-Europos%22%2C%22_stemmed%22%3Afalse%2C%22_lang%22%3A%22en%22%7D&sq=%22Dura-Europos%22&ip=1&facetRequest=true"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "47aeefe6-2e32-4fbb-8932-ec5d15f19023",
+          "meta": {
+            "drupal_internal__target_id": "featured_block"
+          }
+        }
+      },
+      "field_featured_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--featured_block",
+    "id": "42c6159f-7eb9-43ec-9827-7d7bb00e18ea",
+    "attributes": {
+      "drupal_internal__nid": 257,
+      "drupal_internal__vid": 1053,
+      "status": true,
+      "title": "Edwin Austin Abbey Memorial Collection",
+      "body": "<p><span><span><span><span><span><span>The preeminent Shakespearean illustrator of his day, Edwin Austin Abbey (1852–1911) later also became a leading painter and muralist during the 1890s under the influence of his friend John Singer Sargent. Consisting of several thousand works of art in all media, from full sketchbooks, detailed pen drawings, and dashing watercolors to elaborate chalks and pastels, large-scale salon paintings in oil, and vast mural studies, the Edwin Austin Abbey Memorial Collection—the entirety of his artistic estate—is an anchor of the Yale University Art Gallery’s collection of American art.&nbsp;</span></span></span></span></span></span></p>",
+      "field_chit_unit": [
+        "3"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:dfbed43a-7b67-49dc-bbdd-f21d6256f8d3/521,0,10567,5909/456,255/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_search": {
+        "uri": "https://lux.collections.yale.edu/view/results/objects?q=%7B%22AND%22%3A%5B%7B%22text%22%3A%22Edwin%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22Austin%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22Abbey%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22Memorial%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22Collection%22%2C%22_lang%22%3A%22en%22%7D%5D%7D&sq=Edwin+Austin+Abbey+Memorial+Collection&ip=1&if=%7B%22AND%22%3A%5B%7B%22memberOf%22%3A%7B%22curatedBy%22%3A%7B%22OR%22%3A%5B%7B%22memberOf%22%3A%7B%22id%22%3A%22https%3A%2F%2Flux.collections.yale.edu%2Fdata%2Fgroup%2F0e8bc04a-6538-4792-b82a-9e0751857e7d%22%7D%7D%2C%7B%22id%22%3A%22https%3A%2F%2Flux.collections.yale.edu%2Fdata%2Fgroup%2F0e8bc04a-6538-4792-b82a-9e0751857e7d%22%7D%5D%7D%7D%7D%5D%7D&facetRequest=true",
+        "title": "",
+        "options": []
+      },
+      "field_url_path": "/view/results/objects?q=%7B%22AND%22%3A%5B%7B%22text%22%3A%22Edwin%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22Austin%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22Abbey%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22Memorial%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22Collection%22%2C%22_lang%22%3A%22en%22%7D%5D%7D&sq=Edwin+Austin+Abbey+Memorial+Collection&ip=1&if=%7B%22AND%22%3A%5B%7B%22memberOf%22%3A%7B%22curatedBy%22%3A%7B%22OR%22%3A%5B%7B%22memberOf%22%3A%7B%22id%22%3A%22https%3A%2F%2Flux.collections.yale.edu%2Fdata%2Fgroup%2F0e8bc04a-6538-4792-b82a-9e0751857e7d%22%7D%7D%2C%7B%22id%22%3A%22https%3A%2F%2Flux.collections.yale.edu%2Fdata%2Fgroup%2F0e8bc04a-6538-4792-b82a-9e0751857e7d%22%7D%5D%7D%7D%7D%5D%7D&facetRequest=true"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "47aeefe6-2e32-4fbb-8932-ec5d15f19023",
+          "meta": {
+            "drupal_internal__target_id": "featured_block"
+          }
+        }
+      },
+      "field_featured_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--featured_block",
+    "id": "1af2314c-9fb4-460c-85d6-ae7a5afed675",
+    "attributes": {
+      "drupal_internal__nid": 260,
+      "drupal_internal__vid": 1054,
+      "status": true,
+      "title": "Charles B. Benenson Collection",
+      "body": "<p><span><span><span><span><span><span>In 2006, Charles B. Benenson (1913–2004, B.A. 1933) made a significant gift of twentieth-century American and European paintings, sculpture, prints, drawings and photographs by Jean-Michel Basquiat, Stuart Davis, Fernand Léger, Joan Miró, Alicia Penalba, David Smith, and David Wojnarowicz, among many others, along with Benenson’s renowned collection of African art. With its 119 exemplary works of art, the collection represents 75 artists of 13 nationalities.</span></span></span></span></span></span></p>",
+      "field_chit_unit": [
+        "3"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:e65f52ee-b690-411e-935a-f27f9c3382a9/1,7,397,222/456,255/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_search": {
+        "uri": "https://lux.collections.yale.edu/view/results/objects?q=%7B%22AND%22%3A%5B%7B%22text%22%3A%22Charles%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22B.%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22Benenson%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22collection%22%2C%22_lang%22%3A%22en%22%7D%5D%7D&sq=Charles+B.+Benenson+collectionv",
+        "title": "",
+        "options": []
+      },
+      "field_url_path": "/view/results/objects?q=%7B%22AND%22%3A%5B%7B%22text%22%3A%22Charles%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22B.%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22Benenson%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22collection%22%2C%22_lang%22%3A%22en%22%7D%5D%7D&sq=Charles+B.+Benenson+collection"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "47aeefe6-2e32-4fbb-8932-ec5d15f19023",
+          "meta": {
+            "drupal_internal__target_id": "featured_block"
+          }
+        }
+      },
+      "field_featured_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--featured_block",
+    "id": "322ebd6a-c0c6-4c53-bb00-964604d2f71e",
+    "attributes": {
+      "drupal_internal__nid": 58,
+      "drupal_internal__vid": 1055,
+      "status": true,
+      "title": "Hogarth Collection",
+      "body": "<p><span>The Lewis Walpole Library houses one of the most important collections of 18th-century British visual satire anywhere, including an outstanding collection of prints by William Hogarth. The roughly 35,000 works on paper include caricatures, political and social satirical prints, portraits and topographical prints, and important holdings of drawings.</span></p>",
+      "field_chit_unit": [
+        "4"
+      ],
+      "field_iiif_image": {
+        "uri": "https://collections.library.yale.edu/iiif/2/32350700/0,1249,4743,2653/456,255/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_search": {
+        "uri": "https://lux.collections.yale.edu/view/results/objects/?q=%7B%22text%22%3A%22hogarth%22%2C%22_lang%22%3A%22en%22%7D&sq=hogarth&ip=1&if=%7B%22AND%22%3A%5B%7B%22OR%22%3A%5B%7B%22memberOf%22%3A%7B%22curatedBy%22%3A%7B%22memberOf%22%3A%7B%22id%22%3A%22https%3A//lux.collections.yale.edu/data/group/5f3c06a8-8cea-48df-90ab-0ebf73e49af5%22%7D%7D%7D%7D%2C%7B%22memberOf%22%3A%7B%22curatedBy%22%3A%7B%22id%22%3A%22https%3A//lux.collections.yale.edu/data/group/5f3c06a8-8cea-48df-90ab-0ebf73e49af5%22%7D%7D%7D%5D%7D%5D%7D&facetRequest=true",
+        "title": "",
+        "options": []
+      },
+      "field_url_path": "/view/results/objects/?q=%7B%22text%22%3A%22hogarth%22%2C%22_lang%22%3A%22en%22%7D&sq=hogarth&ip=1&if=%7B%22AND%22%3A%5B%7B%22OR%22%3A%5B%7B%22memberOf%22%3A%7B%22curatedBy%22%3A%7B%22memberOf%22%3A%7B%22id%22%3A%22https%3A//lux.collections.yale.edu/data/group/5f3c06a8-8cea-48df-90ab-0ebf73e49af5%22%7D%7D%7D%7D%2C%7B%22memberOf%22%3A%7B%22curatedBy%22%3A%7B%22id%22%3A%22https%3A//lux.collections.yale.edu/data/group/5f3c06a8-8cea-48df-90ab-0ebf73e49af5%22%7D%7D%7D%5D%7D%5D%7D&facetRequest=true"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "47aeefe6-2e32-4fbb-8932-ec5d15f19023",
+          "meta": {
+            "drupal_internal__target_id": "featured_block"
+          }
+        }
+      },
+      "field_featured_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--featured_block",
+    "id": "bb0e7916-bac5-4ef2-9787-cf7433b5d595",
+    "attributes": {
+      "drupal_internal__nid": 8,
+      "drupal_internal__vid": 1063,
+      "status": true,
+      "title": "The Dr. Walter Angst and Sir Henry Angest Collection",
+      "body": "<p>Dr. Walter Angst (1942-2014) was a primatologist and notable collector of ‘wayang’ (Indonesian puppets) and wayang-related material. From the 1970s he amassed a collection of more than 20,000 puppets, mostly in full sets. While most were acquired directly from Indonesian puppet masters and local dealers, he also purchased many on the international art market. His entire collection was gifted to the Yale University Art Gallery, along with his collection notes. Research is currently ongoing to confirm Angst’s acquisition of each object. [II] Upon Dr. Angst’s death, while legal title passed to his brother, Sir Henry Angest (b.1940), who resides in the United Kingdom, the collection remained in Germany until its donation to the YUAG.</p>",
+      "field_chit_unit": [
+        "3"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:c0326b10-6eca-499e-982a-ee1f41459097/55,815,7697,4304/456,255/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_search": {
+        "uri": "https://lux.collections.yale.edu/view/results/objects?q=%7B%22OR%22%3A%5B%7B%22text%22%3A%22Dr.%20Walter%20Angst%20and%20Sir%20Henry%20Angest%22%7D%5D%7D",
+        "title": "View in LUX",
+        "options": []
+      },
+      "field_url_path": "/view/results/objects?q=%7B%22OR%22%3A%5B%7B%22text%22%3A%22Dr.%20Walter%20Angst%20and%20Sir%20Henry%20Angest%22%7D%5D%7D"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "47aeefe6-2e32-4fbb-8932-ec5d15f19023",
+          "meta": {
+            "drupal_internal__target_id": "featured_block"
+          }
+        }
+      },
+      "field_featured_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--featured_block",
+    "id": "ce1a4d0d-cae5-480b-844d-9ee362e5ea42",
+    "attributes": {
+      "drupal_internal__nid": 263,
+      "drupal_internal__vid": 1064,
+      "status": true,
+      "title": "The Hume Furniture Study",
+      "body": "<p><span><span><span><span><span><span>The Leslie P. and George H. Hume Furniture Study is a working library of over 1,300 examples of furniture, clocks, and wooden objects, which were made in America or for the American market from the 17th century to the present. Particularly strong in colonial and Federal furniture, mainly from the Mabel Brady Garvan Collection, the Hume Furniture Study also houses examples of historic tools and joinery models that illuminate craft processes, as well as a collection of about 200 pieces of contemporary turned-wood and related sculpture.&nbsp;</span></span></span></span></span></span></p>",
+      "field_chit_unit": [
+        "3"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:f775d6ee-25f2-4251-a472-5d7d41546b7e/13,648,5149,2879/456,255/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_search": {
+        "uri": "https://lux.collections.yale.edu/view/results/objects/?q=%7B%22AND%22%3A%5B%7B%22text%22%3A%22hume%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22furniture%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22study%22%2C%22_lang%22%3A%22en%22%7D%5D%7D&sq=hume%20furniture%20study",
+        "title": "",
+        "options": []
+      },
+      "field_url_path": "/view/results/objects/?q=%7B%22AND%22%3A%5B%7B%22text%22%3A%22hume%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22furniture%22%2C%22_lang%22%3A%22en%22%7D%2C%7B%22text%22%3A%22study%22%2C%22_lang%22%3A%22en%22%7D%5D%7D&sq=hume%20furniture%20study"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "47aeefe6-2e32-4fbb-8932-ec5d15f19023",
+          "meta": {
+            "drupal_internal__target_id": "featured_block"
+          }
+        }
+      },
+      "field_featured_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--featured_block",
+    "id": "d686a38b-e814-4912-9b0d-888c4ded8ced",
+    "attributes": {
+      "drupal_internal__nid": 226,
+      "drupal_internal__vid": 1065,
+      "status": true,
+      "title": "Alexander Kohut Memorial Collection",
+      "body": "<p>In the fall of 1915 Yale received as a gift one of the greatest collections of books, pamphlets and journals on Jewish studies built by a single individual. The collector was Alexander Kohut (1842-1894) who was a distinguished European and American congregational rabbi, an accomplished scholar of traditional Jewish texts and ancient “oriental” languages and literatures.</p>\n",
+      "field_chit_unit": [
+        "4"
+      ],
+      "field_iiif_image": {
+        "uri": "https://collections.library.yale.edu/iiif/2/32333899/100,1016,2138,1195/456,255/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_search": {
+        "uri": "https://lux.collections.yale.edu/view/results/works/?q=%7B%22text%22%3A%22%5C%22Alexander%20Kohut%20Memorial%20Collection%5C%22%22%2C%22_lang%22%3A%22en%22%7D&sq=%22Alexander%20Kohut%20Memorial%20Collection%22",
+        "title": "",
+        "options": []
+      },
+      "field_url_path": "/view/results/works/?q=%7B%22text%22%3A%22%5C%22Alexander%20Kohut%20Memorial%20Collection%5C%22%22%2C%22_lang%22%3A%22en%22%7D&sq=%22Alexander%20Kohut%20Memorial%20Collection%22"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "47aeefe6-2e32-4fbb-8932-ec5d15f19023",
+          "meta": {
+            "drupal_internal__target_id": "featured_block"
+          }
+        }
+      },
+      "field_featured_image": {
+        "data": null
+      }
+    }
+  },
+  {
+    "type": "node--featured_block",
+    "id": "b6a2a81e-a2a6-4838-b1fa-b2db2f7ea54f",
+    "attributes": {
+      "drupal_internal__nid": 248,
+      "drupal_internal__vid": 1066,
+      "status": true,
+      "title": "The Ben Lee Damsky Collection of Coins",
+      "body": "<p><span><span><span><span><span><span>The Damsky <span><span><span><span><span><span>C</span></span></span></span></span></span><span><span><span><span><span><span>ollection consists of over 850 coins </span></span></span></span></span></span><span><span><span><span><span><span>from</span></span></span></span></span></span><span><span><span><span><span><span> the Roman world formed over many years, and its contents reflect increasing levels of sophistication. The collection </span></span></span></span></span></span><span><span><span><span><span><span>is </span></span></span></span></span></span><span><span><span><span><span><span>comprise</span></span></span></span></span></span><span><span><span><span><span><span>d of </span></span></span></span></span></span><span><span><span><span><span><span>rarities and high</span></span></span></span></span></span><span><span><span><span><span><span>-</span></span></span></span></span></span><span><span><span><span><span><span>quality pieces from the Roman Republic to the Roman Empire, including Roman provincial coins and medallions. Ben Lee Damsky also endowed a curatorship position in the numismatics department.&nbsp;</span></span></span></span></span></span></span></span></span></span></span></span></p>",
+      "field_chit_unit": [
+        "3"
+      ],
+      "field_iiif_image": {
+        "uri": "https://images.collections.yale.edu/iiif/2/yuag:547b9638-92ee-4d5f-b413-7d9b958f766b/771,6,7179,4015/456,255/0/default.jpg",
+        "title": "",
+        "options": []
+      },
+      "field_search": {
+        "uri": "https://lux.collections.yale.edu/view/results/objects?q=%7B%22OR%22%3A%5B%7B%22text%22%3A%22Ben%20Lee%20Damsky%22%7D%5D%7D",
+        "title": "",
+        "options": []
+      },
+      "field_url_path": "/view/results/objects?q=%7B%22OR%22%3A%5B%7B%22text%22%3A%22Ben%20Lee%20Damsky%22%7D%5D%7D"
+    },
+    "relationships": {
+      "node_type": {
+        "data": {
+          "type": "node_type--node_type",
+          "id": "47aeefe6-2e32-4fbb-8932-ec5d15f19023",
+          "meta": {
+            "drupal_internal__target_id": "featured_block"
+          }
+        }
+      },
+      "field_featured_image": {
+        "data": null
+      }
+    }
+  }
+]
