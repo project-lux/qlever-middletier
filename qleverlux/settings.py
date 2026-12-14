@@ -70,7 +70,7 @@ NO_CLI = frozenset(
 #: Flags whose spelling does not follow from the field name.
 CLI_ALIASES = {"use_pg_hal_cache": "--use-postgres-hal-cache"}
 
-#: Set by ``server.run_workers`` to the number of worker processes, for those workers to read:
+#: Set by ``server.serve`` (and ``server.run_workers``) to the number of worker processes, for those workers to read:
 #: each loads its own settings and has no other way to know it is one of several. Not a QLMT_
 #: setting: a process must not be told it is a worker by a .env.
 WORKER_PROCESSES_ENV = "QLEVERLUX_WORKER_PROCESSES"
@@ -127,7 +127,7 @@ class Settings(BaseSettings):
     qlport: int = 7010
     qlpath: str = "sparql"
     qlever_timeout: int = 30
-    #: Both limits are for the whole deployment: under run_workers each process takes its share
+    #: Both limits are for the whole deployment: with several worker processes each takes its share
     #: (``per_process``). They were per process, so four workers opened 80 connections to a
     #: QLever with 20 threads. 256 open requests is what four workers at the old 64 each allowed:
     #: one search is two queries, and 64 between four workers shed 5% of requests at 32 concurrent.
@@ -311,7 +311,7 @@ class Settings(BaseSettings):
     @property
     def worker_processes(self) -> int:
         """How many processes are serving this configuration: QLMT_WORKERS under
-        ``run_workers``, which says so in the environment its workers inherit, otherwise 1."""
+        ``serve`` / ``run_workers``, which say so in the environment their workers inherit, otherwise 1."""
         try:
             return max(1, int(os.environ.get(WORKER_PROCESSES_ENV, "1")))
         except ValueError:

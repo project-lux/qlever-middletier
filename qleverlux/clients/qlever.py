@@ -195,7 +195,7 @@ class QLeverClient:
         self.settings = settings
         self.endpoint = settings.sparql_endpoint
         self.use_httpx = settings.use_httpx
-        # the limits are the deployment's; this process's share of them under run_workers
+        # the limits are the deployment's; this process's share of them under several workers
         self.max_open = settings.per_process(settings.max_qlever_requests)
         self.max_connections = settings.per_process(settings.max_qlever_connections)
         self.open_requests = 0
