@@ -12,7 +12,7 @@ For MacOS:
 * brew install qlever
 
 For Linux, from source:
-* See [installing qlever](installing_qlever.md)
+* See [installing qlever](docs/installing_qlever.md)
 
 Install the Qlever UI:  (optional but very useful)
 
@@ -38,7 +38,7 @@ Create a directory for the Qlever data:
 * mkdir qlever
 
 Copy the configuration files from the repo:
-* cp files/Qleverfile files/Qleverfile-ui.yml lux.settings.json qlever/
+* cp files/Qleverfile files/Qleverfile-ui.yml files/lux.settings.json qlever/
 
 Move the data somewhere accessible (and edit Qleverfile to point to it)
 * mkdir data

@@ -1,23 +1,28 @@
 """Which result serialization should the middle tier ask QLever for?
 
-The middle tier asks for ``application/qlever-results+json`` and unwraps it with
-``process_qlever_results``. QLever can also answer a SELECT as SPARQL JSON, SPARQL XML, TSV, CSV
-or raw 64-bit IDs, each with or without gzip. This measures, for the queries the middle tier
-actually sends, what each choice costs end to end, and whether it could be a drop-in replacement:
+QLever can answer a SELECT as its own ``application/qlever-results+json``, SPARQL JSON, SPARQL
+XML, TSV, CSV or raw 64-bit IDs, each with or without gzip. This measures, for the queries the
+middle tier actually sends, what each choice costs end to end, and whether it could replace the
+others without changing a row:
 
-    /Users/rs2668/Development/ENV/bin/python files/qlever_serialization_eval.py \\
-        --endpoint http://localhost:7010/sparql --out serialization.json
+    python files/qlever_serialization_eval.py --endpoint http://localhost:7010/sparql --out serialization.json
+
+The middle tier once asked for ``qlever-results+json`` for everything. This script is why it now
+asks for SPARQL JSON (``application/sparql-results+json``) by default and TSV for related lists
+(``QLeverClient.query(..., fmt=)``), uncompressed. ``qlever-results+json`` is still the reference
+here: ``process_qlever_results`` unwraps it, and each other format is parsed into the same shape.
+Each recorded query also notes which format the middle tier itself asks for (``client_format``).
 
 1. **Workload.** A ``MiddleTier`` is built with its QLever client's ``query`` replaced by a recorder,
    and the services are called as the routes call them: searches (each issues its 60-row window
-   and its ``COUNT(*)`` total), search estimates, facets, related lists, and the HAL count queries
-   and related-list probes an uncached record issues. So these are the exact query texts, with
+   and its ``COUNT(*)`` total), search estimates, facets, related lists, and the HAL existence
+   queries (``LIMIT 1``) and related-list probes an uncached record issues. So these are the exact query texts, with
    the middle tier's ``send=60``. Records are picked from the endpoint (``--records`` overrides),
    so nothing here is tied to one data build. ``--bulk`` adds plain SELECTs of N rows, sent in
    full, for the per-row cost.
 2. **Correctness.** Each format's body is parsed into what ``process_qlever_results`` returns
    (``<>`` stripped, ``xsd:int`` / ``xsd:decimal`` coerced, plain literals kept quoted, unbound as
-   None), and compared row for row with the current format. Reported per format: rows identical
+   None), and compared row for row with ``qlever-results+json``. Reported per format: rows identical
    or not (with an example), whether ``send`` is honoured (else every row of an unlimited query is
    sent), and whether the result's total size is reported (facets page on it).
 3. **Latency.** Every query is run once first, so QLever's result cache holds it: what remains is
@@ -35,8 +40,9 @@ actually sends, what each choice costs end to end, and whether it could be a dro
 5. **Throughput.** ``--concurrency`` clients share one event loop and one httpx client, as in a
    middle tier worker, cycling through the workload for ``--seconds``: requests a second and
    p50/p95 latency including the parse. QLever's cache keeps ``cache-max-num-entries`` results
-   (200 by default, printed at the start); a workload with more distinct queries than that keeps
-   missing as it cycles, so these runs include the cache-miss costs above.
+   (printed at the start: 200 is QLever's default, 10,000 what ``files/Qleverfile`` sets). A
+   workload with more distinct queries than that keeps missing as it cycles, so those runs include
+   the cache-miss costs above.
 
 Formats QLever answers but the middle tier cannot use are still timed, and flagged: CSV cannot
 tell an IRI from a literal or a number from a string, and the binary IDs are QLever's internal
