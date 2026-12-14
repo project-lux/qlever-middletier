@@ -21,7 +21,7 @@ pip install -r requirements.txt
 python serve.py --dev                   # dev: uvicorn, HTTP on QLMT_MTPORT, single process
 python serve.py                         # production: granian, QLMT_WORKERS processes, HTTPS/2 on QLMT_MTPORT
                                         #   (files/<cert_name>.pem + -key.pem; plain HTTP if QLMT_MTPROTO=http)
-python tools/tester.py [scope]          # REPL: type a query string or JSON, prints the generated SPARQL
+python files/tester.py [scope]          # REPL: type a query string or JSON, prints the generated SPARQL
 python preload.py [--top 5000]          # after each data load: hubs' HAL links into QLMT_HAL_STORE
 python -m pytest tests/ -q              # SPARQL builder conformance tests (W3C + SPARQL 1.1 suites)
 ```
@@ -59,7 +59,7 @@ opened by the app's lifespan handler, so nothing has to remember to do it. `prel
 shim over `qleverlux/preload.py` (`python -m qleverlux.preload`).
 
 The tests cover `qleverlux/sparql/` (the query object model), the escaping helpers, the import boundary and the
-vector code; the request path and translator have none, so treat the compiled output as the contract when changing it — see "Verifying a change" below. `tools/tester.py` is the fastest
+vector code; the request path and translator have none, so treat the compiled output as the contract when changing it — see "Verifying a change" below. `files/tester.py` is the fastest
 feedback loop for query-translation changes: it exercises the parser → JsonReader → SparqlTranslator chain
 without needing QLever running.
 
@@ -74,7 +74,7 @@ it is listed in `NO_CLI`. Booleans get `--flag` / `--no-flag`. Passing `--pgpass
 process; use `.env`. `parse_known_args` is used, so unknown flags (e.g. uvicorn's) are tolerated and stashed in
 `settings.remaining_args`.
 
-QLever setup (indexing, materialized views, the UI) is described in `README.md` and `installing_qlever.md`; the
+QLever setup (indexing, materialized views, the UI) is described in `README.md` and `docs/installing_qlever.md`; the
 canonical index/server settings live in `files/Qleverfile`. Its `ACCESS_TOKEN` is read from `QLEVER_ACCESS_TOKEN`
 in the environment (`$$(printenv ...)`), so every `qlever` command needs that set: the repository is public and
 the token authorises SPARQL UPDATE. Never write one into the file.
@@ -99,7 +99,6 @@ qleverlux/
   vectors/           lmdb_vector_store: the store lux_embed writes and sparql_service reads (not imported here)
 lux_embed/           offline vector build: record LMDB + QLever facets -> cards -> embeddings -> HNSW graph
 sparql_service/      the vector SERVICE QLever calls for `similar`; its README is the query contract
-tools/               standalone scripts: tester.py (query -> SPARQL REPL), strip_records.py (record LMDB without items/works)
 ```
 
 Dependencies point one way: `api` → `services` → (`query`, `clients`, `presentation`) → `sparql`. Nothing under
