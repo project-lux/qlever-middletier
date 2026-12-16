@@ -1,9 +1,9 @@
 """Facet values for a query.
 
 A facet name resolves to a predicate - usually through ``config/facets.json``
-and the translator's vocabulary, but record type and the two "responsible"
-facets are special-cased onto fixed property paths. Each value comes back with
-a count and a link to the search that would narrow to it.
+and the translator's vocabulary, but record type and the "responsible"
+collection and unit facets are special-cased onto fixed property paths. Each
+value comes back with a count and a link to the search that would narrow to it.
 """
 
 from __future__ import annotations
@@ -19,14 +19,17 @@ from qleverlux.presentation import envelopes
 from qleverlux.services.search import OFFSET_GRANULARITY
 from qleverlux.services.seeds import resolve_similar_records
 
-#: Facets that do not come from config/facets.json.
+#: Facets that do not come from config/facets.json, as property paths from a
+#: record of the scope, which is put in for ``{scope}``. Both start from the sets
+#: the record is a member of, so they exist for items and sets only.
 FIXED_FACET_PREDICATES = {
-    # the collections an item belongs to. Upstream also requires the set to be
-    # classified as a collection (aat:300025976), but every set in the index
-    # is, so the filter would change nothing - add it if that stops being true
-    "responsibleCollections": "lux:itemMemberOfSet",
-    "responsibleUnits": "lux:itemMemberOfSet/lux:setCuratedBy/lux:agentMemberOfGroup",
+    # Upstream also requires the set to be classified as a collection
+    # (aat:300025976), but every set in the index is, so the filter would
+    # change nothing - add it if that stops being true
+    "responsibleCollections": "lux:{scope}MemberOfSet",
+    "responsibleUnits": "lux:{scope}MemberOfSet/lux:setCuratedBy/lux:agentMemberOfGroup",
 }
+FIXED_FACET_SCOPES = ("item", "set")
 
 #: The query that selects one value of each fixed facet. These have no single
 #: search term, so they copy what the front end builds for them (buildQuery in
@@ -54,6 +57,29 @@ class FacetService:
         self.qlever = qlever
         self.uris = uris
 
+    @staticmethod
+    def fixed_facet(name, scope):
+        """The fixed facet (a key of FIXED_FACET_PREDICATES) that ``name`` is, or None.
+
+        LUX names them per scope, ``itemResponsibleUnits`` and ``setResponsibleUnits``,
+        and as there each is a facet of its own scope only: asking the item scope for
+        ``setResponsibleUnits`` is a 400 with the message LUX gives. The unprefixed
+        ``responsibleUnits`` / ``responsibleCollections`` are not LUX names - LUX
+        answers them with a 400 - but they are what hal_links.json asked for until
+        2026-12-16, so HAL links already cached still use them; they resolve against
+        the scope asked for.
+        """
+        if name in FIXED_FACET_PREDICATES:
+            return name
+        for prefix in FIXED_FACET_SCOPES:
+            rest = name[len(prefix) :]
+            base = rest[:1].lower() + rest[1:]
+            if name.startswith(prefix) and rest[:1].isupper() and base in FIXED_FACET_PREDICATES:
+                if prefix != scope:
+                    raise BadQuery(f"The '{name}' facet is not defined in the '{scope}' search scope.")
+                return base
+        return None
+
     def resolve_predicate(self, name, scope):
         """Facet name -> (predicate, search term name).
 
@@ -62,8 +88,11 @@ class FacetService:
         """
         if name.endswith("RecordType"):
             return "a", RECORD_TYPE_TERM
-        if name in FIXED_FACET_PREDICATES:
-            return FIXED_FACET_PREDICATES[name], None
+        fixed = self.fixed_facet(name, scope)
+        if fixed is not None:
+            if scope not in FIXED_FACET_SCOPES:
+                raise BadQuery(f"The '{name}' facet is not defined in the '{scope}' search scope.")
+            return FIXED_FACET_PREDICATES[fixed].format(scope=scope), None
 
         pname = self.catalogue.facets.get(name, None)
         if not pname:
@@ -113,6 +142,7 @@ class FacetService:
         # Before the query is read: an unknown facet is a 400 whatever the
         # query, and reading it can already mean a QLever call for seeds.
         pred, term = self.resolve_predicate(name, scope)
+        fixed = self.fixed_facet(name, scope)
 
         q = self.uris.inbound(q)
         # JSONDecodeError is a ValueError, so a q that is not JSON is a 400
@@ -164,8 +194,8 @@ class FacetService:
                     val = self.uris.outbound_record(val)
                     for ns in _STRIP_NAMESPACES:
                         val = val.replace(ns, "")
-                    if name in FIXED_FACET_QUERIES:
-                        clause = FIXED_FACET_QUERIES[name](val)
+                    if fixed is not None:
+                        clause = FIXED_FACET_QUERIES[fixed](val)
                     else:
                         clause = {term: {"id": val}}
             else:

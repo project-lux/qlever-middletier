@@ -391,8 +391,14 @@ SERVICE <http://127.0.0.1:8081/sparql> {
 
 Pagination is deliberately coarse: SPARQL is issued at offsets rounded down to multiples of 60, for a 60-row
 window (`LIMIT`; wider only when a page would cross its end), so the alru cache hits across nearby pages, and the
-exact page is sliced out of the window in Python. The total is a separate `COUNT(*)` over the same pattern and
-(`?uri`, `?type`) grouping (`translate_search_total`; HAL's `translate_search_exists` asks only for one bare URI), run alongside the window and shared by every page, sort order and search-estimate. It cannot come from
+exact page is sliced out of the window in Python. In a known scope the window is chosen grouped on `?uri` alone,
+and each row's Linked Art class (`?uri a ?type` + the scope's class filter) is joined on outside it, for those rows
+only, with the window's ORDER BY repeated (`SparqlTranslator._typed`). The same join on the whole result set cost
+about 1.4 s a time, and the relevance query had it twice, so a search took 3.3 s against 0.2 s for a facet and the
+facets always appeared first; it now takes about 0.5 s. That is exact only because every record has exactly one
+class of its scope (checked for all seven on 2026-12-16; `_deferred_classes`). With no scope, or `any`, the class
+filter is what makes `?uri` a record, so it stays in the pattern. The total is a separate `COUNT(*)` over the same
+pattern and grouping (`translate_search_total`; HAL's `translate_search_exists` asks only for one bare URI), run alongside the window and shared by every page, sort order and search-estimate. It cannot come from
 the window: QLever counts the rows after `OFFSET` and, with a `LIMIT`, only the rows it returns. Before the window
 had a `LIMIT`, every page fetched every row from its offset to the end: 40 MB for concepts `broader+` "art", and
 26 s for items `text: "sculpture"` sorted by name, against 1.7 s for the window.

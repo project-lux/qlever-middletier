@@ -106,7 +106,9 @@ def test_an_unknown_facet_is_reported_before_a_bad_query(api):
     [
         "itemTypeId",  # from config/facets.json
         "itemRecordType",  # special-cased onto `a`
-        "responsibleUnits",  # fixed property paths
+        "itemResponsibleUnits",  # fixed property paths, LUX's names
+        "itemResponsibleCollections",
+        "responsibleUnits",  # their names before, still in cached HAL links
         "responsibleCollections",
     ],
 )
@@ -115,6 +117,39 @@ def test_configured_and_built_in_facets_still_run(api, name):
     response = client.get(f"/api/facets/item?name={name}&q={q({'text': 'x'})}")
     assert response.status_code == 200, response.text
     assert len(qlever.queries) == 1
+
+
+@pytest.mark.parametrize(
+    "scope, name, path",
+    [
+        ("item", "itemResponsibleCollections", "lux:itemMemberOfSet"),
+        ("item", "itemResponsibleUnits", "lux:itemMemberOfSet/lux:setCuratedBy/lux:agentMemberOfGroup"),
+        ("set", "setResponsibleCollections", "lux:setMemberOfSet"),
+        ("set", "setResponsibleUnits", "lux:setMemberOfSet/lux:setCuratedBy/lux:agentMemberOfGroup"),
+        # the unprefixed name follows the scope asked: it was the item path for sets too
+        ("set", "responsibleUnits", "lux:setMemberOfSet/lux:setCuratedBy/lux:agentMemberOfGroup"),
+    ],
+)
+def test_the_responsible_facets_start_from_the_scope_asked(api, scope, name, path):
+    client, qlever = api
+    response = client.get(f"/api/facets/{scope}?name={name}&q={q({'text': 'x'})}")
+    assert response.status_code == 200, response.text
+    assert f"?uri {path} ?facet" in qlever.queries[0], qlever.queries[0]
+
+
+@pytest.mark.parametrize(
+    "scope, name",
+    [
+        ("item", "setResponsibleUnits"),  # another scope's, as LUX answers it
+        ("set", "itemResponsibleCollections"),
+        ("work", "responsibleUnits"),  # works are not members of sets
+    ],
+)
+def test_a_responsible_facet_of_another_scope_is_a_400(api, scope, name):
+    client, qlever = api
+    body = rejected(client.get(f"/api/facets/{scope}?name={name}&q={q({'text': 'x'})}"))
+    assert body == {"error": f"The '{name}' facet is not defined in the '{scope}' search scope."}
+    assert qlever.queries == []
 
 
 # -- related lists -----------------------------------------------------------

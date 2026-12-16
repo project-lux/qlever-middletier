@@ -280,7 +280,7 @@
   },
   "lux:itemUnit": {
     "queryName": "itemById",
-    "template": "{searchUriHost}/api/facets/item?q={q}&name=responsibleUnits",
+    "template": "{searchUriHost}/api/facets/item?q={q}&name=itemResponsibleUnits",
     "scope": "item"
   },
   "lux:itemWorksAbout": {
@@ -488,7 +488,7 @@
   },
   "lux:setUnit": {
     "queryName": "setById",
-    "template": "{searchUriHost}/api/facets/set?q={q}&name=responsibleUnits",
+    "template": "{searchUriHost}/api/facets/set?q={q}&name=setResponsibleUnits",
     "scope": "set"
   },
   "lux:setItemsWithImages": {
