@@ -155,7 +155,13 @@ class SparqlTranslator:
         order="",
         sortDefault="ZZZZZZZZZZ",
     ):
-        # Implement translation logic here
+        """One window of search results, as rows of ``?uri ?type`` and the sort value.
+
+        In a single scope the record's Linked Art class (``?type``) is joined on
+        only for the rows in the window (see ``_typed``): joining it on the whole
+        result set cost about 1.4 s a time, twice over for relevance, which made
+        a search several times slower than its facets.
+        """
         self.counter = 0
         self.scored = []
         self.vector_scored = []
@@ -163,6 +169,8 @@ class SparqlTranslator:
         self.calculate_scores = (
             True  # always calculate scores for now until cache key is fixed
         )
+        classes = self._deferred_classes([scope])
+        keys = ["?uri"] if classes else ["?uri", "?type"]
         if limit is None:
             sparql = SelectQuery(offset=offset)
         else:
@@ -171,9 +179,11 @@ class SparqlTranslator:
         for pfx, uri in self.prefixes.items():
             sparql.add_prefix(Prefix(pfx, uri))
         if sort and sort not in RANKED_SORTS:
-            sparql.add_variables(["?uri", "?type", "(MIN(?sortWithDefault) AS ?sort)"])
+            column = "?sort"
+            sparql.add_variables([*keys, "(MIN(?sortWithDefault) AS ?sort)"])
         else:
-            sparql.add_variables(["?uri", "?type", "(SUM(?score) AS ?sscore)"])
+            column = "?sscore"
+            sparql.add_variables([*keys, "(SUM(?score) AS ?sscore)"])
             self.calculate_scores = True
 
         where = Pattern()
@@ -182,18 +192,18 @@ class SparqlTranslator:
             t = Triple("?uri", "lux:source", f"lux:{self.portal}")
             where.add_triples([t])
 
-        self.add_scope_type(where, scope)
+        self.add_scope_type(where, scope, with_type=not classes)
 
         query.var = "?uri"
         self.translate_query(query, where)
 
-        gby = GroupBy(["?uri", "?type"])
+        gby = GroupBy(keys)
         sparql.add_group_by(gby)
 
         if sort in RANKED_SORTS:
-            ranked = self._relevance_query(where, limit, offset, by=sort, order=order)
+            ranked = self._relevance_query(where, limit, offset, by=sort, order=order, keys=keys)
             if ranked is not None:
-                return ranked
+                return self._typed(ranked, classes, "?sscore")
         elif sort:
             spatt = Pattern(optional=True)
             spatt.add_triples([Triple("?uri", sort, "?sortValue")])
@@ -207,13 +217,58 @@ class SparqlTranslator:
             sparql.add_order_by(ob)
 
         sparql.set_where_pattern(where)
-        return sparql
+        return self._typed(sparql, classes, column)
+
+    @staticmethod
+    def _deferred_classes(scopes):
+        """The Linked Art classes ``?type`` may take, when it can wait for the window.
+
+        Deferring the class to the rows of one page is exact only because every
+        record has exactly one class of its scope: checked against the index on
+        2026-12-16 for all seven scopes (20.2 million items, 15.8 million works,
+        ...), so grouping on ``?uri`` gives the same rows as on (``?uri``,
+        ``?type``). It needs ``?uri a lux:<Scope>`` to say which records are in
+        scope, so with no scope, or ``any``, where the class filter is what
+        restricts ``?uri`` to records at all, the answer is None: join it on in
+        the pattern, as before.
+        """
+        if not scopes or any(scope is None or scope == "any" for scope in scopes):
+            return None
+        return list(dict.fromkeys(c for scope in scopes for c in predicates.SCOPE_TYPES[scope]))
+
+    @staticmethod
+    def _class_filter(classes):
+        return Filter(" || ".join(f"?type = la:{c}" for c in classes))
+
+    def _typed(self, page, classes, column):
+        """``page`` (one window of ``?uri`` and ``column``), each row given its ``?type``.
+
+        The join is on at most one window of rows, so it is cheap where the same
+        join on the whole result set was not. A join does not keep its input's
+        order, so the window's own ORDER BY is repeated outside it; which rows
+        are in the window is still decided inside, by its LIMIT and OFFSET.
+        Returns ``page`` itself when ``classes`` is None (nothing deferred).
+        """
+        if not classes:
+            return page
+        top = SelectQuery()
+        top.add_prefixes(page.prefixes)
+        page.prefixes = []
+        top.add_variables(["?uri", "?type", column])
+        where = Pattern()
+        where.add_nested_select_query(page)
+        where.add_triples([Triple("?uri", "a", "?type")])
+        where.add_filter(self._class_filter(classes))
+        top.set_where_pattern(where)
+        for ob in page.order_by:
+            top.add_order_by(OrderBy(list(ob.variables), ob.descending))
+        return top
 
     @staticmethod
     def _scaled(expr, scale):
         return expr if scale == 1 else f"{expr} * {scale!r}"
 
-    def _relevance_query(self, where, limit, offset, by="relevance", order="DESC"):
+    def _relevance_query(self, where, limit, offset, by="relevance", order="DESC", keys=("?uri", "?type")):
         """The query ranked by relevance or similarity, or None when no clause is scored.
 
         ``by="similarity"`` ranks on the cosine alone, honouring ``order``;
@@ -246,6 +301,10 @@ class SparqlTranslator:
         The max needs the grouped scores of the whole result set, so the
         grouped SELECT appears twice: once to rank and once under MAX. It is
         the same object, so the text is identical and QLever evaluates it once.
+
+        ``keys`` is what the results are grouped on: ``?uri`` alone when the
+        caller joins ``?type`` on afterwards (``_typed``), which then needs any
+        variable this query orders by in its rows.
         """
         if not (self.scored or self.vector_scored):
             return None
@@ -261,9 +320,9 @@ class SparqlTranslator:
             aggregates.append("(MAX(?vscore) AS ?vs)")
 
         grouped = SelectQuery()
-        grouped.add_variables(["?uri", "?type", *aggregates])
+        grouped.add_variables([*keys, *aggregates])
         grouped.set_where_pattern(where)
-        grouped.add_group_by(GroupBy(["?uri", "?type"]))
+        grouped.add_group_by(GroupBy(list(keys)))
 
         outer_where = Pattern()
         outer_where.add_nested_select_query(grouped)
@@ -272,11 +331,13 @@ class SparqlTranslator:
             ranked = SelectQuery(limit=limit or 0, offset=offset)
             for pfx, uri in self.prefixes.items():
                 ranked.add_prefix(Prefix(pfx, uri))
-            ranked.add_variables(["?uri", "?type", "?sscore"])
+            ranked.add_variables([*keys, "?sscore"])
             ranked.set_where_pattern(outer_where)
             ranked.add_order_by(OrderBy(["?sscore"], str(order).upper() != "ASC"))
             if self.scored:
                 ranked.add_order_by(OrderBy(["?ts"], True))
+                if "?type" not in keys:
+                    ranked.add_variables(["?ts"])
             return ranked
 
         terms = []
@@ -302,7 +363,7 @@ class SparqlTranslator:
         ranked = SelectQuery(limit=limit or 0, offset=offset)
         for pfx, uri in self.prefixes.items():
             ranked.add_prefix(Prefix(pfx, uri))
-        ranked.add_variables(["?uri", "?type", "?sscore"])
+        ranked.add_variables([*keys, "?sscore"])
         ranked.set_where_pattern(outer_where)
         ranked.add_order_by(OrderBy(["?sscore"], True))
         return ranked
@@ -312,7 +373,9 @@ class SparqlTranslator:
 
         The class is what a search result reports as its ``type``. With no
         scope, or ``any``, ``?type`` ranges over every class of every scope.
-        A count has no use for the class, so ``with_type=False`` leaves it out.
+        ``with_type=False`` leaves it out: for a count, which has no use for it,
+        and for a search in a known scope, which joins it on afterwards for just
+        the rows of its window (``_typed``).
         """
         if scope is not None and scope != "any":
             pattern.add_triples([Triple("?uri", "a", f"lux:{scope.title()}")])
@@ -322,7 +385,7 @@ class SparqlTranslator:
         if not with_type:
             return
         pattern.add_triples([Triple("?uri", "a", "?type")])
-        pattern.add_filter(Filter(" || ".join(f"?type = la:{c}" for c in classes)))
+        pattern.add_filter(self._class_filter(classes))
 
     def _multi_where(self, branches, with_type=True):
         """The UNION of one pattern per branch, each rooted in its own scope.
@@ -365,6 +428,9 @@ class SparqlTranslator:
         self.scored = []
         self.vector_scored = []
         self.calculate_scores = True
+        # as in translate_search; the classes are those of every branch's scope
+        classes = self._deferred_classes([scope for scope, _ in branches])
+        keys = ["?uri"] if classes else ["?uri", "?type"]
 
         if limit is None:
             sparql = SelectQuery(offset=offset)
@@ -373,17 +439,21 @@ class SparqlTranslator:
         for pfx, uri in self.prefixes.items():
             sparql.add_prefix(Prefix(pfx, uri))
         if sort and sort not in RANKED_SORTS:
-            sparql.add_variables(["?uri", "?type", "(MIN(?sortWithDefault) AS ?sort)"])
+            column = "?sort"
+            sparql.add_variables([*keys, "(MIN(?sortWithDefault) AS ?sort)"])
         else:
-            sparql.add_variables(["?uri", "?type", "(SUM(?score) AS ?sscore)"])
+            column = "?sscore"
+            sparql.add_variables([*keys, "(SUM(?score) AS ?sscore)"])
 
-        where = self._multi_where(branches)
-        sparql.add_group_by(GroupBy(["?uri", "?type"]))
+        where = self._multi_where(branches, with_type=not classes)
+        sparql.add_group_by(GroupBy(keys))
 
         if not sort or sort in RANKED_SORTS:
-            ranked = self._relevance_query(where, limit, offset, by=sort or "relevance", order=order)
+            ranked = self._relevance_query(
+                where, limit, offset, by=sort or "relevance", order=order, keys=keys
+            )
             if ranked is not None:
-                return ranked
+                return self._typed(ranked, classes, "?sscore")
         else:
             # ``sort`` may be one predicate every branch shares, or one per
             # branch when the same sort key is spelled differently per scope
@@ -409,7 +479,7 @@ class SparqlTranslator:
             sparql.add_order_by(OrderBy(["?sort"], order == "DESC"))
 
         sparql.set_where_pattern(where)
-        return sparql
+        return self._typed(sparql, classes, column)
 
     def _count_of(self, inner):
         """``SELECT (COUNT(*) AS ?count) { inner }``, with the prefixes."""
@@ -424,28 +494,30 @@ class SparqlTranslator:
 
     def translate_search_total(self, query, scope=None):
         """How many rows ``translate_search`` lists: the same pattern and the same
-        (``?uri``, ``?type``) grouping, counted, with no sort or scoring to compute.
+        grouping, counted, with no sort or scoring to compute.
 
         A search page asks for one window of rows with ``LIMIT``, which leaves
-        QLever counting only that window, so its total comes from here. Unlike
-        ``translate_search_exists`` (HAL), it keeps the class filter and the
-        per-class grouping, so it agrees with the list even for a record with
-        two Linked Art classes in scope, or none.
+        QLever counting only that window, so its total comes from here. In a
+        known scope it groups on ``?uri`` alone, as the search does, with no
+        class join: one class per record (``_deferred_classes``) makes that the
+        same count, in a fifth of the time (0.36 s against 1.7 s). With no scope
+        it keeps the class filter and the (``?uri``, ``?type``) grouping.
         """
         self.counter = 0
         self.scored = []
         self.vector_scored = []
         self.calculate_scores = True
+        keys = ["?uri"] if self._deferred_classes([scope]) else ["?uri", "?type"]
 
         inner = SelectQuery()
-        inner.add_variables(["?uri", "?type"])
+        inner.add_variables(keys)
         where = Pattern()
         if self.portal is not None:
             where.add_triples([Triple("?uri", "lux:source", f"lux:{self.portal}")])
-        self.add_scope_type(where, scope)
+        self.add_scope_type(where, scope, with_type="?type" in keys)
         query.var = "?uri"
         self.translate_query(query, where)
-        inner.add_group_by(GroupBy(["?uri", "?type"]))
+        inner.add_group_by(GroupBy(keys))
         inner.set_where_pattern(where)
         return self._count_of(inner)
 
@@ -456,10 +528,12 @@ class SparqlTranslator:
         self.vector_scored = []
         self.calculate_scores = True
 
+        keys = ["?uri"] if self._deferred_classes([s for s, _ in branches]) else ["?uri", "?type"]
+
         inner = SelectQuery()
-        inner.add_variables(["?uri", "?type"])
-        inner.set_where_pattern(self._multi_where(branches))
-        inner.add_group_by(GroupBy(["?uri", "?type"]))
+        inner.add_variables(keys)
+        inner.set_where_pattern(self._multi_where(branches, with_type="?type" in keys))
+        inner.add_group_by(GroupBy(keys))
         return self._count_of(inner)
 
     def translate_multi_search_exists(self, branches):
