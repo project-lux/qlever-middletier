@@ -179,9 +179,6 @@
   "setAboutPlaceId": {
     "searchTermName": "aboutPlace"
   },
-  "setAboutSetId": {
-    "searchTermName": "setAboutSet"
-  },
   "setAboutWorkId": {
     "searchTermName": "aboutWork"
   },
@@ -198,7 +195,7 @@
     "searchTermName": "createdAt"
   },
   "setCurationAgentId": {
-    "searchTermName": "setCurationAgent"
+    "searchTermName": "curatedBy"
   },
   "setHasDigitalImage": {
     "searchTermName": "hasDigitalImage"
@@ -207,10 +204,10 @@
     "searchTermName": "identifier"
   },
   "setIsOnline": {
-    "searchTermName": "setIsOnline"
+    "searchTermName": "isOnline"
   },
   "setPartOfId": {
-    "searchTermName": "setPartOf"
+    "searchTermName": "partOf"
   },
   "setPublicationAgentId": {
     "searchTermName": "publishedBy"
@@ -238,9 +235,6 @@
   },
   "workAboutPlaceId": {
     "searchTermName": "aboutPlace"
-  },
-  "workAboutSetId": {
-    "searchTermName": "aboutSet"
   },
   "workAboutWorkId": {
     "searchTermName": "aboutWork"

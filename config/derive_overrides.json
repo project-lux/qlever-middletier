@@ -14,10 +14,12 @@
         "searchTermName": "workCreationOrPublicationDate"
       }
     },
-    "_why": "Upstream names some search terms differently from luxql; without these patches the facet is deleted at startup. The deletes are features this middle tier does not support.",
+    "_why": "Upstream names some search terms differently from luxql; without these patches the facet is deleted at startup. The deletes are features this middle tier does not support: the set modification facets are a retired feature, and no search config has an aboutSet term (in the index lux:setAboutSet has no triples and lux:workAboutSet three, all to one set, December 2026), so those two facets would be empty.",
     "delete": [
       "setLastModifiedById",
-      "setLastModifiedDate"
+      "setLastModifiedDate",
+      "setAboutSetId",
+      "workAboutSetId"
     ]
   },
   "sorts.json": {

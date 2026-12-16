@@ -1,0 +1,17 @@
+{
+  "_scope": "multi",
+  "OR": [
+    {
+      "_scope": "item",
+      "memberOf": {
+        "id": "URI-HERE"
+      }
+    },
+    {
+      "_scope": "set",
+      "memberOf": {
+        "id": "URI-HERE"
+      }
+    }
+  ]
+}
