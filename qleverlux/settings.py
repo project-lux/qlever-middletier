@@ -132,7 +132,11 @@ class Settings(BaseSettings):
     #: QLever with 20 threads. 256 open requests is what four workers at the old 64 each allowed:
     #: one search is two queries, and 64 between four workers shed 5% of requests at 32 concurrent.
     max_qlever_connections: int = 20
+    #: Queries to QLever running or queued for a connection; past it a query is shed at once.
     max_qlever_requests: int = Field(default=256, alias="QLMT_MAX_OPEN_REQUESTS")
+    #: Seconds a query may wait in that queue for a connection before it is shed; 0 waits for as
+    #: long as it takes. Spent before, not out of, qlever_timeout.
+    qlever_queue_timeout: float = Field(default=10, ge=0)
     #: Successful SPARQL results kept, per process; 0 keeps none. It was fixed at 500, when one
     #: search and one uncached record's HAL links are over 400 distinct queries.
     qlever_cache_size: int = Field(default=10000, ge=0)
@@ -341,6 +345,7 @@ class Settings(BaseSettings):
         print(f"Backlog size:   {self.backlog}")
         print(f"Read timeout:   {self.read_timeout}")
         print(f"SPARQL timeout: {self.qlever_timeout}")
+        print(f"SPARQL queue:   {self.qlever_queue_timeout or 'no'} timeout")
         print(f"Workers:        {self.workers}")
         share = f" ({self.worker_processes} processes sharing them)" if self.worker_processes > 1 else ""
         print(f"Max QLever conns:{self.max_qlever_connections}{share}")

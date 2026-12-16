@@ -279,6 +279,220 @@ def test_a_plain_text_refusal_from_qlever_reaches_the_log_and_the_count_recovers
     assert open_requests == 0
 
 
+def queue_client(settings, connections=1, open_=100, wait=10):
+    qlever = QLeverClient(settings.model_copy(update={
+        "max_qlever_connections": connections, "max_qlever_requests": open_, "qlever_queue_timeout": wait}))
+    qlever.client = HangingHttp()
+    return qlever
+
+
+async def settle():
+    for _ in range(10):
+        await asyncio.sleep(0)
+
+
+def test_queries_beyond_the_connections_wait_in_line_rather_than_being_shed(settings, monkeypatch):
+    """The burst one results page makes (search, seven estimates, a dozen facets) passed 16 a
+    process and its search came back "server is busy" at once, on a cold cache."""
+    from qleverlux.settings import WORKER_PROCESSES_ENV
+
+    monkeypatch.delenv(WORKER_PROCESSES_ENV, raising=False)
+
+    async def run():
+        qlever = queue_client(settings, connections=2)
+        tasks = [asyncio.ensure_future(qlever.query(f"SELECT ?q{i} WHERE {{}}")) for i in range(6)]
+        await settle()
+        sent_while_held = len(qlever.client.forms)
+        queued = qlever.open_requests
+        qlever.client.release.set()
+        results = await asyncio.gather(*tasks)
+        return sent_while_held, queued, [r["results"] for r in results], qlever.open_requests
+
+    sent_while_held, queued, results, open_after = asyncio.run(run())
+    assert sent_while_held == 2  # one per connection; the rest wait
+    assert queued == 6
+    assert results == [[]] * 6  # all answered, none shed
+    assert open_after == 0
+
+
+def test_a_query_is_shed_when_the_queue_is_full_and_a_cached_one_is_still_answered(settings, monkeypatch):
+    from qleverlux.settings import WORKER_PROCESSES_ENV
+
+    monkeypatch.delenv(WORKER_PROCESSES_ENV, raising=False)
+
+    async def run():
+        qlever = queue_client(settings, connections=1, open_=2)
+        qlever.client.release.set()
+        await qlever.query("SELECT ?cached WHERE {}")
+        qlever.client.release.clear()
+        held = [asyncio.ensure_future(qlever.query(f"SELECT ?q{i} WHERE {{}}")) for i in range(2)]
+        await settle()
+        shed = await qlever.query("SELECT ?one_too_many WHERE {}")
+        cached = await qlever.query("SELECT ?cached WHERE {}")
+        qlever.client.release.set()
+        await asyncio.gather(*held)
+        again = await qlever.query("SELECT ?one_too_many WHERE {}")  # the shed was not cached
+        return shed, cached, again, qlever.open_requests
+
+    shed, cached, again, open_after = asyncio.run(run())
+    assert shed["status"] == 504 and shed["error"] == "Too many open requests"
+    assert "error" not in cached
+    assert "error" not in again
+    assert open_after == 0
+
+
+def test_a_query_waiting_too_long_for_a_connection_is_shed_and_leaves_no_trace(settings, monkeypatch):
+    from qleverlux.settings import WORKER_PROCESSES_ENV
+
+    monkeypatch.delenv(WORKER_PROCESSES_ENV, raising=False)
+
+    async def run():
+        qlever = queue_client(settings, connections=1, wait=0.05)
+        held = asyncio.ensure_future(qlever.query("SELECT ?running WHERE {}"))
+        await settle()
+        waited = await qlever.query("SELECT ?waiting WHERE {}")
+        during = qlever.open_requests
+        qlever.client.release.set()
+        await held
+        return waited, during, qlever.open_requests, qlever._connections.free != 1
+
+    waited, during, open_after, locked = asyncio.run(run())
+    assert waited["status"] == 504
+    assert during == 1  # only the running query
+    assert open_after == 0 and not locked
+
+
+def test_a_query_that_may_not_be_shed_waits_for_as_long_as_it_takes(settings, monkeypatch):
+    from qleverlux.settings import WORKER_PROCESSES_ENV
+
+    monkeypatch.delenv(WORKER_PROCESSES_ENV, raising=False)
+
+    async def run():
+        qlever = queue_client(settings, connections=1, open_=1, wait=0.01)
+        held = asyncio.ensure_future(qlever.query("SELECT ?running WHERE {}"))
+        await settle()
+        patient = asyncio.ensure_future(qlever.query("SELECT ?patient WHERE {}", sheddable=False))
+        await asyncio.sleep(0.05)
+        qlever.client.release.set()
+        return await patient, await held
+
+    patient, _ = asyncio.run(run())
+    assert "error" not in patient
+
+
+def test_a_query_cancelled_while_queued_gives_back_its_place(settings, monkeypatch):
+    from qleverlux.settings import WORKER_PROCESSES_ENV
+
+    monkeypatch.delenv(WORKER_PROCESSES_ENV, raising=False)
+
+    async def run():
+        qlever = queue_client(settings, connections=1)
+        held = asyncio.ensure_future(qlever.query("SELECT ?running WHERE {}"))
+        queued = asyncio.ensure_future(qlever.query("SELECT ?queued WHERE {}"))
+        await settle()
+        queued.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await queued
+        await settle()
+        during = qlever.open_requests
+        qlever.client.release.set()
+        await held
+        return during, qlever.open_requests, qlever._connections.free != 1, len(qlever.client.forms)
+
+    during, open_after, locked, sent = asyncio.run(run())
+    assert during == 1 and open_after == 0 and not locked
+    assert sent == 1
+
+
+class SteppingHttp:
+    """An httpx stand-in that answers one query each time it is stepped, recording the order."""
+
+    def __init__(self):
+        self.sent = []
+        self.step = asyncio.Semaphore(0)
+
+    async def post(self, endpoint, data, headers):
+        self.sent.append(data["query"])
+        await self.step.acquire()
+        return SimpleNamespace(status_code=200, text='{"head":{"vars":[]},"results":{"bindings":[]}}')
+
+
+def test_a_search_goes_ahead_of_the_facets_queued_before_it(settings, monkeypatch):
+    """A results page asks for its search and a dozen facets at once; the facets filled in before
+    the reader saw any results."""
+    from qleverlux.clients.qlever import HIGH, LOW
+    from qleverlux.settings import WORKER_PROCESSES_ENV
+
+    monkeypatch.delenv(WORKER_PROCESSES_ENV, raising=False)
+
+    async def run():
+        qlever = queue_client(settings, connections=1)
+        qlever.client = http = SteppingHttp()
+        running = asyncio.ensure_future(qlever.query("SELECT ?running WHERE {}"))
+        await settle()
+        facets = [asyncio.ensure_future(qlever.query(f"SELECT ?facet{i} WHERE {{}}", priority=LOW)) for i in range(3)]
+        await settle()
+        other = asyncio.ensure_future(qlever.query("SELECT ?record WHERE {}"))
+        await settle()
+        search = [asyncio.ensure_future(qlever.query(f"SELECT ?search{i} WHERE {{}}", priority=HIGH)) for i in range(2)]
+        await settle()
+        everything = [running, *facets, other, *search]
+        while not all(t.done() for t in everything):
+            http.step.release()
+            await settle()
+        return [q.split("?")[1].split(" ")[0] for q in http.sent]
+
+    assert asyncio.run(run()) == ["running", "search0", "search1", "record", "facet0", "facet1", "facet2"]
+
+
+def test_a_full_queue_sheds_its_latest_facet_to_make_room_for_a_search(settings, monkeypatch):
+    from qleverlux.clients.qlever import HIGH, LOW
+    from qleverlux.settings import WORKER_PROCESSES_ENV
+
+    monkeypatch.delenv(WORKER_PROCESSES_ENV, raising=False)
+
+    async def run():
+        qlever = queue_client(settings, connections=1, open_=3)
+        running = asyncio.ensure_future(qlever.query("SELECT ?running WHERE {}"))
+        await settle()
+        facets = [asyncio.ensure_future(qlever.query(f"SELECT ?facet{i} WHERE {{}}", priority=LOW)) for i in range(2)]
+        await settle()
+        search = asyncio.ensure_future(qlever.query("SELECT ?search WHERE {}", priority=HIGH))
+        await settle()
+        shed_facet = facets[1].result() if facets[1].done() else None
+        another_facet = await qlever.query("SELECT ?facet2 WHERE {}", priority=LOW)  # nothing less urgent
+        qlever.client.release.set()
+        results = await asyncio.gather(running, facets[0], search)
+        return shed_facet, another_facet, results, qlever.open_requests, qlever._connections.free
+
+    shed_facet, another_facet, results, open_after, free = asyncio.run(run())
+    assert shed_facet is not None and shed_facet["status"] == 504
+    assert another_facet["status"] == 504
+    assert all("error" not in r for r in results)
+    assert open_after == 0 and free == 1
+
+
+def test_a_query_that_may_not_be_shed_is_not_made_room_of(settings, monkeypatch):
+    from qleverlux.clients.qlever import HIGH, LOW
+    from qleverlux.settings import WORKER_PROCESSES_ENV
+
+    monkeypatch.delenv(WORKER_PROCESSES_ENV, raising=False)
+
+    async def run():
+        qlever = queue_client(settings, connections=1, open_=2)
+        running = asyncio.ensure_future(qlever.query("SELECT ?running WHERE {}"))
+        await settle()
+        patient = asyncio.ensure_future(qlever.query("SELECT ?patient WHERE {}", sheddable=False, priority=LOW))
+        await settle()
+        search = await qlever.query("SELECT ?search WHERE {}", priority=HIGH)
+        qlever.client.release.set()
+        return search, await patient, await running
+
+    search, patient, _ = asyncio.run(run())
+    assert search["status"] == 504
+    assert "error" not in patient
+
+
 # -- HAL ---------------------------------------------------------------------
 
 UUID = "00000000-0000-0000-0000-000000000007"
@@ -345,11 +559,13 @@ def test_hal_links_with_every_query_answered_are_cached(settings):
     assert cache.stored[UUID] == links
 
 
-def test_hal_links_are_served_but_not_cached_when_a_query_failed(settings):
+def test_hal_links_are_served_but_not_cached_when_a_query_failed(settings, capsys):
     hal, _, cache = hal_service(settings, {"countA": FOUND, "countB": FAILED})
     links = asyncio.run(hal.links("object", UUID))
     assert set(links) == {"lux:countA"}
     assert cache.stored == {}
+    # the log says which relation failed and why, not just that one did
+    assert "1 of 3 relations failed (lux:countB: Too many open requests)" in capsys.readouterr().out
 
 
 def test_a_related_list_miss_after_a_failed_probe_is_not_cached(settings):
@@ -363,6 +579,38 @@ def test_a_related_list_hit_after_a_failed_probe_is_conclusive(settings):
     links = asyncio.run(hal.links("object", UUID))
     assert "lux:listC" in links
     assert cache.stored[UUID] == links
+
+
+class SlowHttp:
+    """An httpx stand-in that answers every query after a short wait, finding nothing."""
+
+    async def post(self, endpoint, data, headers):
+        await asyncio.sleep(0.002)
+        return SimpleNamespace(status_code=200, text='{"head":{"vars":[]},"results":{"bindings":[]}}')
+
+
+def test_many_records_computing_links_at_once_do_not_shed_each_other(settings, monkeypatch):
+    """A results page fetches every set its objects belong to, in full (90 for one page), all
+    on one worker: at 4 queries a record that was 360 queries against a queue of 64, and every
+    record's links came back incomplete with "Too many open requests"."""
+    from qleverlux.settings import WORKER_PROCESSES_ENV
+
+    monkeypatch.delenv(WORKER_PROCESSES_ENV, raising=False)
+    hal, _, cache = hal_service(settings, {})
+    qlever = QLeverClient(settings.model_copy(update={
+        "max_qlever_connections": 2, "max_qlever_requests": 8, "qlever_queue_timeout": 0}))
+    qlever.client = SlowHttp()
+    hal = HalService(settings, hal.catalogue, qlever, cache, hal.uris)
+    ids = [f"00000000-0000-0000-0000-{i:012d}" for i in range(30)]
+
+    async def run():
+        await asyncio.gather(*(hal.links("object", i) for i in ids))
+        return qlever.shed, qlever.open_requests
+
+    shed, open_after = asyncio.run(run())
+    assert shed == 0
+    assert set(cache.stored) == set(ids)  # every record's links complete, so cached
+    assert open_after == 0
 
 
 def test_hal_queries_are_sheddable(settings):
@@ -501,7 +749,7 @@ def test_a_search_prints_nothing_unless_asked_for_its_sparql(settings, capsys):
     from qleverlux.services.search import SearchService
 
     class Rows:
-        async def query(self, sparql, sheddable=True, fmt=None):
+        async def query(self, sparql, sheddable=True, fmt=None, priority=None):
             if "COUNT" in sparql.split("WHERE")[0]:
                 return {"results": [[1]], "total": 1, "time": "1ms", "variables": ["?n"]}
             row = ["https://lux.collections.yale.edu/data/person/x", "https://linked.art/ns/terms/Person"]

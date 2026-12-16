@@ -59,11 +59,17 @@ class BadQuery(Exception):
     """The query could not be parsed or translated. Surfaces as a 400."""
 
 
-async def run_query(client, sparql, sheddable=True, fmt=None):
+async def run_query(client, sparql, sheddable=True, fmt=None, priority=None):
     """Run a query and return its results, raising ``QLeverError`` on failure. ``fmt`` is the
-    client's result format (``clients.qlever.JSON`` / ``TSV``); None leaves it the client's default."""
+    client's result format (``clients.qlever.JSON`` / ``TSV``) and ``priority`` its place in the
+    queue for a connection (``HIGH`` / ``NORMAL`` / ``LOW``); None leaves either the client's default."""
+    options = {}
+    if fmt:
+        options["fmt"] = fmt
+    if priority is not None:
+        options["priority"] = priority
     try:
-        res = await client.query(sparql, sheddable=sheddable, **({"fmt": fmt} if fmt else {}))
+        res = await client.query(sparql, sheddable=sheddable, **options)
     except Exception as e:
         res = {"error": str(e), "results": [], "status": 0}
     if "error" in res:

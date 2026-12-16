@@ -635,6 +635,28 @@ def load_json_reader(config_path):
         return None, f"could not build a LuxConfig: {e}"
 
 
+def read_multi(reader, query):
+    """Read a ``_scope: "multi"`` query as the middle tier does.
+
+    luxql has no ``multi`` scope: the catalogue reads each ``OR`` branch in its
+    own ``_scope`` (``read_multi_branches``), so validate it the same way.
+    """
+    try:
+        from qleverlux.query.catalogue import read_multi_branches
+    except ImportError:
+        pass
+    else:
+        return read_multi_branches(reader, query)
+    branches = query.get("OR")
+    if not isinstance(branches, list) or not branches:
+        raise ValueError("a 'multi' query must contain a non-empty 'OR' array")
+    for branch in branches:
+        scope = branch.get("_scope") if isinstance(branch, dict) else None
+        if not scope or scope == "multi":
+            raise ValueError("every 'multi' branch must name its own single _scope")
+        reader.read(dict(branch), scope)
+
+
 def validate_queries(queries, config_path):
     """Queries `LuxConfig` rejects, as [(name, scope, error)].
 
@@ -658,7 +680,10 @@ def validate_queries(queries, config_path):
             invalid.append((name, None, "no _scope in the query"))
             continue
         try:
-            reader.read(query, scope)
+            if scope == "multi":
+                read_multi(reader, query)
+            else:
+                reader.read(query, scope)
         except Exception as e:
             invalid.append((name, scope, str(e)))
     return invalid, None

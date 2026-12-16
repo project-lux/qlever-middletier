@@ -120,17 +120,32 @@ client and `QLMT_QLEVER_CACHE_SIZE` entries (10,000 per process; it was a decora
 search and one uncached record's HAL links are over 400 distinct queries),
 which caches successes only: a failure (timeout, QLever error, failed SERVICE) is raised out of the cached call
 and turned back into an error dict outside it. Caching failures once made a single slow first attempt fail
-that query instantly until evicted. Requests are shed with a 504-ish stub when
-`open_requests` passes the limit, decided per call and outside the cache. `QLMT_MAX_OPEN_REQUESTS` (256) and
+that query instantly until evicted. A query that has to go to QLever queues for one of the process's
+connections (`QLeverClient._connection`, a `PriorityGate` the size of the httpx pool, inside the cached call,
+so a cached result never queues). The queue is by priority, then arrival: `HIGH` for search results and
+their counts (`SearchService`; search-estimate shares the count query), `LOW` for facets
+(`FacetService`), `NORMAL` for the rest (HAL, related lists, records). One results page asks for its search,
+seven estimates and a dozen facets at once, and the facets used to fill in before any result appeared. The
+priority reaches the cached call through a contextvar (`_priority`), not an argument, so it is not part of
+the cache key; async-lru runs each call as a task, which copies the context it started in. A query already
+running or queued keeps the priority it began with, and nothing preempts a running query. A query is shed
+with a 504-ish stub, not cached, after waiting `QLMT_QLEVER_QUEUE_TIMEOUT` seconds (10; 0 is no limit;
+spent before `QLMT_QLEVER_TIMEOUT` starts), or when `open_requests` (running plus queued) is already at
+`QLMT_MAX_OPEN_REQUESTS`, in which case the latest queued query less urgent than it is shed instead, if
+there is one. Sheds are logged at most every 10 s with a count. It used to shed instead of queueing,
+checked before the cache: one results page on a cold cache lost its search with an instance `.env` still at
+64 (16 a process), and the front end shows any failed search as "no results". Priority is per process: a
+browser's HTTP/2 connection keeps one page's requests on one worker, but HTTP/1.1 clients spread theirs.
+`QLMT_MAX_OPEN_REQUESTS` (256) and
 `QLMT_MAX_QLEVER_CONNECTIONS` (20) are for the whole deployment: `serve` (and `run_workers`) exports the worker count
 (`QLEVERLUX_WORKER_PROCESSES`) and each process takes its share (`Settings.per_process`), where each once
 applied both in full. Measured on four workers replaying the golden file, 20 connections in total cost
 nothing against 80 (QLever has 20 threads), but 64 open requests in total shed 5% of requests at 32
 concurrent and 17% at 64, since a search is two queries and the workers' load is uneven; hence 256, which
 is what four workers at the old 64 allowed. A deployed `.env` that still says 64 needs raising with it.
-A query is not shed when called with
-`sheddable=False`, which nothing uses now: HAL generation once did, so every uncached record pushed 6-25 queries
-past the limit. `open_requests` is decremented in `finally`, because a cancelled request (async-lru cancels a
+A query called with `sheddable=False` (only the preload's ranking query) queues for as long as it takes, is never
+evicted for a more urgent one and is never shed: HAL generation once used it, so every uncached record pushed 6-25 queries past the limit.
+`open_requests` is decremented in `finally`, because a cancelled request (async-lru cancels a
 shared call once every caller has gone) raises `CancelledError`, which `except Exception` misses, and each miss
 left the count one higher until everything was shed. Each query carries `timeout=<QLMT_QLEVER_TIMEOUT>s`, so
 QLever stops when the client stops waiting instead of running on to its own `TIMEOUT`; QLever refuses a timeout
@@ -262,8 +277,9 @@ against QLever's own `ORDER BY` over the same values rather than Python's `sorte
 sorts are defined per scope and reject it with a 422. A malformed multi query — no `OR`, an empty `OR`, a
 branch without `_scope`, or a branch that is itself `multi` — is a 400.
 
-Two HAL relations use this (`lux:itemCurrentHierarchyPage`, `lux:setCurrentHierarchyPage`, plus
-`lux:objectOrSetMemberOfSet` once that query exists upstream). Their templates also ask for
+Three HAL relations use this: `lux:itemCurrentHierarchyPage`, `lux:setCurrentHierarchyPage` and
+`lux:objectOrSetMemberOfSet` (its query, `itemsOrSetsMemberOfSet`, has been upstream since March 2025 but was missing from
+`queries/` until regenerated, so startup reported it as not found). The first two templates also ask for
 `sort=archiveSortId:asc` and `pageWith=<uri>`, neither of which exists: `lux:archiveSortId` and its per-scope
 forms have no triples in the index, and `pageWith` ("the page containing this record") is not implemented. So
 those links currently count 0 and are not emitted; the archive hierarchy needs an archive sort key in the data
@@ -555,10 +571,16 @@ Placeholders used across the templates: `URI-HERE`, `V_TARGET_URI`, `V_FROM_URI`
   them is expensive — one query per candidate relation — so a cache miss is a slow request. A block is cached
   only if every query it needed answered: a probe that timed out or was shed says nothing about the link, so
   that block is served but not kept, and the next request tries again. Caching it once made a moment of
-  overload permanent for those records.
+  overload permanent for those records. The log line for it names each failed relation and its error.
   A record's relations are asked `QLMT_HAL_CONCURRENCY` (4) at a time, not one after another; a related
   list keeps its turn for all its ordered probes, which still stop at the first hit. Each turn is an open
-  request, so keep it well under a process's share of `QLMT_MAX_OPEN_REQUESTS`.
+  request, so keep it well under a process's share of `QLMT_MAX_OPEN_REQUESTS`. Across all the records a
+  process is computing links for, HAL queries in flight are capped at half its share of that queue
+  (`HalService._in_flight`); past it they wait instead of being shed. Without it, HAL shed itself: the front
+  end's results page fetches every set its objects belong to in full (`fetchCollection`, only to check
+  `classified_as`; 90 sets for one page), all on the browser's one HTTP/2 connection and so one worker, which
+  was 360 HAL queries against a queue of 64, and those sets' links came back incomplete, 10 of 10 relations
+  shed.
   With `QLMT_HAL_STORE` set, neither is used: `clients/hal_store.py` keeps, in one LMDB that the worker
   processes share, *which* relations each record has links for, a bit a relation (14 bytes a record against
   a 1.7 KB JSON file taking 4.6 KB on disk: for LUX's 44 million records, a few GB against some 200 GB and
@@ -648,7 +670,9 @@ That file also carries what this middle tier deliberately does **not** support, 
 and we stop reporting it as a gap: `facets.json` -> `delete` drops the facet at regeneration, and
 `sorts.json` -> `ignore` keeps `audit_sorts` quiet about the sort key. `setLastModifiedById` /
 `setLastModifiedDate` are there because sets were once user-editable collections and those queries found the
-recently modified ones; that usage is retired. And generated related-list relations whose hops
+recently modified ones; that usage is retired. The facets `setAboutSetId` and `workAboutSetId` are deleted
+too: no search config, ours or live LUX's, has an `aboutSet` term, and the index has no `lux:setAboutSet`
+triples and three `lux:workAboutSet` ones, all to the same set. And generated related-list relations whose hops
 have no predicate in `query/predicates.py` are dropped with a message naming the missing predicate — add it there
 to let the relation through.
 
@@ -667,10 +691,11 @@ relations named are the ones startup logs `Error parsing query for <hal>` about.
 errors. Queries are still written either way; unlike `related_list_scopes.json` an unparseable query costs one
 HAL link rather than breaking startup, so it is a warning, not a refusal.
 
-Three of these are long-standing: `currentItemAndSiblings`, `currentSetAndSiblings` and `itemsOrSetsMemberOfSet`
-use `_scope: "multi"`, which luxql has no support for. `setCreatedPublishedInfluencedByAgent` is the other one —
-`set` has no `creationInfluencedBy` predicate, and `lux:agentOfSetBeginning` has no triples in the index either,
-so there is nothing to map it onto. Hand corrections that must survive regeneration go in
+A `_scope: "multi"` query (`currentItemAndSiblings`, `currentSetAndSiblings`, `itemsOrSetsMemberOfSet`) is
+validated as the catalogue reads it, each `OR` branch in its own scope through `read_multi_branches`; luxql
+alone would reject them all, and the report once listed them as costing their HAL links when all three
+compile. What it reports now is upstream's `*RelatedTo*` queries, which use MarkLogic's related-list terms
+(`relatedToAgent`, ...) and are referenced by nothing. Hand corrections that must survive regeneration go in
 `<config-path>/derive_overrides.json` as per-file `patch`/`delete` rules; an instance without its own file falls
 back to this checkout's.
 

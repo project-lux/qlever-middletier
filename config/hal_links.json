@@ -4,6 +4,11 @@
     "template": "{searchUriHost}/api/search/agent?q={q}",
     "scope": "agent"
   },
+  "lux:agentCreatedPublishedInfluencedSet": {
+    "queryName": "setCreatedPublishedInfluencedByAgent",
+    "template": "{searchUriHost}/api/search/set?q={q}",
+    "scope": "agent"
+  },
   "lux:agentCreatedPublishedInfluencedWork": {
     "queryName": "worksCreatedPublishedInfluencedByAgent",
     "template": "{searchUriHost}/api/search/work?q={q}",
@@ -29,19 +34,29 @@
     "template": "{searchUriHost}/api/search/concept?q={q}",
     "scope": "agent"
   },
+  "lux:agentInfluencedItemsTime": {
+    "queryName": "itemsInfluencedByAgents",
+    "template": "{searchUriHost}/api/facets/item?q={q}&name=itemProductionDate",
+    "scope": "agent"
+  },
+  "lux:agentInfluencedWorksTime": {
+    "queryName": "worksInfluencedByAgents",
+    "template": "{searchUriHost}/api/facets/work?q={q}&name=workCreationDate",
+    "scope": "agent"
+  },
   "lux:agentItemEncounteredTime": {
     "queryName": "itemsEncounteredByAgent",
-    "template": "{searchUriHost}/api/facets/item?q={q}&name=itemEncounteredDate&sort=asc",
+    "template": "{searchUriHost}/api/facets/item?q={q}&name=itemEncounteredDate",
     "scope": "agent"
   },
   "lux:agentItemMadeTime": {
     "queryName": "itemsProducedByAgent",
-    "template": "{searchUriHost}/api/facets/item?q={q}&name=itemProductionDate&sort=asc",
+    "template": "{searchUriHost}/api/facets/item?q={q}&name=itemProductionDate",
     "scope": "agent"
   },
   "lux:agentMadeDiscoveredInfluencedItem": {
     "queryName": "itemsProducedEncounteredInfluencedByAgent",
-    "template": "{searchUriHost}/api/search/item?q={q}&sort=itemHasDigitalImage:asc",
+    "template": "{searchUriHost}/api/search/item?q={q}",
     "scope": "agent"
   },
   "lux:agentRelatedAgents": {
@@ -54,6 +69,12 @@
     "queryName": "-",
     "relatedList": "relatedToAgent",
     "template": "{searchUriHost}/api/related-list/concept?&name=relatedToAgent&uri={id}",
+    "scope": "agent"
+  },
+  "lux:agentRelatedEvents": {
+    "queryName": "-",
+    "relatedList": "relatedToAgent",
+    "template": "{searchUriHost}/api/related-list/event?&name=relatedToAgent&uri={id}",
     "scope": "agent"
   },
   "lux:agentRelatedItemTypes": {
@@ -84,7 +105,17 @@
   },
   "lux:agentSetAboutTime": {
     "queryName": "setAboutAgent",
-    "template": "{searchUriHost}/api/facets/set?q={q}&name=setCreationOrPublicationDate&sort=asc",
+    "template": "{searchUriHost}/api/facets/set?q={q}&name=setCreationOrPublicationDate",
+    "scope": "agent"
+  },
+  "lux:agentSetCreatedTime": {
+    "queryName": "setCreatedPublishedInfluencedByAgent",
+    "template": "{searchUriHost}/api/facets/set?q={q}&name=setCreationDate",
+    "scope": "agent"
+  },
+  "lux:agentSetPublishedTime": {
+    "queryName": "setCreatedPublishedInfluencedByAgent",
+    "template": "{searchUriHost}/api/facets/set?q={q}&name=setPublicationDate",
     "scope": "agent"
   },
   "lux:agentSetTypes": {
@@ -97,14 +128,19 @@
     "template": "{searchUriHost}/api/search/work?q={q}",
     "scope": "agent"
   },
+  "lux:agentWorkAboutTime": {
+    "queryName": "worksAboutAgent",
+    "template": "{searchUriHost}/api/facets/work?q={q}&name=workCreationOrPublicationDate",
+    "scope": "agent"
+  },
   "lux:agentWorkCreatedTime": {
     "queryName": "worksCreatedPublishedInfluencedByAgent",
-    "template": "{searchUriHost}/api/facets/work?q={q}&name=workCreationDate&sort=asc",
+    "template": "{searchUriHost}/api/facets/work?q={q}&name=workCreationDate",
     "scope": "agent"
   },
   "lux:agentWorkPublishedTime": {
     "queryName": "worksCreatedPublishedInfluencedByAgent",
-    "template": "{searchUriHost}/api/facets/work?q={q}&name=workPublicationDate&sort=asc",
+    "template": "{searchUriHost}/api/facets/work?q={q}&name=workPublicationDate",
     "scope": "agent"
   },
   "lux:conceptChildren": {
@@ -119,12 +155,12 @@
   },
   "lux:conceptItemEncounteredTime": {
     "queryName": "itemsOfTypeOrMaterial",
-    "template": "{searchUriHost}/api/facets/item?q={q}&name=itemEncounteredDate&sort=asc",
+    "template": "{searchUriHost}/api/facets/item?q={q}&name=itemEncounteredDate",
     "scope": "concept"
   },
   "lux:conceptItemMadeTime": {
     "queryName": "itemsOfTypeOrMaterial",
-    "template": "{searchUriHost}/api/facets/item?q={q}&name=itemProductionDate&sort=asc",
+    "template": "{searchUriHost}/api/facets/item?q={q}&name=itemProductionDate",
     "scope": "concept"
   },
   "lux:conceptItemTypes": {
@@ -146,13 +182,18 @@
   },
   "lux:conceptRelatedItems": {
     "queryName": "itemsOfTypeOrMaterial",
-    "template": "{searchUriHost}/api/search/item?q={q}&sort=itemHasDigitalImage:asc",
+    "template": "{searchUriHost}/api/search/item?q={q}",
     "scope": "concept"
   },
   "lux:conceptRelatedPlaces": {
     "queryName": "-",
     "relatedList": "relatedToConcept",
     "template": "{searchUriHost}/api/related-list/place?name=relatedToConcept&uri={id}",
+    "scope": "concept"
+  },
+  "lux:conceptRelatedSets": {
+    "queryName": "setsRelatedToConcept",
+    "template": "{searchUriHost}/api/search/set?q={q}",
     "scope": "concept"
   },
   "lux:conceptRelatedWorks": {
@@ -162,12 +203,12 @@
   },
   "lux:conceptWorkCreatedTime": {
     "queryName": "worksRelatedToConcept",
-    "template": "{searchUriHost}/api/facets/work?q={q}&name=workCreationDate&sort=asc",
+    "template": "{searchUriHost}/api/facets/work?q={q}&name=workCreationDate",
     "scope": "concept"
   },
   "lux:conceptWorkPublishedTime": {
     "queryName": "worksRelatedToConcept",
-    "template": "{searchUriHost}/api/facets/work?q={q}&name=workPublicationDate&sort=asc",
+    "template": "{searchUriHost}/api/facets/work?q={q}&name=workPublicationDate",
     "scope": "concept"
   },
   "lux:conceptWorkTypes": {
@@ -195,18 +236,23 @@
     "template": "{searchUriHost}/api/search/item?q={q}",
     "scope": "event"
   },
+  "lux:eventItemIncludedTime": {
+    "queryName": "itemsForEvent",
+    "template": "{searchUriHost}/api/facets/item?q={q}&name=itemProductionDate",
+    "scope": "event"
+  },
   "lux:eventItemMaterials": {
     "queryName": "itemsForEvent",
     "template": "{searchUriHost}/api/facets/item?q={q}&name=itemMaterialId",
     "scope": "event"
   },
-  "lux:eventObjectTypesUsed": {
-    "queryName": "itemsForEvent",
+  "lux:eventObjectTypesAbout": {
+    "queryName": "itemsAboutEvent",
     "template": "{searchUriHost}/api/facets/item?q={q}&name=itemTypeId",
     "scope": "event"
   },
-  "lux:eventObjectTypesAbout": {
-    "queryName": "itemsAboutEvent",
+  "lux:eventObjectTypesUsed": {
+    "queryName": "itemsForEvent",
     "template": "{searchUriHost}/api/facets/item?q={q}&name=itemTypeId",
     "scope": "event"
   },
@@ -228,19 +274,24 @@
     "template": "{searchUriHost}/api/related-list/place?name=relatedToEvent&uri={id}",
     "scope": "event"
   },
-  "lux:eventSetAboutTime": {
-    "queryName": "setAboutEvent",
-    "template": "{searchUriHost}/api/facets/set?q={q}&name=setCreationOrPublicationDate&sort=asc",
-    "scope": "event"
-  },
   "lux:eventSetTypes": {
     "queryName": "setForEventSetType",
     "template": "{searchUriHost}/api/facets/set?q={q}&name=setTypeId",
     "scope": "event"
   },
-  "lux:eventWorksAbout": {
+  "lux:eventSetsAboutTime": {
+    "queryName": "setAboutEvent",
+    "template": "{searchUriHost}/api/facets/set?q={q}&name=setCreationOrPublicationDate",
+    "scope": "event"
+  },
+  "lux:eventSetsCausedByTime": {
+    "queryName": "setCausedByEvent",
+    "template": "{searchUriHost}/api/facets/set?q={q}&name=setCreationOrPublicationDate",
+    "scope": "event"
+  },
+  "lux:eventWorkTypesAbout": {
     "queryName": "worksAboutEvent",
-    "template": "{searchUriHost}/api/search/work?q={q}",
+    "template": "{searchUriHost}/api/facets/work?q={q}&name=workTypeId",
     "scope": "event"
   },
   "lux:eventWorkTypesUsed": {
@@ -248,9 +299,19 @@
     "template": "{searchUriHost}/api/facets/work?q={q}&name=workTypeId",
     "scope": "event"
   },
-  "lux:eventWorkTypesAbout": {
+  "lux:eventWorksAbout": {
     "queryName": "worksAboutEvent",
-    "template": "{searchUriHost}/api/facets/work?q={q}&name=workTypeId",
+    "template": "{searchUriHost}/api/search/work?q={q}",
+    "scope": "event"
+  },
+  "lux:eventWorksAboutTime": {
+    "queryName": "worksAboutEvent",
+    "template": "{searchUriHost}/api/facets/work?q={q}&name=workCreationOrPublicationDate",
+    "scope": "event"
+  },
+  "lux:eventWorksCausedByTime": {
+    "queryName": "worksCausedByEvent",
+    "template": "{searchUriHost}/api/facets/work?q={q}&name=workCreationOrPublicationDate",
     "scope": "event"
   },
   "lux:genderForAgent": {
@@ -265,17 +326,17 @@
   },
   "lux:itemCurrentHierarchyPage": {
     "queryName": "currentItemAndSiblings",
-    "template": "{searchUriHost}/api/search/multi?q={q}&sort=archiveSortId:asc&pageWith={encodeURIComponent(id)}",
-    "scope": "item"
-  },
-  "lux:itemEvents": {
-    "queryName": "eventsWithItem",
-    "template": "{searchUriHost}/api/search/event?q={q}&sort=eventStartDate:asc",
+    "template": "{searchUriHost}/api/search/multi?q={q}&sort=archiveSortId:asc&pageWith={id}",
     "scope": "item"
   },
   "lux:itemDepartment": {
     "queryName": "departmentsWithItem",
     "template": "{searchUriHost}/api/search/agent?q={q}",
+    "scope": "item"
+  },
+  "lux:itemEvents": {
+    "queryName": "eventsWithItem",
+    "template": "{searchUriHost}/api/search/event?q={q}&sort=eventStartDate:asc",
     "scope": "item"
   },
   "lux:itemUnit": {
@@ -313,8 +374,8 @@
     "template": "{searchUriHost}/api/search/agent?q={q}",
     "scope": "place"
   },
-  "lux:placeCreatedWork": {
-    "queryName": "worksCreatedAtPlace",
+  "lux:placeCreatedPublishedWork": {
+    "queryName": "worksCreatedPublishedAtPlace",
     "template": "{searchUriHost}/api/search/work?q={q}",
     "scope": "place"
   },
@@ -338,14 +399,14 @@
     "template": "{searchUriHost}/api/search/concept?q={q}",
     "scope": "place"
   },
-  "lux:placeItemMadeTime": {
-    "queryName": "itemsProducedAtPlace",
-    "template": "{searchUriHost}/api/facets/item?q={q}&name=itemProductionDate&sort=asc",
-    "scope": "place"
-  },
   "lux:placeItemEncounteredTime": {
     "queryName": "itemsEncounteredAtPlace",
-    "template": "{searchUriHost}/api/facets/item?q={q}&name=itemEncounteredDate&sort=asc",
+    "template": "{searchUriHost}/api/facets/item?q={q}&name=itemEncounteredDate",
+    "scope": "place"
+  },
+  "lux:placeItemMadeTime": {
+    "queryName": "itemsProducedAtPlace",
+    "template": "{searchUriHost}/api/facets/item?q={q}&name=itemProductionDate",
     "scope": "place"
   },
   "lux:placeItemTypes": {
@@ -361,11 +422,6 @@
   "lux:placeParts": {
     "queryName": "partsOfPlace",
     "template": "{searchUriHost}/api/search/place?q={q}",
-    "scope": "place"
-  },
-  "lux:placePublishedWork": {
-    "queryName": "worksPublishedAtPlace",
-    "template": "{searchUriHost}/api/search/work?q={q}",
     "scope": "place"
   },
   "lux:placeRelatedAgents": {
@@ -388,7 +444,7 @@
   },
   "lux:placeSetAboutTime": {
     "queryName": "setAboutPlace",
-    "template": "{searchUriHost}/api/facets/set?q={q}&name=setCreationOrPublicationDate&sort=asc",
+    "template": "{searchUriHost}/api/facets/set?q={q}&name=setCreationOrPublicationDate",
     "scope": "place"
   },
   "lux:placeSetTypes": {
@@ -403,17 +459,17 @@
   },
   "lux:placeWorkAboutTime": {
     "queryName": "worksAboutPlace",
-    "template": "{searchUriHost}/api/facets/work?q={q}&name=workCreationOrPublicationDate&sort=asc",
+    "template": "{searchUriHost}/api/facets/work?q={q}&name=workCreationOrPublicationDate",
     "scope": "place"
   },
   "lux:placeWorkCreatedTime": {
     "queryName": "worksCreatedAtPlace",
-    "template": "{searchUriHost}/api/facets/work?q={q}&name=workCreationDate&sort=asc",
+    "template": "{searchUriHost}/api/facets/work?q={q}&name=workCreationDate",
     "scope": "place"
   },
   "lux:placeWorkPublishedTime": {
     "queryName": "worksPublishedAtPlace",
-    "template": "{searchUriHost}/api/facets/work?q={q}&name=workPublicationDate&sort=asc",
+    "template": "{searchUriHost}/api/facets/work?q={q}&name=workPublicationDate",
     "scope": "place"
   },
   "lux:placeWorkTypes": {
@@ -441,11 +497,6 @@
     "template": "{searchUriHost}/api/search/set?q={q}",
     "scope": "event"
   },
-  "lux:setCreatedByAgent": {
-    "queryName": "setCreatedByAgent",
-    "template": "{searchUriHost}/api/search/set?q={q}",
-    "scope": "agent"
-  },
   "lux:setCreatedAtPlace": {
     "queryName": "setCreatedAtPlace",
     "template": "{searchUriHost}/api/search/set?q={q}",
@@ -453,7 +504,7 @@
   },
   "lux:setCurrentHierarchyPage": {
     "queryName": "currentSetAndSiblings",
-    "template": "{searchUriHost}/api/search/multi?q={q}&sort=archiveSortId:asc&pageWith={encodeURIComponent(id)}",
+    "template": "{searchUriHost}/api/search/multi?q={q}&sort=archiveSortId:asc&pageWith={id}",
     "scope": "set"
   },
   "lux:setDepartment": {
@@ -473,12 +524,12 @@
   },
   "lux:setItemEncounteredTime": {
     "queryName": "itemsInSet",
-    "template": "{searchUriHost}/api/facets/item?q={q}&name=itemEncounteredDate&sort=asc",
+    "template": "{searchUriHost}/api/facets/item?q={q}&name=itemEncounteredDate",
     "scope": "set"
   },
   "lux:setItemMadeTime": {
     "queryName": "itemsInSet",
-    "template": "{searchUriHost}/api/facets/item?q={q}&name=itemProductionDate&sort=asc",
+    "template": "{searchUriHost}/api/facets/item?q={q}&name=itemProductionDate",
     "scope": "set"
   },
   "lux:setItemTypes": {
@@ -486,14 +537,14 @@
     "template": "{searchUriHost}/api/facets/item?q={q}&name=itemTypeId",
     "scope": "set"
   },
-  "lux:setUnit": {
-    "queryName": "setById",
-    "template": "{searchUriHost}/api/facets/set?q={q}&name=setResponsibleUnits",
-    "scope": "set"
-  },
   "lux:setItemsWithImages": {
     "queryName": "itemsInSetWithImages",
     "template": "{searchUriHost}/api/search/item?q={q}",
+    "scope": "set"
+  },
+  "lux:setUnit": {
+    "queryName": "setById",
+    "template": "{searchUriHost}/api/facets/set?q={q}&name=setResponsibleUnits",
     "scope": "set"
   },
   "lux:typeForAgent": {

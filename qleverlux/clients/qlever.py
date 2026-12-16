@@ -11,16 +11,29 @@ Two behaviours worth knowing about:
   of 60 - nearby pages then share a cache entry and the exact page is sliced
   out in Python. Failures (timeouts, QLever errors, shed requests) are never
   cached: one slow first attempt must not fail that query until it is evicted.
-* Requests are shed once more than ``max_qlever_requests`` are in flight,
-  returning a 504-ish stub rather than queueing. That limit and the connection
-  pool's are for the whole deployment: a worker process takes its share. ``sheddable=False`` exempts a
-  call; nothing in the middle tier uses it now (HAL generation once did, and
-  so bypassed the limit for every uncached record).
+* A query that has to go to QLever waits for one of ``max_qlever_connections``;
+  cached results never wait. Waiters are served by priority (search before
+  records and related lists before facets, ``HIGH``/``NORMAL``/``LOW``), in
+  arrival order within one. A query is shed (a 504-ish stub) when it has waited
+  ``qlever_queue_timeout`` seconds, or when ``max_qlever_requests`` are already
+  running or waiting and none of those waiting is less urgent; if one is, the
+  latest such is shed in its place. Both limits are for the whole
+  deployment: a worker process takes its share. Shedding was once the only
+  limit, at 16 a process, and checked before the cache: the burst of queries
+  one results page makes lost its search on a cold cache. ``sheddable=False``
+  waits however long it takes; only the preload ranking query uses it (HAL
+  generation once did, and so bypassed the limit for every uncached record).
 """
 
 from __future__ import annotations
 
+import asyncio
+import contextlib
+import contextvars
+import heapq
+import itertools
 import json
+import time
 
 import aiohttp
 import httpx
@@ -188,6 +201,69 @@ class _QueryFailed(Exception):
         self.result = result
 
 
+#: Priorities for the connection queue, most urgent first. A results page asks for its search,
+#: seven tab estimates, a dozen facets and then each result's record at once; the search is what
+#: the reader is waiting for and the facets fill in beside it.
+HIGH = 0  # search results and their counts (search-estimate shares the count query)
+NORMAL = 1  # records' HAL links, related lists, everything not marked otherwise
+LOW = 2  # facets
+
+#: The priority a query is queued at. A contextvar rather than an argument to the cached call,
+#: so it is not part of the cache key: async-lru starts each call as a task, which copies the
+#: context it was started in. A query already running or queued keeps the priority it began with.
+_priority = contextvars.ContextVar("qlever_priority", default=NORMAL)
+
+
+class _Evicted(Exception):
+    """A queued query given up to make room for a more urgent one."""
+
+
+class PriorityGate:
+    """A semaphore whose waiters are served most urgent first, and in arrival order within one
+    priority. A released slot goes straight to the next waiter, so none can jump the queue."""
+
+    def __init__(self, slots: int):
+        self.free = slots
+        self._waiting = []  # heap of [priority, arrival, future, evictable]
+        self._arrivals = itertools.count()
+
+    async def acquire(self, priority: int, evictable: bool = True):
+        if self.free and not self._waiting:
+            self.free -= 1
+            return
+        entry = [priority, next(self._arrivals), asyncio.get_running_loop().create_future(), evictable]
+        heapq.heappush(self._waiting, entry)
+        try:
+            await entry[2]
+        except BaseException:
+            fut = entry[2]
+            if fut.done() and not fut.cancelled() and fut.exception() is None:
+                self.release()  # granted a slot just as it was cancelled: pass it on
+            elif entry in self._waiting:
+                self._waiting.remove(entry)
+                heapq.heapify(self._waiting)
+            raise
+
+    def release(self):
+        while self._waiting:
+            fut = heapq.heappop(self._waiting)[2]
+            if not fut.done():
+                fut.set_result(None)
+                return
+        self.free += 1
+
+    def evict(self, priority: int) -> bool:
+        """Shed the latest arrival among the waiters less urgent than ``priority``, if any."""
+        less_urgent = [e for e in self._waiting if e[0] > priority and e[3] and not e[2].done()]
+        if not less_urgent:
+            return False
+        victim = max(less_urgent, key=lambda e: (e[0], e[1]))
+        self._waiting.remove(victim)
+        heapq.heapify(self._waiting)
+        victim[2].set_exception(_Evicted())
+        return True
+
+
 class QLeverClient:
     """Talks SPARQL to QLever over httpx or aiohttp."""
 
@@ -198,7 +274,13 @@ class QLeverClient:
         # the limits are the deployment's; this process's share of them under several workers
         self.max_open = settings.per_process(settings.max_qlever_requests)
         self.max_connections = settings.per_process(settings.max_qlever_connections)
+        self.queue_timeout = settings.qlever_queue_timeout or None
+        #: queries to QLever running or waiting for a connection; ``max_open`` of them at most
         self.open_requests = 0
+        # as many as the httpx pool holds, so a query never waits in the pool as well
+        self._connections = PriorityGate(self.max_connections)
+        self.shed = 0
+        self._shed_logged = (0.0, 0)
         self.client = None
         # One cache per client, sized from the settings: as a decorator on the methods it was
         # fixed at 500 entries when the class was defined.
@@ -210,8 +292,9 @@ class QLeverClient:
         if self.client is not None:
             return
         settings = self.settings
+        wait = f"{self.queue_timeout:g}s" if self.queue_timeout else "unlimited"
         print(f"Connecting to QLever: {self.endpoint} (this process: {self.max_connections} connections, "
-              f"shedding past {self.max_open} open requests)")
+              f"queueing up to {self.max_open} requests, {wait} wait)")
         if self.use_httpx:
             limits = httpx.Limits(max_connections=self.max_connections)
             timeout = httpx.Timeout(
@@ -254,23 +337,62 @@ class QLeverClient:
             raise ValueError(f"QLever's stats do not describe an index: {str(stats)[:200]}")
         return identity
 
-    def query(self, q, sheddable=True, fmt=JSON):
+    def query(self, q, sheddable=True, fmt=JSON, priority=NORMAL):
         """Run a SPARQL query. Returns a coroutine; successful results are cached (per format).
 
-        ``fmt`` is :data:`JSON` unless the caller knows :data:`TSV` suits its query (see there)."""
+        ``fmt`` is :data:`JSON` unless the caller knows :data:`TSV` suits its query (see there).
+        ``priority`` (:data:`HIGH`, :data:`NORMAL`, :data:`LOW`) is its place in the queue for a
+        connection, if it has to wait for one."""
         if self.client is None:
             self.connect()
-        return self._query(q, sheddable, fmt)
+        return self._query(q, sheddable, fmt, priority)
 
-    async def _query(self, q, sheddable, fmt):
-        # Shedding is decided per call, outside the cache: a query shed once
-        # under load must not keep answering "Too many open requests".
-        if sheddable and self.open_requests > self.max_open:
-            return dict(SHED_RESPONSE)
+    async def _query(self, q, sheddable, fmt, priority):
+        token = _priority.set(priority)
         try:
-            return await self._fetch(q, fmt)
+            return await self._fetch(q, fmt, sheddable)
         except _QueryFailed as failed:
             return failed.result
+        finally:
+            _priority.reset(token)
+
+    @contextlib.asynccontextmanager
+    async def _connection(self, sheddable):
+        """Hold one of this process's QLever connections, waiting in line for it, most urgent
+        first. Inside the cached call, so a cached result never queues or is shed, and a shed
+        query (raised as ``_QueryFailed``) is not cached: it must not keep answering "Too many
+        open requests". A full queue makes room for a query by shedding a less urgent one."""
+        priority = _priority.get()
+        if sheddable and self.open_requests >= self.max_open and not self._connections.evict(priority):
+            raise self._shed("queue full")
+        # decremented in ``finally``, as the in-flight count below has to be
+        self.open_requests += 1
+        try:
+            try:
+                async with asyncio.timeout(self.queue_timeout if sheddable else None):
+                    await self._connections.acquire(priority, evictable=sheddable)
+            except TimeoutError:
+                raise self._shed(f"waited {self.queue_timeout:g}s") from None
+            except _Evicted:
+                raise self._shed("made room for a more urgent query") from None
+            try:
+                yield
+            finally:
+                self._connections.release()
+        finally:
+            self.open_requests -= 1
+
+    def _shed(self, why):
+        """A shed query, logged at most every ten seconds: one line per query floods under load,
+        and none hid that searches were being shed at all."""
+        self.shed += 1
+        now = time.monotonic()
+        last, count = self._shed_logged
+        if now - last >= 10:
+            print(f"QLever queue: shed {self.shed - count} queries ({why}; "
+                  f"{self.open_requests} running or queued, {self.max_connections} connections)")
+            self._shed_logged = (now, self.shed)
+        return _QueryFailed(dict(SHED_RESPONSE))
 
     def _failure(self, q, e, response=None):
         print("--- Qlever Exception ---")
@@ -300,39 +422,35 @@ class QLeverClient:
         QLMT_QLEVER_TIMEOUT must not exceed the Qleverfile's."""
         return {"query": q, "send": 60, "timeout": f"{self.settings.qlever_timeout}s"}
 
-    # open_requests is decremented in ``finally``: a request cancelled mid-flight (async-lru
-    # cancels a shared call once every caller has gone; a client disconnect can cancel the
-    # handler) raises CancelledError, which ``except Exception`` does not see. Missed, each one
-    # left the count a step higher until every sheddable query was shed.
+    # open_requests is decremented in ``finally`` (``_connection``): a request cancelled
+    # mid-flight (async-lru cancels a shared call once every caller has gone; a client
+    # disconnect can cancel the handler) raises CancelledError, which ``except Exception`` does
+    # not see. Missed, each one left the count a step higher until every sheddable query was shed.
 
-    async def _query_aiohttp(self, q, fmt=JSON):
+    async def _query_aiohttp(self, q, fmt=JSON, sheddable=True):
         response = None
-        self.open_requests += 1
-        try:
-            async with self.client.post(
-                self.endpoint,
-                data=self._form(q),
-                headers=headers_for(fmt),
-            ) as response:
-                results = process_results(response.status, await response.text(), fmt)
-        except Exception as e:
-            raise self._failure(q, e, response) from e
-        finally:
-            self.open_requests -= 1
+        async with self._connection(sheddable):
+            try:
+                async with self.client.post(
+                    self.endpoint,
+                    data=self._form(q),
+                    headers=headers_for(fmt),
+                ) as response:
+                    results = process_results(response.status, await response.text(), fmt)
+            except Exception as e:
+                raise self._failure(q, e, response) from e
         return self._checked(results)
 
-    async def _query_httpx(self, q, fmt=JSON):
+    async def _query_httpx(self, q, fmt=JSON, sheddable=True):
         response = None
-        self.open_requests += 1
-        try:
-            response = await self.client.post(
-                self.endpoint,
-                data=self._form(q),
-                headers=headers_for(fmt),
-            )
-            results = process_results(response.status_code, response.text, fmt)
-        except Exception as e:
-            raise self._failure(q, e, response) from e
-        finally:
-            self.open_requests -= 1
+        async with self._connection(sheddable):
+            try:
+                response = await self.client.post(
+                    self.endpoint,
+                    data=self._form(q),
+                    headers=headers_for(fmt),
+                )
+                results = process_results(response.status_code, response.text, fmt)
+            except Exception as e:
+                raise self._failure(q, e, response) from e
         return self._checked(results)

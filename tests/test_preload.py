@@ -73,7 +73,7 @@ class FakeQLever:
     async def index_identity(self):
         return {"git-hash-index": "abc", "num-triples-normal": self.triples}
 
-    async def query(self, sparql, sheddable=True, fmt=None):
+    async def query(self, sparql, sheddable=True, fmt=None, priority=None):
         self.asked.append(sparql)
         if "ORDER BY DESC(?n)" in sparql:
             return {"results": [[f"{DATA}data/concept/{BOOKS}", 9], [f"{DATA}data/place/{USA}", 8]], "total": 2}

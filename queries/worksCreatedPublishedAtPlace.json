@@ -1,0 +1,15 @@
+{
+  "_scope": "work",
+  "OR": [
+    {
+      "createdAt": {
+        "id": "URI-HERE"
+      }
+    },
+    {
+      "publishedAt": {
+        "id": "URI-HERE"
+      }
+    }
+  ]
+}

@@ -271,7 +271,7 @@ async def capture_workload(records: dict[str, str], send: int) -> list[dict]:
     captured: list[dict] = []
     current = {"kind": "", "label": ""}
 
-    async def record(query, sheddable=True, fmt=None):
+    async def record(query, sheddable=True, fmt=None, priority=None):
         kind = current["kind"]
         if kind == "search" and "COUNT(*)" in query:
             kind = "search-total"
