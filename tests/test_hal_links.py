@@ -44,7 +44,7 @@ class ScriptedQLever:
         self.answers = answers
         self.asked = []
 
-    async def query(self, sparql, sheddable=True, fmt=None):
+    async def query(self, sparql, sheddable=True, fmt=None, priority=None):
         self.asked.append(sparql)
         for fragment, answer in self.answers.items():
             if fragment in sparql:
@@ -232,7 +232,7 @@ class Index:
             raise ConnectionError("QLever is not up")
         return {"git-hash-index": "abc", "num-triples-normal": self.triples}
 
-    async def query(self, sparql, sheddable=True, fmt=None):
+    async def query(self, sparql, sheddable=True, fmt=None, priority=None):
         return await self.scripted.query(sparql, sheddable, fmt)
 
 
@@ -438,7 +438,7 @@ class SlowQLever:
         self.in_flight = self.most = 0
         self.order = []
 
-    async def query(self, sparql, sheddable=True, fmt=None):
+    async def query(self, sparql, sheddable=True, fmt=None, priority=None):
         self.in_flight += 1
         self.most = max(self.most, self.in_flight)
         self.order.append(sparql.split()[1])

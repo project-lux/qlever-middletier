@@ -25,6 +25,7 @@ import ujson as json
 from fastapi.responses import JSONResponse
 from luxql.string_parser import QueryParser
 
+from qleverlux.clients.qlever import HIGH
 from qleverlux.enums import MULTI_SCOPE
 from qleverlux.errors import BadQuery, run_query
 from qleverlux.presentation import envelopes
@@ -166,7 +167,7 @@ class SearchService:
 
     async def count(self, sparql):
         """The number a total query returns."""
-        res = await run_query(self.qlever, sparql)
+        res = await run_query(self.qlever, sparql, priority=HIGH)
         return int(res["results"][0][0]) if res["results"] else 0
 
     def translate_string_query(self, scope, q):
@@ -211,7 +212,7 @@ class SearchService:
         qt, qtotal = await self.make_sparql_queries(scope, q, page, pageLength, pred, ascdesc)
         # Both at once: the window and the count are independent, and each is
         # cached on its own (the count shared by every page and sort order).
-        res, total = await asyncio.gather(run_query(self.qlever, qt), self.count(qtotal))
+        res, total = await asyncio.gather(run_query(self.qlever, qt, priority=HIGH), self.count(qtotal))
 
         mt = self.settings.mt_uri
         js = envelopes.collection_page(
@@ -248,7 +249,7 @@ class SearchService:
             )
         )
         _, qtotal = await self.make_sparql_queries(scope, q)
-        res = await run_query(self.qlever, qtotal)
+        res = await run_query(self.qlever, qtotal, priority=HIGH)
         js["totalItems"] = int(res["results"][0][0]) if res["results"] else 0
         js["_timing"] = res["time"]
         return JSONResponse(content=js)

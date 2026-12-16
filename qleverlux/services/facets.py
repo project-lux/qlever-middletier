@@ -14,6 +14,7 @@ import urllib.parse
 import ujson as json
 from fastapi.responses import JSONResponse
 
+from qleverlux.clients.qlever import LOW
 from qleverlux.errors import BadQuery, run_query
 from qleverlux.presentation import envelopes
 from qleverlux.services.search import OFFSET_GRANULARITY
@@ -173,7 +174,7 @@ class FacetService:
         qt = spq.get_text()
         # print(qt)
 
-        res = await run_query(self.qlever, qt)
+        res = await run_query(self.qlever, qt, priority=LOW)
 
         js["partOf"]["totalItems"] = res["total"] + soffset
         js["_timing"] = res["time"]

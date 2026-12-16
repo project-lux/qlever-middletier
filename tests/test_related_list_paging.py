@@ -40,7 +40,7 @@ class RankedQLever:
         self.queries = []
         self.formats = []
 
-    async def query(self, sparql, sheddable=True, fmt=None):
+    async def query(self, sparql, sheddable=True, fmt=None, priority=None):
         self.queries.append(sparql)
         self.formats.append(fmt)
         limit = int(re.search(r"LIMIT (\d+)\s*$", sparql).group(1))

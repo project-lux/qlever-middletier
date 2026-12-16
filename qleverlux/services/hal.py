@@ -44,6 +44,12 @@ NO_VECTOR = "no vector in the index for"
 STORE_RETRY_SECONDS = 5
 
 
+def _short(error, limit=120):
+    """An error on one line, cut short: QLever's messages can quote the whole query."""
+    text = " ".join(str(error).split())
+    return text if len(text) <= limit else text[: limit - 3] + "..."
+
+
 class HalService:
     def __init__(self, settings, catalogue, qlever, hal_cache, uris, vectors=None, store=None):
         self.settings = settings
@@ -56,6 +62,14 @@ class HalService:
         self.store = store if store is not None and store.enabled else None
         self._store_lock = asyncio.Lock()
         self._store_tried = 0.0
+        #: HAL queries in flight across every record this process is computing links for. Each
+        #: record asks ``hal_concurrency`` at a time, but a results page fetches every set its
+        #: objects belong to (90 for one page), all on the browser's one connection and so one
+        #: worker: 360 queries against a queue of 64, and HAL shed itself, 10 of 10 relations
+        #: at a time. Half the process's queue, so the rest is left for searches and facets;
+        #: past it HAL waits here rather than being shed.
+        max_open = getattr(qlever, "max_open", None)
+        self._in_flight = asyncio.Semaphore(max(settings.hal_concurrency, max_open // 2)) if max_open else None
         self._href_templates = {}
         self._missing_lists = set()
         #: HAL relation -> scope, for the relations that only ask for records similar to this
@@ -83,14 +97,17 @@ class HalService:
         """Run one candidate query. A failure comes back as a result with no
         rows and an ``error``, which the caller must not take for "none"."""
         try:
-            return await self.qlever.query(qt)
+            if self._in_flight is None:
+                return await self.qlever.query(qt)
+            async with self._in_flight:
+                return await self.qlever.query(qt)
         except Exception as e:
             return {"results": [], "error": str(e), "status": 504}
 
     async def _related_list_hit(self, entry, uri):
-        """(hit, complete): whether any of a related list's probes finds
-        something, and whether the answer can be trusted. A hit is conclusive
-        whatever failed before it; a miss is only if no probe failed."""
+        """(hit, error): whether any of a related list's probes finds something, and why the
+        answer cannot be trusted (None when it can). A hit is conclusive whatever failed before
+        it; a miss is only if no probe failed."""
         try:
             probes = self.catalogue.hal_related_list_tests[entry["scope"]][
                 entry["relatedList"]
@@ -101,24 +118,24 @@ class HalService:
             if missing not in self._missing_lists:
                 self._missing_lists.add(missing)
                 print(f"Missing related list for {missing[0]} and {missing[1]}: that HAL link is never emitted")
-            return False, True
-        complete = True
+            return False, None
+        error = None
         for qt in probes:
             res = await self._probe(qt.replace("V_TARGET_URI", uri))
             if res["results"]:
-                return True, True
+                return True, None
             if "error" in res:
-                complete = False
-        return False, complete
+                error = error or res["error"]
+        return False, error
 
     async def _exists(self, qt, uri):
-        """(hit, complete): whether a HAL relation's query has any row, and False for
-        ``complete`` when the query failed."""
+        """(hit, error): whether a HAL relation's query has any row, and its error when it
+        failed (None when it answered)."""
         res = await self._probe(qt.replace("URI-HERE", uri))
         if "error" in res:
             # the sidecar refusing a seed it has no vector for is an answer: nothing is similar
-            return False, NO_VECTOR in str(res["error"])
-        return bool(res["results"]), True
+            return False, None if NO_VECTOR in str(res["error"]) else res["error"]
+        return bool(res["results"]), None
 
     def _search_href(self, hal, uri):
         """The search URL a HAL relation points at, with the record filled in. The query is
@@ -184,7 +201,7 @@ class HalService:
         return store
 
     async def _decide(self, hal, qt, uri, limit):
-        """(hit, complete) for one relation, taking one of the record's ``limit`` turns at QLever.
+        """(hit, error) for one relation, taking one of the record's ``limit`` turns at QLever.
         A related list keeps its turn for all its probes: they are tried in order, cheapest
         guess first, so that the first hit ends them."""
         if type(qt) is dict:
@@ -192,7 +209,7 @@ class HalService:
                 return await self._related_list_hit(qt, uri)
         has_vector = self._has_vector(hal, uri)
         if has_vector is not None:
-            return has_vector, True
+            return has_vector, None
         async with limit:
             return await self._exists(qt, uri)
 
@@ -221,14 +238,19 @@ class HalService:
         limit = asyncio.Semaphore(max(1, self.settings.hal_concurrency))
         decided = await asyncio.gather(*(self._decide(hal, qt, uri, limit) for hal, qt in relations.items()))
         links = {}
-        complete = True
-        for (hal, qt), (hit, answered) in zip(relations.items(), decided):
-            complete = complete and answered
+        failed = {}
+        for (hal, qt), (hit, error) in zip(relations.items(), decided):
+            if error is not None:
+                failed[hal] = error
             if hit:
                 links[hal] = self._link(hal, qt, uri)
 
-        if not complete:
-            print(f"HAL links for {key} incomplete (a query failed); served, not cached")
+        if failed:
+            # which relation and why: the shed or QLever exception line behind it can be far
+            # away in the log, or (sheds are summarised every few seconds) not there at all
+            why = "; ".join(f"{hal}: {_short(error)}" for hal, error in failed.items())
+            print(f"HAL links for {key} incomplete, served, not cached: {len(failed)} of "
+                  f"{len(relations)} relations failed ({why})")
         elif store is not None:
             store.put(key, links)
         elif self.store is None:  # a store that is configured but not ready keeps nothing anywhere
