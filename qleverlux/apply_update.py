@@ -429,10 +429,12 @@ def requests_of(operations, max_bytes=MAX_REQUEST_BYTES):
 def send_update(endpoint, token, body, timeout=TIMEOUT):
     """POST one SPARQL Update request; raises `UpdateError` unless QLever answers 200."""
     try:
+        # the token as QLever's own clients and the pipeline's reference-graph
+        # client send it: the access-token URL parameter
         r = requests.post(endpoint, data=body.encode("utf-8"), timeout=timeout,
+                          params={"access-token": token} if token else None,
                           headers={"Content-Type": "application/sparql-update",
-                                   "Accept": "application/json",
-                                   "Authorization": f"Bearer {token}"})
+                                   "Accept": "application/json"})
     except requests.RequestException as e:
         raise UpdateError(f"QLever at {endpoint} is not answering ({type(e).__name__}: {e})") from e
     if r.status_code != 200:

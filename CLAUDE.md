@@ -60,7 +60,7 @@ opened by the app's lifespan handler, so nothing has to remember to do it. `prel
 shim over `qleverlux/preload.py` (`python -m qleverlux.preload`).
 `apply_update.py` is one over `qleverlux/apply_update.py`: it takes the pipeline's `lux update` patch files
 from S3 (`--updates`, boto3 imported only there) or a directory (`--from`) and, oldest update first, puts the
-records into the LMDB `data` db, sends the `.ru` to QLever (`Authorization: Bearer $QLEVER_ACCESS_TOKEN`), then
+records into the LMDB `data` db, sends the `.ru` to QLever (the `access-token` parameter from `QLEVER_ACCESS_TOKEN`), then
 deletes the deleted keys, recording each update in `<lmdb path>.applied.json` once all three are done
 (`--baseline LABEL` after a full load). It is the one writer of the record store, which the server opens
 `readonly=True, lock=False`; README's "Apply incremental updates" says what that means for a live server.

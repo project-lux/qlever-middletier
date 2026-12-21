@@ -73,12 +73,14 @@ class FakeQLever:
     def __init__(self, fail_on=None):
         self.bodies = []
         self.headers = []
+        self.params = []
         self.fail_on = fail_on
 
-    def __call__(self, url, data=None, headers=None, timeout=None, **kw):
+    def __call__(self, url, data=None, headers=None, timeout=None, params=None, **kw):
         body = data.decode()
         self.bodies.append(body)
         self.headers.append(headers)
+        self.params.append(params)
 
         class R:
             status_code = 200
@@ -142,7 +144,7 @@ def test_applies_newer_updates_in_order(env):
     assert qlever.operations() == [PREFIX + "DELETE WHERE { <x1> ?p ?o }",
                                    PREFIX + 'INSERT DATA { <x1> <p> "a ; b" }',
                                    PREFIX + "DELETE WHERE { <x2> ?p ?o }"]
-    assert qlever.headers[0]["Authorization"] == "Bearer secret"
+    assert qlever.params[0] == {"access-token": "secret"}
     assert qlever.headers[0]["Content-Type"] == "application/sparql-update"
     saved = json.loads(state.read_text())
     assert saved["applied"] == ["2026-12-01-000000", "2026-12-20-120000", "2026-12-21-090000"]
