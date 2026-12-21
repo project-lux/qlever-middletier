@@ -47,7 +47,7 @@ cd qlever
 # them from S3), and use zcat rather than gzcat in CAT_INPUT_FILES on Linux.
 export QLEVER_ACCESS_TOKEN=$(openssl rand -hex 24)   # keep it: every qlever command needs it
 qlever index    # builds the index, then the <scope>Words materialized views text search uses
-qlever start    # SPARQL on localhost:7010, with the views preloaded
+qlever start    # SPARQL on localhost:7010, with the views preloaded and updates persisted
 ```
 
 The index takes hours.
@@ -58,7 +58,10 @@ from the environment. Never write it into the Qleverfile: this repository is pub
 `files/Qleverfile.build` is for building on a separate, short-lived 64 GB machine. Copy the
 finished index files (`lux.*`) to the serving machine, which runs `qlever start` with
 `files/Qleverfile`. The settings that matter to the middle tier are `TIMEOUT` (60 s), which
-`QLMT_QLEVER_TIMEOUT` must not exceed, and `CACHE_MAX_NUM_ENTRIES` (10,000).
+`QLMT_QLEVER_TIMEOUT` must not exceed, `CACHE_MAX_NUM_ENTRIES` (10,000), and
+`PERSIST_UPDATES` (see "Apply incremental updates"). On the serving machine, delete
+`lux.update-triples` before starting a newly copied index: it holds the updates applied to the
+index it replaces, and QLever would replay them onto the new one.
 
 ## Set up the record store
 
@@ -66,6 +69,10 @@ The middle tier reads each record's JSON from one of:
 
 - **LMDB** (recommended): a directory whose values are zlib-compressed record JSON, keyed by the
   record's UUID as 16 raw bytes. Set `QLMT_USE_LMDB_DATA_CACHE=true` and `QLMT_LMDB_PATH`.
+  The server takes part in LMDB's locking, so that updates can be applied while it serves: the
+  user it runs as must be able to write `lock.mdb` in the store's directory (or create it there).
+  If it cannot, the server says so at startup and reads the store without locking, which is safe
+  only while nothing writes it.
 - **PostgreSQL**: a `lux_data_cache` table (`identifier uuid`, `data jsonb`). Load it from the JSONL
   export with `files/load-json-to-postgres.py`: `--init` creates the table, then run one copy for
   each of `0`..`11` in the directory holding the `.jsonl.gz` files. Set
@@ -199,8 +206,13 @@ recorded there once all three steps are done. `--label L` applies one update (it
 oldest not applied); `--no-qlever` or `--no-lmdb` applies one side, recorded as such, so a later
 run does the other; `--workdir DIR` keeps the downloads.
 
-**After a full load**, the record store and QLever already hold every update made before the build,
-so tell the state file where they start, or the next run would apply old updates over newer data:
+**After a full load**, the record store and QLever already hold every update made before the
+build. The pipeline writes the full build's label into the store's description (`baseline` in its
+`meta` database), and the first run after the load takes it from there: updates at or before it
+are skipped, and any recorded as applied after it (to the store the load replaced) are applied
+again. It says so, and `--list` shows the baseline and where it came from (`store meta` or
+`--baseline`). No flag is needed. For a store whose meta has no baseline (one made before the
+pipeline wrote it), give it by hand; one older than the store's own is refused:
 
 ```bash
 python apply_update.py --updates s3://... --baseline 2026-12-20-000000   # the time the full build began
@@ -208,22 +220,32 @@ python apply_update.py --updates s3://... --baseline 2026-12-20-000000   # the t
 
 Things to know:
 
-- **Stop the middle tier, or pick a quiet moment.** The server opens the record store
-  `readonly=True, lock=False`, so it does not take part in LMDB's locking, and a writer in another
-  process is safe for its short read transactions only as long as nothing goes wrong. Opening it
-  with `lock=True` would make patching a live server safe; the server does not do that today.
-  Restarting it after an update also clears each process's cache of SPARQL answers, which
-  otherwise serves results from before the update until they are evicted.
-- **Start QLever with `--persist-updates`** (`qlever start --persist-updates`). Without it QLever
-  forgets every update when it restarts, while the state file still says they were applied.
+- **The middle tier keeps serving while an update is applied.** The server opens the record store
+  with LMDB's locking (`lock.mdb`, see "Set up the record store"), and `apply_update.py` writes it
+  in short transactions, so each read sees a record either before or after the update, never half
+  written. Both size LMDB's reader table from `QLMT_WORKERS` (`max(126, 8 × workers)`), so run
+  `apply_update.py` with the server's `.env`. A store the server could not lock (its startup
+  warning) must not be patched while it serves.
+- **Each server process empties its cache of QLever's answers after an update.** It looks at the
+  state file (`<QLMT_LMDB_PATH>.applied.json`) at most once a second, and clears the cache when
+  `apply_update.py` has written it, which it does as each update is recorded. Without an LMDB
+  record store nothing is watched, and with `--state` elsewhere nothing is seen. A cache in front of the middle tier (Varnish, in production) is
+  not cleared: its own expiry applies.
+- **QLever must persist updates.** The Qleverfiles set `PERSIST_UPDATES = true` in `[server]`, so
+  `qlever start` runs the server with `--persist-updates`: updates are written to
+  `lux.update-triples` beside the index and read back when the server starts. Without it QLever
+  forgets every update when it restarts, while the state file still says they were applied. A new
+  index from a full load must start without the old one's: delete `lux.update-triples` first.
 - **Text search** reads the `<scope>Words` materialized views and the text index, which QLever
   builds with the index. A record changed by an update may not be found by its new words until
   the next full load.
 - Only the store's `data` database is written. Its `index` database (records by class, which
   dataset extraction reads and the middle tier never does) stays as the full build made it until
   the next one.
-- HAL links already stored for a record (`QLMT_HAL_STORE`) are not recomputed when an update
-  changes what links to it.
+- HAL links already stored for a record (`QLMT_HAL_STORE`), or cached on disk or in PostgreSQL, are
+  not recomputed when an update changes what links to it, and the cache clearing above does not
+  touch them. The HAL store empties itself when QLever serves a new index, after the next full
+  load.
 
 ## Optional services
 

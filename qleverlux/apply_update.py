@@ -32,10 +32,23 @@ applied after a newer one could put back a record the newer one deleted.
 
 The state file (``<lmdb path>.applied.json`` unless ``--state``) says what this deployment
 holds: ``applied`` (every label with both sides done), ``last`` (the newest of them, or the
-``--baseline`` given after a full load: nothing at or before it is applied) and ``partial``
-({label: ["lmdb"] or ["qlever"]}, an update applied to one side with ``--no-qlever`` or
-``--no-lmdb``). A run applies every update newer than ``last`` that is not done for the sides
-it applies.
+baseline: nothing at or before it is applied), ``partial`` ({label: ["lmdb"] or ["qlever"]},
+an update applied to one side with ``--no-qlever`` or ``--no-lmdb``), and ``baseline`` /
+``baseline_from``, the label of the full build the store and QLever's index were made from and
+where it was learnt. A run applies every update newer than ``last`` that is not done for the
+sides it applies.
+
+The baseline comes from the store itself: the pipeline's ``lux export --format lmdb`` writes
+``baseline`` (the full build's label) into the description in its ``meta`` db. When that is
+newer than the state file's baseline, or the state file has none, the run adopts it before
+anything else: a new full load, so updates recorded as applied after it were applied to the
+store it replaced and are forgotten. ``--baseline LABEL`` by hand (a store without one in its
+meta) does the same, and is refused when older than the store's own.
+
+The store is written ``lock=True`` with the reader table the server sizes
+(`lmdb_store.max_readers`), so the server can serve it all the while. Every state file write
+is a new file (by rename), which is what tells the server's processes to empty their caches
+of QLever's answers (``clients/update_state.py``).
 
 Only the store's ``data`` db is written. Its ``index`` db (records by class, read by dataset
 extraction, never by the middle tier) is left as the full build made it until the next one.
@@ -59,6 +72,9 @@ import zlib
 import lmdb
 import requests
 
+from qleverlux.clients.lmdb_store import max_readers, open_record_store
+from qleverlux.clients.update_state import state_path
+
 #: An update's label: its run's time, with ``-2``, ``-3``... when two runs shared a second.
 LABEL = r"[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]{6}(?:-[0-9]+)?"
 MANIFEST_NAME = re.compile(rf"update_({LABEL})\.json")
@@ -78,6 +94,9 @@ HEADROOM = 4 * 1024 ** 3
 DEFAULT_ZLIB_LEVEL = 9
 TOKEN_ENV = "QLEVER_ACCESS_TOKEN"
 TIMEOUT = 600
+#: Where a baseline was learnt, as the state file and ``--list`` say it.
+FROM_STORE = "store meta"
+FROM_FLAG = "--baseline"
 
 
 class UpdateError(Exception):
@@ -218,12 +237,17 @@ class State:
     def __init__(self, path):
         self.path = path
         self.applied, self.last, self.partial = [], None, {}
+        self.baseline_label = self.baseline_from = None
+        #: a baseline adopted in memory only (``--list``, ``--dry-run``)
+        self.unsaved = False
         if os.path.exists(path):
             with open(path) as fh:
                 data = json.load(fh)
             self.applied = list(data.get("applied") or [])
             self.last = data.get("last")
             self.partial = {k: list(v) for k, v in (data.get("partial") or {}).items()}
+            self.baseline_label = data.get("baseline")
+            self.baseline_from = data.get("baseline_from")
 
     def done_sides(self, label):
         if label in self.applied:
@@ -251,15 +275,35 @@ class State:
             self.partial[label] = sorted(done)
         self.save()
 
-    def baseline(self, label):
+    def baseline(self, label, origin=FROM_FLAG, save=True):
+        """Take the store and QLever as a full load at `label` made them: every update at
+        or before it is in them, and none after (one recorded as applied since was applied
+        to what the load replaced). Returns the labels forgotten."""
+        forgotten = sorted({k for k in [*self.applied, *self.partial] if k > label})
+        self.applied = [k for k in self.applied if k <= label]
+        self.partial = {}
         self.last = label
-        self.partial = {k: v for k, v in self.partial.items() if k > label}
-        self.save()
+        self.baseline_label, self.baseline_from = label, origin
+        if save:
+            self.save()
+        else:
+            self.unsaved = True
+        return forgotten
+
+    def describe_baseline(self):
+        if not self.baseline_label:
+            return "no baseline"
+        note = ", not yet recorded" if self.unsaved else ""
+        return f"baseline {self.baseline_label} from {self.baseline_from or 'unknown'}{note}"
 
     def save(self):
         data = {"applied": self.applied, "last": self.last}
         if self.partial:
             data["partial"] = self.partial
+        if self.baseline_label:
+            data["baseline"] = self.baseline_label
+            data["baseline_from"] = self.baseline_from
+        self.unsaved = False
         tmp = f"{self.path}.tmp"
         with open(tmp, "w") as fh:
             json.dump(data, fh, indent=2)
@@ -324,33 +368,68 @@ def batches(items, size=BATCH):
         yield batch
 
 
-class Store:
-    """The record store opened to write its ``data`` db."""
+def describe(env):
+    """The store's description, its ``meta`` db's ``store`` key; {} when it has none."""
+    with contextlib.suppress(lmdb.Error, ValueError):
+        meta = env.open_db(b"meta", create=False)
+        with env.begin(db=meta) as txn:
+            raw = txn.get(b"store")
+        if raw:
+            about = json.loads(raw)
+            if isinstance(about, dict):
+                return about
+    return {}
 
-    def __init__(self, path, write=True):
+
+def store_baseline(path, readers):
+    """The label of the full build the store at `path` was made from, as its ``meta`` says
+    (``baseline``), or None: no store there, no meta, or not a label."""
+    if not path or not os.path.isfile(os.path.join(path, "data.mdb")):
+        return None
+    env, _locked = open_record_store(path, readers)
+    try:
+        label = describe(env).get("baseline")
+    finally:
+        env.close()
+    if label is None:
+        return None
+    if not isinstance(label, str) or not re.fullmatch(LABEL, label):
+        print(f"{path}: its meta's baseline {label!r} is not an update label; ignored",
+              file=sys.stderr)
+        return None
+    return label
+
+
+class Store:
+    """The record store opened to write its ``data`` db, taking part in LMDB's locking with
+    the reader table the server sizes (`readers`), so the server can read it all the while."""
+
+    def __init__(self, path, write=True, readers=None):
         data_file = os.path.join(path, "data.mdb")
         if not os.path.isfile(data_file):
             raise UpdateError(f"{path} is not an LMDB record store (no data.mdb)")
         size = os.path.getsize(data_file)
+        readers = readers or max_readers(1)
         if write:
-            self.env = lmdb.open(path, max_dbs=3, map_size=max(size + HEADROOM, 2 * size),
-                                 lock=True, create=False)
+            try:
+                self.env = lmdb.open(path, max_dbs=3, map_size=max(size + HEADROOM, 2 * size),
+                                     lock=True, create=False, max_readers=readers)
+            except lmdb.Error as e:
+                raise UpdateError(f"{path} cannot be opened to write: {e}") from e
+            # reader slots a dead process left would keep the pages it was reading from reuse
+            stale = self.env.reader_check()
+            if stale:
+                print(f"{path}: cleared {stale} reader slot(s) left by processes that are gone")
         else:
-            self.env = lmdb.open(path, max_dbs=3, readonly=True, lock=False)
+            self.env, _locked = open_record_store(path, readers)
         try:
             self.data = self.env.open_db(b"data", create=False)
         except lmdb.Error as e:
             self.env.close()
             raise UpdateError(f"{path} has no data db: {e}") from e
-        self.level, self.keys = DEFAULT_ZLIB_LEVEL, None
-        with contextlib.suppress(lmdb.Error):
-            meta = self.env.open_db(b"meta", create=False)
-            with self.env.begin(db=meta) as txn:
-                raw = txn.get(b"store")
-            if raw:
-                about = json.loads(raw)
-                self.level = int(about.get("zlib_level", DEFAULT_ZLIB_LEVEL))
-                self.keys = about.get("keys")
+        about = describe(self.env)
+        self.level = int(about.get("zlib_level", DEFAULT_ZLIB_LEVEL))
+        self.keys = about.get("keys")
         if self.keys not in (None, "uuid"):
             self.env.close()
             raise UpdateError(f"{path} is keyed by {self.keys}, not uuid: not a store of "
@@ -470,7 +549,7 @@ def apply_one(source, label, manifest_name, args, workdir):
         if args.lmdb:
             line = f"{len(records):,} records to put, {len(deletes):,} keys to delete"
             if os.path.isfile(os.path.join(args.lmdb_path, "data.mdb")):
-                store = Store(args.lmdb_path, write=False)
+                store = Store(args.lmdb_path, write=False, readers=args.max_readers)
                 try:
                     present, _ = store.count_present(records)
                     _gone, absent = store.count_present(deletes)
@@ -483,7 +562,7 @@ def apply_one(source, label, manifest_name, args, workdir):
             said.append(f"{len(ops):,} update operations in {len(requests_of(ops, args.max_bytes)):,} requests")
         return "; ".join(said) or "nothing in it"
 
-    store = Store(args.lmdb_path) if args.lmdb and ("records" in paths or "deletes" in paths) else None
+    store = Store(args.lmdb_path, readers=args.max_readers) if args.lmdb and ("records" in paths or "deletes" in paths) else None
     try:
         if store and "records" in paths:
             got = store.upsert(paths["records"])
@@ -521,7 +600,8 @@ def parse_args(argv):
     parser.add_argument("--dry-run", action="store_true", help="fetch and count; change nothing")
     parser.add_argument("--baseline", metavar="LABEL",
                         help="record that the store and QLever hold every update up to LABEL "
-                             "(after a full load) and apply nothing")
+                             "and none after (a full load whose store's meta does not say) "
+                             "and apply nothing")
     parser.add_argument("--no-qlever", dest="qlever", action="store_false", help="leave QLever alone")
     parser.add_argument("--no-lmdb", dest="lmdb", action="store_false", help="leave the record store alone")
     parser.add_argument("--workdir", help="where downloads go (default a temporary directory, removed after)")
@@ -552,7 +632,9 @@ def resolve(args, rest):
     if not args.state:
         if not args.lmdb_path:
             raise UpdateError("no state file: pass --state (or --lmdb, beside which it goes)")
-        args.state = f"{args.lmdb_path}.applied.json"
+        args.state = state_path(args.lmdb_path)
+    # the server's reader table size: the first to open the store sizes it for everyone
+    args.max_readers = max_readers(settings.workers)
     args.token = os.environ.get(TOKEN_ENV, "")
     if args.qlever and not args.token and not (args.dry_run or args.list or args.baseline):
         raise UpdateError(f"{TOKEN_ENV} is not set: QLever needs its access token for an update")
@@ -567,7 +649,8 @@ def sides_of(args):
 
 
 def show_list(source, state, manifests, incomplete, sides):
-    print(f"Updates at {source.describe()}; state {state.path} (last {state.last or 'none'})")
+    print(f"Updates at {source.describe()}; state {state.path} (last {state.last or 'none'}; "
+          f"{state.describe_baseline()})")
     for label in sorted(set(manifests) | set(incomplete)):
         if label in incomplete:
             print(f"  {label}  incomplete (no manifest yet)")
@@ -578,16 +661,52 @@ def show_list(source, state, manifests, incomplete, sides):
         print(f"  {label}  {status}{note}")
 
 
+def adopt_baseline(state, label, origin, save):
+    """Take `label` as the baseline (see `State.baseline`) and say so."""
+    forgotten = state.baseline(label, origin, save=save)
+    what = "would be taken" if not save else "taken"
+    print(f"{state.path}: baseline {label} from {origin}: every update up to it {what} as "
+          f"in the store and QLever")
+    if forgotten:
+        print(f"  {len(forgotten)} update(s) after it that were applied to what the full load "
+              f"replaced {'would be' if not save else 'are'} applied again: "
+              f"{', '.join(forgotten)}")
+
+
+def check_baseline(state, args):
+    """Adopt the store's own baseline when it is newer than the state file's, then a
+    ``--baseline`` given by hand, refused when older than the store's."""
+    save = not (args.list or args.dry_run)
+    meta = store_baseline(args.lmdb_path, args.max_readers)
+    if meta and (state.baseline_label is None or meta > state.baseline_label):
+        adopt_baseline(state, meta, FROM_STORE, save)
+    if args.baseline:
+        if meta and args.baseline < meta:
+            raise UpdateError(f"--baseline {args.baseline} is older than the store's own, {meta} "
+                              f"(its meta): the store holds every update up to {meta}")
+        if args.baseline == state.baseline_label:
+            print(f"{state.path}: {args.baseline} is already the baseline "
+                  f"(from {state.baseline_from})")
+        else:
+            adopt_baseline(state, args.baseline, FROM_FLAG, save=True)
+
+
 def run(args):
     sides = sides_of(args)
     source = open_source(args)
-    if not args.list and not args.dry_run:
+    writing = args.baseline or not (args.list or args.dry_run)
+    if writing:
         os.makedirs(os.path.dirname(os.path.abspath(args.state)), exist_ok=True)
+    with contextlib.ExitStack() as stack:
+        if writing:
+            stack.enter_context(locked(args.state))
+        return run_locked(args, sides, source)
+
+
+def run_locked(args, sides, source):
     state = State(args.state)
+    check_baseline(state, args)
     if args.baseline:
-        with locked(args.state):
-            state.baseline(args.baseline)
-        print(f"{args.state}: everything up to {args.baseline} taken as applied")
         return 0
     manifests, incomplete = list_updates(source)
     if args.list:
@@ -622,24 +741,21 @@ def run(args):
     os.makedirs(workdir, exist_ok=True)
     applied = []
     try:
-        with contextlib.ExitStack() as stack:
+        for label in pending:
+            todo = [s for s in sides if s not in state.done_sides(label)]
+            step = argparse.Namespace(**{**vars(args), "lmdb": "lmdb" in todo,
+                                         "qlever": "qlever" in todo})
+            try:
+                said = apply_one(source, label, manifests[label], step, workdir)
+            except UpdateError as e:
+                print(f"{label}: FAILED: {e}", file=sys.stderr)
+                print(f"{len(applied)} of {len(pending)} update(s) applied; "
+                      f"{label} and any after it are not", file=sys.stderr)
+                return 1
             if not args.dry_run:
-                stack.enter_context(locked(args.state))
-            for label in pending:
-                todo = [s for s in sides if s not in state.done_sides(label)]
-                step = argparse.Namespace(**{**vars(args), "lmdb": "lmdb" in todo,
-                                             "qlever": "qlever" in todo})
-                try:
-                    said = apply_one(source, label, manifests[label], step, workdir)
-                except UpdateError as e:
-                    print(f"{label}: FAILED: {e}", file=sys.stderr)
-                    print(f"{len(applied)} of {len(pending)} update(s) applied; "
-                          f"{label} and any after it are not", file=sys.stderr)
-                    return 1
-                if not args.dry_run:
-                    state.record(label, todo)
-                applied.append(label)
-                print(f"{label}: {said}")
+                state.record(label, todo)
+            applied.append(label)
+            print(f"{label}: {said}")
     finally:
         if not args.workdir:
             shutil.rmtree(workdir, ignore_errors=True)

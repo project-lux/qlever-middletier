@@ -43,6 +43,12 @@ CACHE_MAX_SIZE     = 45G
 CACHE_MAX_NUM_ENTRIES = 10000
 NUM_THREADS        = 20
 TIMEOUT            = 60s
+# SPARQL updates (apply_update.py) are written to disk and read back when the server starts
+# (`qlever start` adds --persist-updates; any value here turns it on, so remove the line rather
+# than write false). Without it a restart forgets every update the state file says was applied.
+# A new index from a full load must not start with the old index's updates: delete
+# lux.update-triples (where they are kept) before `qlever start` on it.
+PERSIST_UPDATES    = true
 PRELOAD_MATERIALIZED_VIEWS = itemWords workWords setWords agentWords placeWords conceptWords eventWords
 
 [runtime]

@@ -25,15 +25,19 @@ def key(n):
     return uuid.UUID(int=n).bytes
 
 
-def make_store(path, records):
-    """A store as the pipeline's distribution.py builds one: data, index, meta."""
+def make_store(path, records, baseline=None):
+    """A store as the pipeline's distribution.py builds one: data, index, meta (with the
+    label of the full build it came from, `baseline`, when given)."""
+    about = {"format": 1, "keys": "uuid", "zlib_level": 1}
+    if baseline:
+        about["baseline"] = baseline
     env = lmdb.open(str(path), max_dbs=3, map_size=64 * 1024 ** 2)
     data, index, meta = (env.open_db(name) for name in (b"data", b"index", b"meta"))
     with env.begin(write=True) as txn:
         for n, record in records.items():
             txn.put(key(n), zlib.compress(json.dumps(record).encode(), 1), db=data)
         txn.put(b"Person", b"".join(key(n) for n in sorted(records)), db=index)
-        txn.put(b"store", json.dumps({"format": 1, "keys": "uuid", "zlib_level": 1}).encode(), db=meta)
+        txn.put(b"store", json.dumps(about).encode(), db=meta)
     env.close()
 
 
@@ -334,3 +338,260 @@ def test_from_s3(env, monkeypatch):
     assert sorted(os.listdir(work)) == sorted(  # what was fetched: never refs
         f"update_{label}{suffix}" for label in ("2026-12-20-120000", "2026-12-21-090000")
         for suffix in ("_records.jsonl.gz", "_deletes.txt", ".ru"))
+
+
+# -- the baseline from the store's meta ---------------------------------------------------
+
+
+def reload_store(store, baseline):
+    """The store replaced by a full load's, made at `baseline`."""
+    import shutil
+
+    shutil.rmtree(store)
+    make_store(store, {1: {"id": uri(1), "v": "one"}, 2: {"id": uri(2), "v": "two"},
+                       3: {"id": uri(3), "v": "three"}}, baseline=baseline)
+
+
+def test_the_first_run_after_a_full_load_takes_the_baseline_from_the_store(env, capsys):
+    tmp, updates, store, state, qlever = env
+    two_updates(updates, state)
+    state.unlink()
+    reload_store(store, "2026-12-20-235959")
+
+    # --list says what it would take, and changes nothing
+    assert run(store, updates, "--list") == 0
+    out = capsys.readouterr().out
+    assert "baseline 2026-12-20-235959 from store meta, not yet recorded" in out
+    assert "2026-12-01-000000  skipped" in out and "2026-12-20-120000  skipped" in out
+    assert "2026-12-21-090000  pending" in out
+    assert not state.exists()
+
+    assert run(store, updates) == 0             # no flags
+    assert "baseline 2026-12-20-235959 from store meta" in capsys.readouterr().out
+    assert [op.split("\n")[-1] for op in qlever.operations()] == ["DELETE WHERE { <x2> ?p ?o }"]
+    held = read_store(store)
+    assert key(9) not in held and key(1) in held and key(2) in held   # older updates not applied
+    assert key(3) not in held                                          # the newer one is
+    saved = json.loads(state.read_text())
+    assert saved["baseline"] == "2026-12-20-235959" and saved["baseline_from"] == "store meta"
+    assert saved["last"] == "2026-12-21-090000"
+
+    assert run(store, updates, "--list") == 0
+    assert "(last 2026-12-21-090000; baseline 2026-12-20-235959 from store meta)" in capsys.readouterr().out
+
+
+def test_a_newer_full_load_forgets_what_was_applied_to_the_store_it_replaced(env, capsys):
+    tmp, updates, store, state, qlever = env
+    two_updates(updates, state)
+    reload_store(store, "2026-11-30-000000")
+    assert run(store, updates) == 0
+    assert json.loads(state.read_text())["last"] == "2026-12-21-090000"
+
+    # a full load made at 2026-12-20-235959: what came before it is in the new store, the
+    # update after it was applied only to the old one, so it is applied again
+    reload_store(store, "2026-12-20-235959")
+    qlever.bodies.clear()
+    assert run(store, updates) == 0
+    out = capsys.readouterr().out
+    assert "1 update(s) after it that were applied to what the full load replaced are applied again: 2026-12-21-090000" in out
+    assert [op.split("\n")[-1] for op in qlever.operations()] == ["DELETE WHERE { <x2> ?p ?o }"]
+    assert key(3) not in read_store(store)
+    saved = json.loads(state.read_text())
+    assert saved["baseline"] == "2026-12-20-235959" and saved["last"] == "2026-12-21-090000"
+
+
+def test_a_state_newer_than_the_meta_is_kept(env, capsys):
+    tmp, updates, store, state, qlever = env
+    two_updates(updates, state)
+    reload_store(store, "2026-11-30-000000")
+    state.write_text(json.dumps({"applied": [], "last": "2026-12-20-235959",
+                                 "baseline": "2026-12-20-235959", "baseline_from": "--baseline"}))
+
+    assert run(store, updates) == 0
+
+    assert "from store meta" not in capsys.readouterr().out
+    saved = json.loads(state.read_text())
+    assert saved["baseline"] == "2026-12-20-235959" and saved["baseline_from"] == "--baseline"
+    assert saved["applied"] == ["2026-12-21-090000"]
+    assert [op.split("\n")[-1] for op in qlever.operations()] == ["DELETE WHERE { <x2> ?p ?o }"]
+
+
+def test_baseline_by_hand_wins_when_newer_and_is_refused_when_older(env, capsys):
+    tmp, updates, store, state, qlever = env
+    two_updates(updates, state)
+    state.unlink()
+    reload_store(store, "2026-12-10-000000")
+
+    assert run(store, updates, "--baseline", "2026-12-05-000000") == 1
+    assert "older than the store's own, 2026-12-10-000000" in capsys.readouterr().err
+
+    assert run(store, updates, "--baseline", "2026-12-20-235959") == 0
+    assert qlever.bodies == []                   # --baseline applies nothing
+    saved = json.loads(state.read_text())
+    assert saved["baseline"] == "2026-12-20-235959" and saved["baseline_from"] == "--baseline"
+    assert run(store, updates, "--list") == 0
+    out = capsys.readouterr().out
+    assert "baseline 2026-12-20-235959 from --baseline" in out
+    assert "2026-12-20-120000  skipped" in out and "2026-12-21-090000  pending" in out
+
+
+def test_a_meta_baseline_that_is_not_a_label_is_ignored(env, capsys):
+    tmp, updates, store, state, qlever = env
+    two_updates(updates, state)
+    reload_store(store, "yesterday")
+    assert run(store, updates) == 0
+    assert "baseline 'yesterday' is not an update label" in capsys.readouterr().err
+    assert "baseline" not in json.loads(state.read_text())
+
+
+# -- serving while it is patched -----------------------------------------------------------
+
+
+def test_the_cache_watcher_sees_the_state_file_change_at_most_once_a_second(tmp_path):
+    from qleverlux.clients.update_state import StateWatcher, state_path
+
+    assert state_path(str(tmp_path / "records.lmdb") + "/") == str(tmp_path / "records.lmdb.applied.json")
+    path = tmp_path / "records.lmdb.applied.json"
+    now = [100.0]
+    watcher = StateWatcher(str(path), interval=1.0, clock=lambda: now[0])
+    now[0] += 5
+    assert not watcher.changed()                 # not there, and still not
+
+    path.write_text("{}")
+    now[0] += 0.5
+    assert not watcher.changed()                 # looked less than a second ago
+    now[0] += 0.6
+    assert watcher.changed()                     # appeared
+    now[0] += 2
+    assert not watcher.changed()                 # once for each change
+
+    tmp = tmp_path / "next"                      # apply_update writes it by rename
+    tmp.write_text("{}")
+    os.replace(tmp, path)
+    now[0] += 2
+    assert watcher.changed()
+    path.unlink()
+    now[0] += 2
+    assert watcher.changed()                     # gone is a change too
+
+
+def test_the_qlever_client_clears_its_cache_when_an_update_is_applied(tmp_path, monkeypatch, capsys):
+    import asyncio
+    from types import SimpleNamespace
+
+    from qleverlux.clients import update_state
+    from qleverlux.clients.qlever import QLeverClient
+    from qleverlux.settings import load_settings
+
+    monkeypatch.chdir(tmp_path)
+    for var in [v for v in os.environ if v.startswith("QLMT_")]:
+        monkeypatch.delenv(var)
+    now = [0.0]
+    monkeypatch.setattr(update_state.time, "monotonic", lambda: now[0])
+
+    class Http:
+        def __init__(self):
+            self.sent = []
+
+        async def post(self, endpoint, data, headers):
+            self.sent.append(data["query"])
+            return SimpleNamespace(status_code=200, text='{"head":{"vars":[]},"results":{"bindings":[]}}')
+
+    base = load_settings([])
+    assert QLeverClient(base)._updates is None   # no record store: nothing watched
+
+    settings = base.model_copy(update={"lmdb_path": str(tmp_path / "records.lmdb"),
+                                       "use_lmdb_data_cache": True})
+    state = tmp_path / "records.lmdb.applied.json"
+
+    async def go():
+        qlever = QLeverClient(settings)
+        qlever.client = http = Http()
+        await qlever.query("SELECT 1 {}")
+        now[0] += 5
+        await qlever.query("SELECT 1 {}")
+        assert len(http.sent) == 1               # cached
+        state.write_text('{"applied": ["2026-12-21-090000"]}')
+        await qlever.query("SELECT 1 {}")
+        assert len(http.sent) == 1               # not looked at again within the second
+        now[0] += 1
+        await qlever.query("SELECT 1 {}")
+        assert len(http.sent) == 2               # the update emptied the cache
+        await qlever.query("SELECT 1 {}")
+        assert len(http.sent) == 2
+
+    asyncio.run(go())
+    assert "QLever answers cache cleared" in capsys.readouterr().out
+
+
+def lmdb_cache(path, workers=4):
+    from types import SimpleNamespace
+
+    from qleverlux.clients.lmdb_store import LmdbCache
+
+    return LmdbCache(SimpleNamespace(lmdb_path=str(path), use_lmdb_data_cache=True, workers=workers,
+                                     worker_processes=1, lmdb_key_format="uuid", lmdb_json_path=""))
+
+
+def test_the_server_opens_the_store_taking_part_in_its_locking(env):
+    from qleverlux.clients.lmdb_store import max_readers
+
+    tmp, updates, store, state, qlever = env
+    assert max_readers(4) == 126 and max_readers(32) == 256
+    cache = lmdb_cache(store, workers=32)
+    cache.connect()
+    try:
+        assert cache.locked is True
+        assert cache.env.flags()["lock"] is True
+        assert cache.env.max_readers() == 256
+        assert (store / "lock.mdb").exists()
+        assert json.loads(cache.get_bytes(str(uuid.UUID(int=1)))) == {"id": uri(1), "v": "one"}
+    finally:
+        cache.close()
+
+
+@pytest.mark.skipif(os.name != "posix" or os.geteuid() == 0, reason="needs file permissions to apply")
+def test_a_store_that_cannot_be_locked_is_served_without_locking(env, capsys):
+    tmp, updates, store, state, qlever = env
+    (store / "lock.mdb").unlink(missing_ok=True)
+    os.chmod(store, 0o555)                       # a read-only directory and no lock.mdb
+    cache = lmdb_cache(store)
+    try:
+        cache.connect()
+        assert cache.locked is False
+        assert json.loads(cache.get_bytes(str(uuid.UUID(int=2)))) == {"id": uri(2), "v": "two"}
+    finally:
+        cache.close()
+        os.chmod(store, 0o755)
+    out = capsys.readouterr().out
+    assert "cannot be opened with locking" in out and "lock.mdb writable" in out
+
+
+def test_a_reader_follows_a_writer_that_grows_the_store(env):
+    """The writer in another process, as apply_update is: the server's mapping is the store as it
+    was when opened, and LMDB says MAP_RESIZED once a write grows it past that."""
+    import subprocess
+    import sys
+
+    tmp, updates, store, state, qlever = env
+    cache = lmdb_cache(store)
+    cache.connect()
+    try:
+        before = cache.env.info()["map_size"]
+        grow = (
+            "import os, sys, uuid, zlib\n"
+            "from qleverlux.apply_update import Store\n"
+            "from qleverlux.clients.lmdb_store import max_readers\n"
+            "s = Store(sys.argv[1], readers=max_readers(4))\n"
+            "with s.env.begin(write=True, db=s.data) as txn:\n"
+            "    for n in range(100, 100 + 6000):\n"
+            "        txn.put(uuid.UUID(int=n).bytes, zlib.compress(os.urandom(3000)))\n"
+            "s.close()\n")
+        subprocess.run([sys.executable, "-c", grow, str(store)], check=True,
+                       cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        assert os.path.getsize(store / "data.mdb") > before          # grown past the mapping
+        assert json.loads(cache.get_bytes(str(uuid.UUID(int=3)))) == {"id": uri(3), "v": "three"}
+        assert cache.get_bytes(str(uuid.UUID(int=6099))) is not None
+        assert cache.env.info()["map_size"] > before
+    finally:
+        cache.close()
