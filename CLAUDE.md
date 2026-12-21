@@ -23,6 +23,7 @@ python serve.py                         # production: granian, QLMT_WORKERS proc
                                         #   (files/<cert_name>.pem + -key.pem; plain HTTP if QLMT_MTPROTO=http)
 python files/tester.py [scope]          # REPL: type a query string or JSON, prints the generated SPARQL
 python preload.py [--top 5000]          # after each data load: hubs' HAL links into QLMT_HAL_STORE
+python apply_update.py --updates s3://bucket/prefix/   # the pipeline's incremental updates: records into LMDB, .ru to QLever
 python -m pytest tests/ -q              # SPARQL builder conformance tests (W3C + SPARQL 1.1 suites)
 ```
 
@@ -57,6 +58,12 @@ the default `QLMT_MTHOST`, and on macOS `localhost` resolves to `::1` first, so 
 `127.0.0.1`. Connection pools are
 opened by the app's lifespan handler, so nothing has to remember to do it. `preload.py` is the same kind of
 shim over `qleverlux/preload.py` (`python -m qleverlux.preload`).
+`apply_update.py` is one over `qleverlux/apply_update.py`: it takes the pipeline's `lux update` patch files
+from S3 (`--updates`, boto3 imported only there) or a directory (`--from`) and, oldest update first, puts the
+records into the LMDB `data` db, sends the `.ru` to QLever (`Authorization: Bearer $QLEVER_ACCESS_TOKEN`), then
+deletes the deleted keys, recording each update in `<lmdb path>.applied.json` once all three are done
+(`--baseline LABEL` after a full load). It is the one writer of the record store, which the server opens
+`readonly=True, lock=False`; README's "Apply incremental updates" says what that means for a live server.
 
 The tests cover `qleverlux/sparql/` (the query object model), the escaping helpers, the import boundary and the
 vector code; the request path and translator have none, so treat the compiled output as the contract when changing it — see "Verifying a change" below. `files/tester.py` is the fastest

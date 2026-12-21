@@ -25,6 +25,9 @@ multidict>=6.9.1           # PYSEC-2026-4244: unbounded memory (aiohttp)
 pyasn1>=0.6.5              # PYSEC-2026-3455/3456/3457, CVE-2026-119194..119197 (google-auth)
 # granian>=2.8 above is past 2.7.4: PYSEC-2026-2502/2503, a crafted header panics a worker (DoS)
 
+# Optional: boto3, for `apply_update.py --updates s3://...` (incremental updates from S3).
+# boto3
+
 # Optional: hypercorn, for `python -m qleverlux.server --hypercorn[-workers]`, the server before granian.
 # hypercorn
 
