@@ -60,22 +60,28 @@ opened by the app's lifespan handler, so nothing has to remember to do it. `prel
 shim over `qleverlux/preload.py` (`python -m qleverlux.preload`).
 `apply_update.py` is one over `qleverlux/apply_update.py`: it takes the pipeline's `lux update` patch files
 from S3 (`--updates`, boto3 imported only there) or a directory (`--from`) and, oldest update first, puts the
-records into the LMDB `data` db, sends the `.ru` to QLever (the `access-token` parameter from `QLEVER_ACCESS_TOKEN`), then
-deletes the deleted keys, recording each update in `<lmdb path>.applied.json` once all three are done.
-The baseline (the full build the store and index came from; nothing at or before it is applied) is the
-store's own, `baseline` in its `meta` description, which the pipeline's `lux export --format lmdb` writes:
-a run adopts it when it is newer than the state file's (`baseline` / `baseline_from`), forgetting updates
-recorded after it (they went to the store the load replaced); `--baseline LABEL` by hand for a store
-without one, refused when older than the store's. It is the one writer of the record store and patches
-it while the server serves: both open it `lock=True` with the same reader table size
-(`lmdb_store.max_readers(QLMT_WORKERS)`, LMDB sizes it on first open), the writer clears dead readers'
-slots (`reader_check`), and a server process whose mapping a write outgrew remaps (`MapResizedError` ->
-`set_mapsize(0)`, `LmdbCache.get_bytes`). A store the server cannot lock (no writable `lock.mdb`) is
-read `lock=False` with a warning (`open_record_store`). Each state file write is a new file by rename,
-which empties every process's QLever answers cache (`clients/update_state.py` `StateWatcher`, one
-`os.stat` a second at most, in `QLeverClient._query`; nothing is watched without an LMDB store). QLever
-must run with `--persist-updates` (`PERSIST_UPDATES = true` in both Qleverfiles' `[server]`); a new
-index must start without the old one's `lux.update-triples`.
+records into the record store's **overlay**, sends the `.ru` to QLever (the `access-token` parameter from
+`QLEVER_ACCESS_TOKEN`), then writes the deleted keys' tombstones, recording the label once all three are done.
+The main LMDB store is never written (read `lock=False` by both). The overlay (`clients/overlay.py`) is
+`<lmdb path>.updates.lmdb`, an LMDB directory: `data` keyed as the store (UUID bytes), values zlib JSON or
+`TOMBSTONE` (`b"\x00"`; zlib streams start 0x78); `meta` `store` -> `{format, role: "overlay", keys, baseline,
+baseline_from, applied, partial, updated, records, tombstones, zlib_level}`, which is the state, written last in
+every write transaction (`Overlay.transaction`), so records and state never disagree. `apply_update.Deployment`
+finds the store and overlay; a run holds an `flock` on `<overlay>.lock` (beside it: the overlay itself is
+removed when stale). The baseline is the store's own, `baseline` in its `meta` description (the pipeline's
+`lux export --format lmdb` writes it); an overlay older than the store's (`overlay.is_stale`, None oldest) is
+removed, its labels logged, and a new one started at the store's baseline, so every update after it is
+replayed from the source. `--baseline LABEL` by hand starts a new overlay at it (refused when older than the
+store's). Deleting the overlay and running again is the failsafe for a bad patch. The overlay is made when
+the first update is written to it, written `lock=True` with a 64 GiB (virtual) map, `MAP_SIZE`. The server
+(`LmdbCache`) opens it `readonly=True, lock=True` if there and not stale against the store's baseline, and
+`get_bytes` reads it first: tombstone -> None, value -> it, miss -> the main store. An `OverlayWatcher` on
+`<overlay>/data.mdb` (mtime, inode, size; one `os.stat` a second at most) makes `LmdbCache` reopen the
+overlay (it appears, is written, is dropped and made again) and `QLeverClient._query` empty its answers
+cache; a read whose mapping a write outgrew remaps (`MapResizedError` -> `set_mapsize(0)`). Only a `uuid`
+store has an overlay; one with none reads exactly as before. QLever must run with `--persist-updates`
+(`PERSIST_UPDATES = true` in both Qleverfiles' `[server]`); a new index must start without the old one's
+`lux.update-triples`.
 
 The tests cover `qleverlux/sparql/` (the query object model), the escaping helpers, the import boundary and the
 vector code; the request path and translator have none, so treat the compiled output as the contract when changing it — see "Verifying a change" below. `files/tester.py` is the fastest
@@ -111,7 +117,7 @@ qleverlux/
   server.py          serve (granian) / serve_dev (uvicorn) / serve_https, run_workers (hypercorn)
   api/               one module per group of routes; parameters in, service call out
   services/          what each endpoint does: search, facets, related, records, hal, stats, ai_translate, cms
-  clients/           qlever, postgres, lmdb_store, record_cache, update_state, ai/ (one module per AI backend)
+  clients/           qlever, postgres, lmdb_store, record_cache, overlay, ai/ (one module per AI backend)
   query/             predicates (vocabulary as data), text, translator, related, catalogue
   sparql/            builder + terms: the SPARQL object model
   presentation/      uris (the only place that knows mt_uri ↔ data_uri), envelopes
@@ -577,7 +583,9 @@ Placeholders used across the templates: `URI-HERE`, `V_TARGET_URI`, `V_FROM_URI`
   the record's type, because one Q-id is cached once per type (Q90 is a place and a concept). The type comes
   from the class in the URL, and the character from the store's own `types` table. The same format decides
   what the record route accepts as an identifier (`normalise_identifier`): a non-UUID on a `uuid` instance is
-  a 422.
+  a 422. The LMDB store is read only, `lock=False`, and never written after the full load: incremental updates
+  go into the overlay beside it, `<lmdb path>.updates.lmdb`, which `LmdbCache.get_bytes` reads first (see
+  `apply_update` above).
   A full record is served without parsing it where it can be: the store is LMDB alone
   (`RecordCache.serves_bytes`: no PostgreSQL table, no `QLMT_LMDB_JSON_PATH`) and the data URI has the class
   in it. `_links` is written into the stored text before its closing brace and the URIs are swapped in the
@@ -637,8 +645,8 @@ Placeholders used across the templates: `URI-HERE`, `V_TARGET_URI`, `V_FROM_URI`
   read as a failed probe, so those records' links were never cached (12 of 50 agents sampled).
 - SPARQL responses: in-process `alru_cache` on `QLeverClient`, `QLMT_QLEVER_CACHE_SIZE` entries per process.
   Workers do not share it; what they share is QLever's own result cache behind it and, in production, the
-  Varnish cache in front. It is cleared when `apply_update` records an update (the state file beside the
-  LMDB store changes; `clients/update_state.py`). HAL links stored or cached are not.
+  Varnish cache in front. It is cleared when `apply_update` writes the record store's overlay (its
+  `data.mdb` changes; `clients/overlay.py`). HAL links stored or cached are not.
 
 ### URI rewriting
 

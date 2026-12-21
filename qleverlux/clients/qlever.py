@@ -12,9 +12,9 @@ Two behaviours worth knowing about:
   out in Python. Failures (timeouts, QLever errors, shed requests) are never
   cached: one slow first attempt must not fail that query until it is evicted.
   The cache is emptied when ``apply_update`` patches the deployment: with an LMDB
-  record store, the client watches its state file (``clients/update_state.py``,
-  at most one ``os.stat`` a second) and clears the cache when the file changes,
-  so a process does not serve answers from before an update.
+  record store, the client watches the overlay ``apply_update`` writes beside it
+  (``clients/overlay.py``, at most one ``os.stat`` a second) and clears the cache
+  when it changes, so a process does not serve answers from before an update.
 * A query that has to go to QLever waits for one of ``max_qlever_connections``;
   cached results never wait. Waiters are served by priority (search before
   records and related lists before facets, ``HIGH``/``NORMAL``/``LOW``), in
@@ -43,7 +43,7 @@ import aiohttp
 import httpx
 from async_lru import alru_cache
 
-from qleverlux.clients.update_state import watcher_for
+from qleverlux.clients.overlay import watcher_for
 
 
 #: Result formats a caller can ask for. JSON (``application/sparql-results+json``) is the default:
@@ -292,7 +292,7 @@ class QLeverClient:
         # fixed at 500 entries when the class was defined.
         fetch = self._query_httpx if self.use_httpx else self._query_aiohttp
         self._fetch = alru_cache(maxsize=settings.qlever_cache_size)(fetch)
-        #: apply_update's state file, whose change means QLever's answers have changed
+        #: the record store's overlay, whose change means apply_update has patched QLever too
         self._updates = watcher_for(settings)
 
     def connect(self):
@@ -359,7 +359,7 @@ class QLeverClient:
         """Empty the cache when ``apply_update`` has applied an update since it was filled."""
         if self._updates is not None and self._updates.changed():
             self._fetch.cache_clear()
-            print(f"QLever answers cache cleared: {self._updates.path} changed (an update was applied)")
+            print(f"QLever answers cache cleared: {self._updates.path} changed (an update is being applied)")
 
     async def _query(self, q, sheddable, fmt, priority):
         self._forget_if_updated()

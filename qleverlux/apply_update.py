@@ -1,20 +1,20 @@
-"""Apply the data pipeline's incremental updates to this deployment: records into the LMDB
-record store, SPARQL Update to QLever.
+"""Apply the data pipeline's incremental updates to this deployment: records into the overlay
+beside the LMDB record store, SPARQL Update to QLever.
 
     python -m qleverlux.apply_update --updates s3://bucket/prefix/ [--profile NAME]
     python -m qleverlux.apply_update --from DIR
-    ... [--list] [--dry-run] [--label L] [--no-qlever | --no-lmdb] [--state FILE] [--workdir DIR]
+    ... [--list] [--dry-run] [--label L] [--baseline L] [--no-qlever | --no-lmdb] [--workdir DIR]
 
 The pipeline's ``lux update`` writes one set of files an update, named for its label (the
 run's time, ``YYYY-MM-DD-HHMMSS``, so labels sort in time order), and uploads them to one S3
 prefix with the manifest last, so an update whose manifest is there is complete:
 
 ``update_<label>_records.jsonl.gz``
-    the records the update built, one JSON record a line: each line goes into the store's
+    the records the update built, one JSON record a line: each line goes into the overlay's
     ``data`` db as it is, zlib-compressed, keyed by the 16 bytes of the UUID that ends its
     ``id``.
 ``update_<label>_deletes.txt``
-    the URIs of the records it deleted, one a line: their keys are removed from ``data``.
+    the URIs of the records it deleted, one a line: each key gets a tombstone in the overlay.
 ``update_<label>.ru``
     SPARQL Update for QLever: operations, each with its own PREFIX lines, separated by
     `` ;\\n``. Sent in order, several to a request up to `MAX_REQUEST_BYTES`.
@@ -23,34 +23,34 @@ prefix with the manifest last, so an update whose manifest is there is complete:
     ``deletes``, ``discovery`` (the ``.ru``), and ``refs`` / ``marklogic``, which are the
     pipeline's own and the MarkLogic load's and are not read here.
 
-Each update is applied in three steps, in this order: the records into LMDB, the ``.ru`` to
-QLever, the deletes from LMDB. So a search never finds a record whose JSON is not there yet,
-and a deleted record leaves search before its JSON goes. Every step can be run again: a run
-that stops part way through an update starts that update again from its first step. Updates
-are applied oldest first and a run stops at the first that fails, since an older update
-applied after a newer one could put back a record the newer one deleted.
+The record store the full load made is never written: it is read only, as the server reads it.
+Updates go into its overlay, ``<lmdb path>.updates.lmdb`` (``clients/overlay.py``), which the
+server reads first: a record put there wins over the store's, a tombstone hides it, a miss
+falls through to the store. The overlay's description is the state: its ``baseline``, the
+updates ``applied`` (both sides done) and ``partial`` ({label: side}, applied to one side with
+``--no-qlever`` or ``--no-lmdb``), and its counts, written in the same transactions as the
+records, so state and records never disagree. A run applies every update newer than the
+newest applied (or the baseline) that is not done for the sides it applies.
 
-The state file (``<lmdb path>.applied.json`` unless ``--state``) says what this deployment
-holds: ``applied`` (every label with both sides done), ``last`` (the newest of them, or the
-baseline: nothing at or before it is applied), ``partial`` ({label: ["lmdb"] or ["qlever"]},
-an update applied to one side with ``--no-qlever`` or ``--no-lmdb``), and ``baseline`` /
-``baseline_from``, the label of the full build the store and QLever's index were made from and
-where it was learnt. A run applies every update newer than ``last`` that is not done for the
-sides it applies.
+Each update is applied in three steps, in this order: its records into the overlay, the
+``.ru`` to QLever, its tombstones into the overlay; then its label is recorded. So a search
+never finds a record whose JSON is not there yet, and a deleted record leaves search before
+its JSON goes. Every step can be run again: a run that stops part way through an update
+starts that update again from its first step. Updates are applied oldest first and a run stops
+at the first that fails, since an older update applied after a newer one could put back a
+record the newer one deleted.
 
 The baseline comes from the store itself: the pipeline's ``lux export --format lmdb`` writes
-``baseline`` (the full build's label) into the description in its ``meta`` db. When that is
-newer than the state file's baseline, or the state file has none, the run adopts it before
-anything else: a new full load, so updates recorded as applied after it were applied to the
-store it replaced and are forgotten. ``--baseline LABEL`` by hand (a store without one in its
-meta) does the same, and is refused when older than the store's own.
+``baseline`` (the full build's label) into the description in its ``meta`` db, and a new
+overlay takes it. When the store's baseline is newer than the overlay's, a new full load
+replaced the store the overlay was made over: the overlay is stale, so the run removes it,
+says which updates it held, and starts a new one, applying every update after the new
+baseline. ``--baseline LABEL`` by hand (a store without one in its meta) does the same, and is
+refused when older than the store's own. Deleting the overlay and running again replays every
+update since the baseline: the way to undo a bad patch.
 
-The store is written ``lock=True`` with the reader table the server sizes
-(`lmdb_store.max_readers`), so the server can serve it all the while. Every state file write
-is a new file (by rename), which is what tells the server's processes to empty their caches
-of QLever's answers (``clients/update_state.py``).
-
-Only the store's ``data`` db is written. Its ``index`` db (records by class, read by dataset
+One run at a time: ``<overlay>.lock``, an ``flock`` held for the whole run (``--list`` and
+``--dry-run`` take none). The store's ``index`` db (records by class, read by dataset
 extraction, never by the middle tier) is left as the full build made it until the next one.
 """
 
@@ -58,6 +58,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import datetime
 import fcntl
 import gzip
 import json
@@ -72,11 +73,15 @@ import zlib
 import lmdb
 import requests
 
-from qleverlux.clients.lmdb_store import max_readers, open_record_store
-from qleverlux.clients.update_state import state_path
+from qleverlux.clients.overlay import (
+    LABEL,
+    TOMBSTONE,
+    is_stale,
+    label_or_none,
+    overlay_path,
+    read_description,
+)
 
-#: An update's label: its run's time, with ``-2``, ``-3``... when two runs shared a second.
-LABEL = r"[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]{6}(?:-[0-9]+)?"
 MANIFEST_NAME = re.compile(rf"update_({LABEL})\.json")
 #: Any file of an update, to see updates whose manifest has not arrived.
 UPDATE_FILE = re.compile(rf"update_({LABEL})[._]")
@@ -89,12 +94,16 @@ SIDES = ("lmdb", "qlever")
 SEPARATOR = " ;\n"
 MAX_REQUEST_BYTES = 8 * 1024 ** 2
 BATCH = 10_000
-HEADROOM = 4 * 1024 ** 3
+#: The overlay's map: virtual address space, not disk (the file grows as it is written).
+MAP_SIZE = 64 * 1024 ** 3
+OVERLAY_DBS = 2
+FORMAT = 1
+ROLE = "overlay"
 #: When the store's ``meta`` does not say the level its records were compressed at.
 DEFAULT_ZLIB_LEVEL = 9
 TOKEN_ENV = "QLEVER_ACCESS_TOKEN"
 TIMEOUT = 600
-#: Where a baseline was learnt, as the state file and ``--list`` say it.
+#: Where a baseline was learnt, as the overlay's description and ``--list`` say it.
 FROM_STORE = "store meta"
 FROM_FLAG = "--baseline"
 
@@ -228,101 +237,7 @@ def fetch_parts(source, manifest, label, workdir, parts):
     return out
 
 
-# -- the state file -------------------------------------------------------------------------
-
-
-class State:
-    """What this deployment holds (see the module's docstring), written by rename."""
-
-    def __init__(self, path):
-        self.path = path
-        self.applied, self.last, self.partial = [], None, {}
-        self.baseline_label = self.baseline_from = None
-        #: a baseline adopted in memory only (``--list``, ``--dry-run``)
-        self.unsaved = False
-        if os.path.exists(path):
-            with open(path) as fh:
-                data = json.load(fh)
-            self.applied = list(data.get("applied") or [])
-            self.last = data.get("last")
-            self.partial = {k: list(v) for k, v in (data.get("partial") or {}).items()}
-            self.baseline_label = data.get("baseline")
-            self.baseline_from = data.get("baseline_from")
-
-    def done_sides(self, label):
-        if label in self.applied:
-            return set(SIDES)
-        return set(self.partial.get(label, ()))
-
-    def status(self, label, sides):
-        """``applied``, ``skipped`` (at or before ``last``, never applied: in the full load
-        the store was made from) or ``pending`` for the `sides` asked for."""
-        if set(sides) <= self.done_sides(label):
-            return "applied"
-        if self.last is not None and label <= self.last and label not in self.partial:
-            return "skipped"
-        return "pending"
-
-    def record(self, label, sides):
-        done = self.done_sides(label) | set(sides)
-        if done >= set(SIDES):
-            self.partial.pop(label, None)
-            if label not in self.applied:
-                self.applied.append(label)
-                self.applied.sort()
-            self.last = max(self.last or label, label)
-        else:
-            self.partial[label] = sorted(done)
-        self.save()
-
-    def baseline(self, label, origin=FROM_FLAG, save=True):
-        """Take the store and QLever as a full load at `label` made them: every update at
-        or before it is in them, and none after (one recorded as applied since was applied
-        to what the load replaced). Returns the labels forgotten."""
-        forgotten = sorted({k for k in [*self.applied, *self.partial] if k > label})
-        self.applied = [k for k in self.applied if k <= label]
-        self.partial = {}
-        self.last = label
-        self.baseline_label, self.baseline_from = label, origin
-        if save:
-            self.save()
-        else:
-            self.unsaved = True
-        return forgotten
-
-    def describe_baseline(self):
-        if not self.baseline_label:
-            return "no baseline"
-        note = ", not yet recorded" if self.unsaved else ""
-        return f"baseline {self.baseline_label} from {self.baseline_from or 'unknown'}{note}"
-
-    def save(self):
-        data = {"applied": self.applied, "last": self.last}
-        if self.partial:
-            data["partial"] = self.partial
-        if self.baseline_label:
-            data["baseline"] = self.baseline_label
-            data["baseline_from"] = self.baseline_from
-        self.unsaved = False
-        tmp = f"{self.path}.tmp"
-        with open(tmp, "w") as fh:
-            json.dump(data, fh, indent=2)
-            fh.write("\n")
-        os.replace(tmp, self.path)
-
-
-@contextlib.contextmanager
-def locked(state_path):
-    """One run at a time against a state file."""
-    with open(f"{state_path}.lock", "w") as fh:
-        try:
-            fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError as e:
-            raise UpdateError(f"another run holds {state_path}.lock") from e
-        yield
-
-
-# -- LMDB -----------------------------------------------------------------------------------
+# -- the main store and its overlay ---------------------------------------------------------
 
 
 def key_of(uri):
@@ -368,114 +283,391 @@ def batches(items, size=BATCH):
         yield batch
 
 
-def describe(env):
-    """The store's description, its ``meta`` db's ``store`` key; {} when it has none."""
-    with contextlib.suppress(lmdb.Error, ValueError):
-        meta = env.open_db(b"meta", create=False)
-        with env.begin(db=meta) as txn:
-            raw = txn.get(b"store")
-        if raw:
-            about = json.loads(raw)
-            if isinstance(about, dict):
-                return about
-    return {}
+def visible(old, key, main):
+    """Whether a reader found the record at `key`: its overlay value `old` (None: the overlay
+    has none), else the main store's read transaction `main` (None: no store)."""
+    if old is None:
+        return main is not None and main.get(key) is not None
+    return old != TOMBSTONE
 
 
-def store_baseline(path, readers):
-    """The label of the full build the store at `path` was made from, as its ``meta`` says
-    (``baseline``), or None: no store there, no meta, or not a label."""
-    if not path or not os.path.isfile(os.path.join(path, "data.mdb")):
-        return None
-    env, _locked = open_record_store(path, readers)
-    try:
-        label = describe(env).get("baseline")
-    finally:
-        env.close()
-    if label is None:
-        return None
-    if not isinstance(label, str) or not re.fullmatch(LABEL, label):
-        print(f"{path}: its meta's baseline {label!r} is not an update label; ignored",
-              file=sys.stderr)
-        return None
-    return label
+def now():
+    return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
 
 
-class Store:
-    """The record store opened to write its ``data`` db, taking part in LMDB's locking with
-    the reader table the server sizes (`readers`), so the server can read it all the while."""
+class MainStore:
+    """The record store the full load made: read only (``lock=False``, as the server reads it),
+    never written. Its description gives the baseline and the compression level, and its keys
+    the counts."""
 
-    def __init__(self, path, write=True, readers=None):
-        data_file = os.path.join(path, "data.mdb")
-        if not os.path.isfile(data_file):
-            raise UpdateError(f"{path} is not an LMDB record store (no data.mdb)")
-        size = os.path.getsize(data_file)
-        readers = readers or max_readers(1)
-        if write:
-            try:
-                self.env = lmdb.open(path, max_dbs=3, map_size=max(size + HEADROOM, 2 * size),
-                                     lock=True, create=False, max_readers=readers)
-            except lmdb.Error as e:
-                raise UpdateError(f"{path} cannot be opened to write: {e}") from e
-            # reader slots a dead process left would keep the pages it was reading from reuse
-            stale = self.env.reader_check()
-            if stale:
-                print(f"{path}: cleared {stale} reader slot(s) left by processes that are gone")
-        else:
-            self.env, _locked = open_record_store(path, readers)
+    def __init__(self, path):
+        self.path = path
+        self.env = self.data = None
+        self.about = {}
+        if not os.path.isfile(os.path.join(path, "data.mdb")):
+            return
         try:
+            self.env = lmdb.open(path, max_dbs=3, readonly=True, lock=False)
             self.data = self.env.open_db(b"data", create=False)
         except lmdb.Error as e:
-            self.env.close()
-            raise UpdateError(f"{path} has no data db: {e}") from e
-        about = describe(self.env)
-        self.level = int(about.get("zlib_level", DEFAULT_ZLIB_LEVEL))
-        self.keys = about.get("keys")
-        if self.keys not in (None, "uuid"):
-            self.env.close()
-            raise UpdateError(f"{path} is keyed by {self.keys}, not uuid: not a store of "
-                              f"the merged records")
+            self.close()
+            raise UpdateError(f"{path} cannot be read as an LMDB record store: {e}") from e
+        self.about = read_description(self.env)
+        keys = self.about.get("keys")
+        if keys not in (None, "uuid"):
+            self.close()
+            raise UpdateError(f"{path} is keyed by {keys}, not uuid: not a store of the merged records")
+
+    def baseline(self):
+        """``(label, problem)``: the full build the store was made from, as its meta says, or
+        None and why not."""
+        if self.env is None:
+            return None, f"{self.path}: no record store there"
+        label = self.about.get("baseline")
+        if label is None:
+            return None, f"{self.path}: its meta has no baseline (made before the pipeline wrote one)"
+        if label_or_none(label) is None:
+            return None, f"{self.path}: its meta's baseline {label!r} is not an update label; ignored"
+        return label, None
+
+    @property
+    def zlib_level(self):
+        return int(self.about.get("zlib_level", DEFAULT_ZLIB_LEVEL))
+
+    @contextlib.contextmanager
+    def reading(self):
+        """A read transaction on ``data``, or None when there is no store."""
+        if self.env is None:
+            yield None
+            return
+        with self.env.begin(db=self.data, buffers=True) as txn:
+            yield txn
 
     def close(self):
-        self.env.close()
+        if self.env is not None:
+            self.env.close()
+            self.env = None
 
-    def upsert(self, path):
-        """``{"put", "new"}``: records written, and how many were not there before."""
+
+class Meta:
+    """The overlay's description (``clients/overlay.py``), which is this deployment's state:
+    the baseline, the updates ``applied`` (both sides done), ``partial`` ({label: sides}, an
+    update applied to one side with ``--no-qlever`` or ``--no-lmdb``), and its counts."""
+
+    def __init__(self, about=None):
+        about = about or {}
+        self.baseline = label_or_none(about.get("baseline"))
+        self.baseline_from = about.get("baseline_from")
+        self.applied = sorted(about.get("applied") or [])
+        self.partial = {k: sorted(v) for k, v in (about.get("partial") or {}).items()}
+        self.records = int(about.get("records", 0))
+        self.tombstones = int(about.get("tombstones", 0))
+        self.zlib_level = int(about.get("zlib_level", DEFAULT_ZLIB_LEVEL))
+        self.updated = about.get("updated")
+
+    @classmethod
+    def fresh(cls, baseline, origin, level):
+        return cls({"baseline": baseline, "baseline_from": origin if baseline else None,
+                    "zlib_level": level})
+
+    def as_json(self):
+        about = {"format": FORMAT, "role": ROLE, "keys": "uuid", "baseline": self.baseline,
+                 "baseline_from": self.baseline_from, "applied": self.applied}
+        if self.partial:
+            about["partial"] = self.partial
+        about.update(updated=self.updated, records=self.records, tombstones=self.tombstones,
+                     zlib_level=self.zlib_level)
+        return about
+
+    @property
+    def last(self):
+        """The newest update applied, or the baseline: nothing at or before it is pending."""
+        known = [label for label in (*self.applied, self.baseline) if label]
+        return max(known) if known else None
+
+    def labels(self):
+        """Every update the overlay holds, whole or one side."""
+        return sorted(set(self.applied) | set(self.partial))
+
+    def done_sides(self, label):
+        if label in self.applied:
+            return set(SIDES)
+        return set(self.partial.get(label, ()))
+
+    def status(self, label, sides):
+        """``applied``, ``skipped`` (at or before ``last``, never applied: in the full load
+        the store was made from) or ``pending`` for the `sides` asked for."""
+        if set(sides) <= self.done_sides(label):
+            return "applied"
+        last = self.last
+        if last is not None and label <= last and label not in self.partial:
+            return "skipped"
+        return "pending"
+
+    def record(self, label, sides):
+        done = self.done_sides(label) | set(sides)
+        if done >= set(SIDES):
+            self.partial.pop(label, None)
+            if label not in self.applied:
+                self.applied = sorted([*self.applied, label])
+        else:
+            self.partial[label] = sorted(done)
+
+    def describe(self):
+        base = (f"baseline {self.baseline} from {self.baseline_from or 'unknown'}"
+                if self.baseline else "no baseline")
+        return (f"{base}; last {self.last or 'none'}; {self.records:,} record(s), "
+                f"{self.tombstones:,} tombstone(s)")
+
+    def count(self, old, tombstone):
+        """Keep the counts as a value replaces `old` (None: nothing there)."""
+        if old is not None:
+            if old == TOMBSTONE:
+                self.tombstones -= 1
+            else:
+                self.records -= 1
+        if tombstone:
+            self.tombstones += 1
+        else:
+            self.records += 1
+
+
+class Overlay:
+    """The overlay opened to write (``lock=True``, a `MAP_SIZE` map: virtual, the file is
+    sparse), or read only (``--list``, ``--dry-run``). Every write transaction ends by writing
+    the description, so the records and the state are never out of step."""
+
+    def __init__(self, path, write, meta=None):
+        """`meta`: make it, its dbs and description in one transaction, so a reader never finds
+        one without the other."""
+        self.path = path
+        self.data = self.meta_db = None
+        try:
+            if write:
+                self.env = lmdb.open(path, max_dbs=OVERLAY_DBS, map_size=MAP_SIZE, lock=True,
+                                     subdir=True)
+            else:
+                self.env = lmdb.open(path, max_dbs=OVERLAY_DBS, readonly=True, lock=True,
+                                     subdir=True)
+        except lmdb.Error as e:
+            raise UpdateError(f"the overlay {path} cannot be opened"
+                              f"{' to write' if write else ''}: {e}") from e
+        try:
+            if write:
+                with self.env.begin(write=True) as txn:
+                    self.data = self.env.open_db(b"data", txn=txn)
+                    self.meta_db = self.env.open_db(b"meta", txn=txn)
+                    if meta is not None:
+                        self._describe(txn, meta)
+            else:
+                with contextlib.suppress(lmdb.Error):     # not there yet: an empty overlay
+                    self.data = self.env.open_db(b"data", create=False)
+            about = read_description(self.env)
+            if about and about.get("role") != ROLE:
+                raise UpdateError(f"{path} is not an overlay: its meta says role "
+                                  f"{about.get('role')!r}")
+            if not about and self.data is not None and self.held():
+                raise UpdateError(f"{path} holds records but no description: not an overlay "
+                                  f"apply_update made; move it away")
+        except BaseException:
+            self.env.close()
+            raise
+        #: None: no description yet (made, then stopped before its first commit)
+        self.meta = Meta(about) if about else None
+
+    def held(self):
+        with self.env.begin(db=self.data) as txn:
+            return txn.stat(self.data)["entries"]
+
+    @classmethod
+    def create(cls, path, meta):
+        os.makedirs(path, exist_ok=True)
+        return cls(path, write=True, meta=meta)
+
+    def _describe(self, txn, meta):
+        meta.updated = now()
+        txn.put(b"store", json.dumps(meta.as_json()).encode(), db=self.meta_db)
+
+    @contextlib.contextmanager
+    def transaction(self):
+        """A write transaction that writes the description last; the counts kept in memory
+        are put back as they were if it fails."""
+        before = self.meta.as_json()
+        try:
+            with self.env.begin(write=True) as txn:
+                yield txn
+                self._describe(txn, self.meta)
+        except BaseException:
+            self.meta = Meta(before)
+            raise
+
+    @contextlib.contextmanager
+    def reading(self):
+        """A read transaction on ``data``, or None when it has none yet."""
+        if self.data is None:
+            yield None
+            return
+        with self.env.begin(db=self.data, buffers=True) as txn:
+            yield txn
+
+    def upsert(self, path, main):
+        """``{"put", "new"}``: records written, and how many a reader did not find before."""
         put = new = 0
         try:
             for batch in batches(read_records(path)):
-                with self.env.begin(write=True, db=self.data) as txn:
+                with main.reading() as seen, self.transaction() as txn:
                     # by key, which LMDB writes fastest; a stable sort, so of two lines for
                     # one record the later still wins
                     for key, line in sorted(batch, key=lambda kl: kl[0]):
-                        if txn.replace(key, zlib.compress(line, self.level)) is None:
+                        old = txn.replace(key, zlib.compress(line, self.meta.zlib_level), db=self.data)
+                        if not visible(old, key, seen):
                             new += 1
+                        self.meta.count(old, tombstone=False)
                         put += 1
         except lmdb.MapFullError as e:
-            raise UpdateError(f"the store is full: {e}") from e
+            raise UpdateError(f"the overlay is full: {e}") from e
         return {"put": put, "new": new}
 
-    def delete(self, path):
-        """``{"deleted", "absent"}``: keys removed, and keys that were not there."""
-        deleted = absent = 0
-        for batch in batches(read_deletes(path)):
-            with self.env.begin(write=True, db=self.data) as txn:
-                for key in sorted(batch):
-                    if txn.delete(key):
-                        deleted += 1
-                    else:
-                        absent += 1
-        return {"deleted": deleted, "absent": absent}
+    def bury(self, path, main):
+        """``{"written", "hid", "absent"}``: tombstones written, how many hide a record a
+        reader found before, and how many keys were already absent."""
+        written = hid = 0
+        try:
+            for batch in batches(read_deletes(path)):
+                with main.reading() as seen, self.transaction() as txn:
+                    for key in sorted(batch):
+                        old = txn.replace(key, TOMBSTONE, db=self.data)
+                        if visible(old, key, seen):
+                            hid += 1
+                        self.meta.count(old, tombstone=True)
+                        written += 1
+        except lmdb.MapFullError as e:
+            raise UpdateError(f"the overlay is full: {e}") from e
+        return {"written": written, "hid": hid, "absent": written - hid}
 
-    def count_present(self, keys):
-        """``(present, absent)`` among `keys`, read only (``--dry-run``)."""
-        present = absent = 0
-        with self.env.begin(db=self.data, buffers=True) as txn:
-            for key in keys:
-                if txn.get(key) is None:
-                    absent += 1
-                else:
-                    present += 1
-        return present, absent
+    def record(self, label, sides):
+        with self.transaction():
+            self.meta.record(label, sides)
+
+    def close(self):
+        if self.env is not None:
+            self.env.close()
+            self.env = None
+
+
+@contextlib.contextmanager
+def locked(path):
+    """One run at a time against an overlay: ``<overlay>.lock``, beside it, since the overlay
+    itself is removed when stale."""
+    with open(f"{path}.lock", "w") as fh:
+        try:
+            fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as e:
+            raise UpdateError(f"another run holds {path}.lock") from e
+        yield
+
+
+class Deployment:
+    """The main store and its overlay as this run finds them: a stale overlay dropped, a
+    ``--baseline`` taken, and the overlay made when the first update is applied to it."""
+
+    def __init__(self, args, write):
+        self.path = args.overlay
+        self.write = write
+        self.main = MainStore(args.lmdb_path)
+        self.overlay = None
+        self._meta = None
+        try:
+            self._prepare(args)
+        except BaseException:
+            self.close()
+            raise
+
+    @property
+    def meta(self):
+        return self.overlay.meta if self.overlay is not None and self.overlay.meta else self._meta
+
+    def _prepare(self, args):
+        base, problem = self.main.baseline()
+        if os.path.isfile(os.path.join(self.path, "data.mdb")):
+            self.overlay = Overlay(self.path, write=self.write)
+            if self.overlay.meta is None:     # its first transaction never committed: as if not there
+                self.overlay.close()
+                self.overlay = None
+                if self.write:
+                    shutil.rmtree(self.path)
+        meta = self.meta
+        if base is None and not args.baseline and not (meta and meta.baseline):
+            print(f"WARNING: {problem}: the overlay has no baseline, so every update is applied "
+                  f"(--baseline LABEL gives one)", file=sys.stderr)
+        elif problem and self.main.about.get("baseline") is not None:
+            print(problem, file=sys.stderr)
+        if meta is not None and is_stale(base, meta.baseline):
+            self.drop(f"stale: made over baseline {meta.baseline or 'none'}, and the store's is "
+                      f"{base} (a newer full load)", base)
+        if args.baseline:
+            if base and args.baseline < base:
+                raise UpdateError(f"--baseline {args.baseline} is older than the store's own, "
+                                  f"{base} (its meta): the store holds every update up to {base}")
+            if self.meta is not None and self.meta.baseline == args.baseline:
+                print(f"{self.path}: {args.baseline} is already the baseline "
+                      f"(from {self.meta.baseline_from})")
+                return
+            if self.meta is not None:
+                self.drop(f"--baseline {args.baseline}: a full load", args.baseline)
+            self._meta = Meta.fresh(args.baseline, FROM_FLAG, self.main.zlib_level)
+            self.writable()
+            return
+        if self.meta is None:
+            # made, in memory only, when an update is first applied to it
+            self._meta = Meta.fresh(base, FROM_STORE, self.main.zlib_level)
+
+    def drop(self, why, baseline):
+        """Remove the overlay (only when writing), saying which updates it held: those after
+        the new `baseline` are applied again from the updates' source."""
+        labels = self.meta.labels()
+        self.overlay.close()
+        self.overlay = None
+        if self.write:
+            shutil.rmtree(self.path)
+        print(f"{self.path}: {why}: {'dropped' if self.write else 'would be dropped'}")
+        if labels:
+            again = [label for label in labels if baseline is None or label > baseline]
+            print(f"  it held {len(labels)} update(s): {', '.join(labels)}")
+            if again:
+                print(f"  {len(again)} of them after {baseline or 'no baseline'} "
+                      f"{'are' if self.write else 'would be'} applied again: {', '.join(again)}")
+        self._meta = None
+
+    def writable(self):
+        """The overlay to write, made (from the description so far) if it is not there."""
+        if self.overlay is None:
+            self.overlay = Overlay.create(self.path, self._meta)
+            meta = self.overlay.meta
+            if meta.baseline:
+                print(f"{self.path}: new overlay, baseline {meta.baseline} from "
+                      f"{meta.baseline_from}: every update up to it is taken as in the store and "
+                      f"QLever")
+            else:
+                print(f"{self.path}: new overlay with no baseline")
+        return self.overlay
+
+    def preview(self, records, deletes):
+        """What putting `records` and burying `deletes` would do, read only (``--dry-run``)."""
+        reading = self.overlay.reading() if self.overlay is not None else contextlib.nullcontext()
+        with self.main.reading() as seen, reading as mine:
+            def found(key):
+                return visible(mine.get(key) if mine is not None else None, key, seen)
+            replacing = sum(1 for key in records if found(key))
+            hiding = sum(1 for key in deletes if found(key))
+        return {"replacing": replacing, "new": len(records) - replacing,
+                "hiding": hiding, "absent": len(deletes) - hiding}
+
+    def close(self):
+        if self.overlay is not None:
+            self.overlay.close()
+            self.overlay = None
+        self.main.close()
 
 
 # -- QLever ---------------------------------------------------------------------------------
@@ -537,46 +729,36 @@ def apply_discovery(path, endpoint, token, max_bytes=MAX_REQUEST_BYTES, timeout=
 # -- one update -----------------------------------------------------------------------------
 
 
-def apply_one(source, label, manifest_name, args, workdir):
+def apply_one(source, label, manifest_name, args, workdir, deployment):
     """Apply one update to the sides asked for; returns what was done, as text."""
     manifest = read_manifest(source, manifest_name)
     parts = [p for p in PARTS if (p != "discovery" or args.qlever) and (p == "discovery" or args.lmdb)]
     paths = fetch_parts(source, manifest, label, workdir, parts)
     said = []
     if args.dry_run:
-        records = [k for k, _line in read_records(paths["records"])] if "records" in paths else []
-        deletes = list(read_deletes(paths["deletes"])) if "deletes" in paths else []
         if args.lmdb:
-            line = f"{len(records):,} records to put, {len(deletes):,} keys to delete"
-            if os.path.isfile(os.path.join(args.lmdb_path, "data.mdb")):
-                store = Store(args.lmdb_path, write=False, readers=args.max_readers)
-                try:
-                    present, _ = store.count_present(records)
-                    _gone, absent = store.count_present(deletes)
-                finally:
-                    store.close()
-                line += f" ({present:,} replacing a record, {absent:,} not there)"
-            said.append(line)
+            records = [k for k, _line in read_records(paths["records"])] if "records" in paths else []
+            deletes = list(read_deletes(paths["deletes"])) if "deletes" in paths else []
+            n = deployment.preview(records, deletes)
+            said.append(f"{len(records):,} records to put ({n['replacing']:,} replacing a record, "
+                        f"{n['new']:,} new), {len(deletes):,} tombstones to write "
+                        f"({n['hiding']:,} hiding a record, {n['absent']:,} already absent)")
         if "discovery" in paths:
             ops = read_operations(paths["discovery"])
             said.append(f"{len(ops):,} update operations in {len(requests_of(ops, args.max_bytes)):,} requests")
         return "; ".join(said) or "nothing in it"
 
-    store = Store(args.lmdb_path, readers=args.max_readers) if args.lmdb and ("records" in paths or "deletes" in paths) else None
-    try:
-        if store and "records" in paths:
-            got = store.upsert(paths["records"])
-            said.append(f"{got['put']:,} records put ({got['new']:,} new)")
-        if "discovery" in paths:
-            got = apply_discovery(paths["discovery"], args.endpoint, args.token, args.max_bytes,
-                                  args.timeout)
-            said.append(f"{got['operations']:,} update operations in {got['requests']:,} requests")
-        if store and "deletes" in paths:
-            got = store.delete(paths["deletes"])
-            said.append(f"{got['deleted']:,} keys deleted ({got['absent']:,} not there)")
-    finally:
-        if store:
-            store.close()
+    if args.lmdb and "records" in paths:
+        got = deployment.writable().upsert(paths["records"], deployment.main)
+        said.append(f"{got['put']:,} records put ({got['new']:,} new)")
+    if "discovery" in paths:
+        got = apply_discovery(paths["discovery"], args.endpoint, args.token, args.max_bytes,
+                              args.timeout)
+        said.append(f"{got['operations']:,} update operations in {got['requests']:,} requests")
+    if args.lmdb and "deletes" in paths:
+        got = deployment.writable().bury(paths["deletes"], deployment.main)
+        said.append(f"{got['written']:,} tombstones written ({got['hid']:,} hiding a record, "
+                    f"{got['absent']:,} already absent)")
     return "; ".join(said) or "nothing in it"
 
 
@@ -586,24 +768,27 @@ def apply_one(source, label, manifest_name, args, workdir):
 def parse_args(argv):
     parser = argparse.ArgumentParser(
         prog="python -m qleverlux.apply_update", allow_abbrev=False,
-        description="Apply the pipeline's incremental updates: records into LMDB, SPARQL Update to QLever.")
+        description="Apply the pipeline's incremental updates: records into the record store's "
+                    "overlay, SPARQL Update to QLever.")
     where = parser.add_mutually_exclusive_group(required=True)
     where.add_argument("--updates", metavar="S3_URL", help="the updates' prefix, s3://bucket/prefix/")
     where.add_argument("--from", dest="source_dir", metavar="DIR",
                        help="a directory holding the same files (a test, or after aws s3 sync)")
     parser.add_argument("--profile", help="the AWS profile to read S3 with")
-    parser.add_argument("--lmdb", dest="lmdb_path", help="the record store (default QLMT_LMDB_PATH)")
+    parser.add_argument("--lmdb", dest="lmdb_path",
+                        help="the record store (default QLMT_LMDB_PATH); its overlay is "
+                             "<lmdb path>.updates.lmdb")
     parser.add_argument("--endpoint", help="QLever's SPARQL endpoint (default from the QLMT_QL* settings)")
-    parser.add_argument("--state", help="the state file (default <lmdb path>.applied.json)")
     parser.add_argument("--label", help="apply this update only (the oldest not yet applied)")
     parser.add_argument("--list", action="store_true", help="list the updates and which are applied")
     parser.add_argument("--dry-run", action="store_true", help="fetch and count; change nothing")
     parser.add_argument("--baseline", metavar="LABEL",
                         help="record that the store and QLever hold every update up to LABEL "
-                             "and none after (a full load whose store's meta does not say) "
-                             "and apply nothing")
+                             "and none after (a full load whose store's meta does not say): a "
+                             "new, empty overlay; apply nothing")
     parser.add_argument("--no-qlever", dest="qlever", action="store_false", help="leave QLever alone")
-    parser.add_argument("--no-lmdb", dest="lmdb", action="store_false", help="leave the record store alone")
+    parser.add_argument("--no-lmdb", dest="lmdb", action="store_false",
+                        help="leave the records alone (the overlay still records what was done)")
     parser.add_argument("--workdir", help="where downloads go (default a temporary directory, removed after)")
     parser.add_argument("--max-bytes", type=int, default=MAX_REQUEST_BYTES,
                         help="largest SPARQL Update request, in bytes")
@@ -620,21 +805,17 @@ def resolve(args, rest):
         raise UpdateError("--no-qlever and --no-lmdb leave nothing to do")
     args.lmdb_path = (args.lmdb_path or settings.lmdb_path or "").rstrip("/")
     args.endpoint = args.endpoint or settings.sparql_endpoint
+    if not args.lmdb_path:
+        raise UpdateError("no record store: set QLMT_LMDB_PATH or pass --lmdb (its overlay, "
+                          "beside it, says what is applied)")
     if args.lmdb:
-        if not args.lmdb_path:
-            raise UpdateError("no record store: set QLMT_LMDB_PATH or pass --lmdb")
         if settings.lmdb_key_format != "uuid":
             raise UpdateError(f"the record store is keyed by {settings.lmdb_key_format}; updates "
                               f"are for a store keyed by uuid")
         if settings.lmdb_json_path:
             raise UpdateError("QLMT_LMDB_JSON_PATH is set: the store wraps its records, and an "
                               "update writes them bare")
-    if not args.state:
-        if not args.lmdb_path:
-            raise UpdateError("no state file: pass --state (or --lmdb, beside which it goes)")
-        args.state = state_path(args.lmdb_path)
-    # the server's reader table size: the first to open the store sizes it for everyone
-    args.max_readers = max_readers(settings.workers)
+    args.overlay = overlay_path(args.lmdb_path)
     args.token = os.environ.get(TOKEN_ENV, "")
     if args.qlever and not args.token and not (args.dry_run or args.list or args.baseline):
         raise UpdateError(f"{TOKEN_ENV} is not set: QLever needs its access token for an update")
@@ -648,90 +829,63 @@ def sides_of(args):
     return [s for s in SIDES if getattr(args, s)]
 
 
-def show_list(source, state, manifests, incomplete, sides):
-    print(f"Updates at {source.describe()}; state {state.path} (last {state.last or 'none'}; "
-          f"{state.describe_baseline()})")
+def show_list(source, deployment, manifests, incomplete, sides):
+    meta = deployment.meta
+    there = "" if deployment.overlay is not None else ", not made yet"
+    print(f"Updates at {source.describe()}; overlay {deployment.path}{there} ({meta.describe()})")
+    if meta.applied:
+        print(f"  applied: {', '.join(meta.applied)}")
     for label in sorted(set(manifests) | set(incomplete)):
         if label in incomplete:
             print(f"  {label}  incomplete (no manifest yet)")
             continue
-        status = state.status(label, sides)
-        partial = state.partial.get(label)
+        status = meta.status(label, sides)
+        partial = meta.partial.get(label)
         note = f" ({' and '.join(partial)} only)" if partial and status != "applied" else ""
         print(f"  {label}  {status}{note}")
-
-
-def adopt_baseline(state, label, origin, save):
-    """Take `label` as the baseline (see `State.baseline`) and say so."""
-    forgotten = state.baseline(label, origin, save=save)
-    what = "would be taken" if not save else "taken"
-    print(f"{state.path}: baseline {label} from {origin}: every update up to it {what} as "
-          f"in the store and QLever")
-    if forgotten:
-        print(f"  {len(forgotten)} update(s) after it that were applied to what the full load "
-              f"replaced {'would be' if not save else 'are'} applied again: "
-              f"{', '.join(forgotten)}")
-
-
-def check_baseline(state, args):
-    """Adopt the store's own baseline when it is newer than the state file's, then a
-    ``--baseline`` given by hand, refused when older than the store's."""
-    save = not (args.list or args.dry_run)
-    meta = store_baseline(args.lmdb_path, args.max_readers)
-    if meta and (state.baseline_label is None or meta > state.baseline_label):
-        adopt_baseline(state, meta, FROM_STORE, save)
-    if args.baseline:
-        if meta and args.baseline < meta:
-            raise UpdateError(f"--baseline {args.baseline} is older than the store's own, {meta} "
-                              f"(its meta): the store holds every update up to {meta}")
-        if args.baseline == state.baseline_label:
-            print(f"{state.path}: {args.baseline} is already the baseline "
-                  f"(from {state.baseline_from})")
-        else:
-            adopt_baseline(state, args.baseline, FROM_FLAG, save=True)
 
 
 def run(args):
     sides = sides_of(args)
     source = open_source(args)
-    writing = args.baseline or not (args.list or args.dry_run)
-    if writing:
-        os.makedirs(os.path.dirname(os.path.abspath(args.state)), exist_ok=True)
+    writing = bool(args.baseline) or not (args.list or args.dry_run)
     with contextlib.ExitStack() as stack:
         if writing:
-            stack.enter_context(locked(args.state))
-        return run_locked(args, sides, source)
+            os.makedirs(os.path.dirname(os.path.abspath(args.overlay)), exist_ok=True)
+            stack.enter_context(locked(args.overlay))
+        deployment = Deployment(args, write=writing)
+        stack.callback(deployment.close)
+        return run_with(args, sides, source, deployment)
 
 
-def run_locked(args, sides, source):
-    state = State(args.state)
-    check_baseline(state, args)
+def run_with(args, sides, source, deployment):
     if args.baseline:
         return 0
     manifests, incomplete = list_updates(source)
     if args.list:
-        show_list(source, state, manifests, incomplete, sides)
+        show_list(source, deployment, manifests, incomplete, sides)
         return 0
+    meta = deployment.meta
     for label in sorted(incomplete):
-        if state.status(label, sides) == "pending":
+        if meta.status(label, sides) == "pending":
             print(f"{label}: no manifest yet, left for a later run")
-    pending = [label for label in sorted(manifests) if state.status(label, sides) == "pending"]
+    pending = [label for label in sorted(manifests) if meta.status(label, sides) == "pending"]
     if args.label:
         if args.label not in manifests:
             raise UpdateError(f"no manifest for update {args.label} at {source.describe()}")
-        status = state.status(args.label, sides)
+        status = meta.status(args.label, sides)
         if status == "applied":
             print(f"{args.label}: already applied")
             return 0
         if status == "skipped":
-            raise UpdateError(f"{args.label} is not newer than the last applied, {state.last}")
+            raise UpdateError(f"{args.label} is not newer than the last applied, {meta.last}")
         older = [label for label in pending if label < args.label]
         if older:
             raise UpdateError(f"{args.label}: apply {older[0]} first ({len(older)} older "
                               f"update(s) not applied)")
         pending = [args.label]
     if not pending:
-        print(f"Nothing to apply from {source.describe()} (last applied {state.last or 'none'})")
+        print(f"Nothing to apply from {source.describe()} (last applied {meta.last or 'none'})")
         return 0
 
     what = "Would apply" if args.dry_run else "Applying"
@@ -742,25 +896,25 @@ def run_locked(args, sides, source):
     applied = []
     try:
         for label in pending:
-            todo = [s for s in sides if s not in state.done_sides(label)]
+            todo = [s for s in sides if s not in deployment.meta.done_sides(label)]
             step = argparse.Namespace(**{**vars(args), "lmdb": "lmdb" in todo,
                                          "qlever": "qlever" in todo})
             try:
-                said = apply_one(source, label, manifests[label], step, workdir)
+                said = apply_one(source, label, manifests[label], step, workdir, deployment)
+                if not args.dry_run:
+                    deployment.writable().record(label, todo)
             except UpdateError as e:
                 print(f"{label}: FAILED: {e}", file=sys.stderr)
                 print(f"{len(applied)} of {len(pending)} update(s) applied; "
                       f"{label} and any after it are not", file=sys.stderr)
                 return 1
-            if not args.dry_run:
-                state.record(label, todo)
             applied.append(label)
             print(f"{label}: {said}")
     finally:
         if not args.workdir:
             shutil.rmtree(workdir, ignore_errors=True)
     done = "checked" if args.dry_run else "applied"
-    print(f"{len(applied)} update(s) {done}; last applied {state.last or 'none'}")
+    print(f"{len(applied)} update(s) {done}; last applied {deployment.meta.last or 'none'}")
     return 0
 
 
