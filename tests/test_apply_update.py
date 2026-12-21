@@ -717,3 +717,20 @@ def test_the_qlever_client_clears_its_cache_when_the_overlay_changes(tmp_path, m
 
     asyncio.run(go())
     assert "QLever answers cache cleared" in capsys.readouterr().out
+
+
+def test_a_late_manifest_is_warned_about_not_applied(env, capsys):
+    """An update's manifest arriving after a newer update was applied: not applied
+    (it could bring back what the newer one deleted), but said loudly."""
+    tmp, updates, store, overlay, qlever = env
+    write_update(updates, THIRD, records=[{"id": uri(5), "v": "five"}],
+                 operations=["INSERT DATA { <c> <d> <e> }"])
+    assert run(store, updates) == 0
+    capsys.readouterr()
+    write_update(updates, SECOND, records=[{"id": uri(66), "v": "late"}],
+                 operations=["INSERT DATA { <f> <g> <h> }"])
+    assert run(store, updates) == 0
+    out = capsys.readouterr().out
+    assert f"WARNING: 1 update(s) after the baseline were never applied" in out
+    assert SECOND in out and "delete the overlay" in out
+    assert served(store, 66, 5) == [None, served(store, 5)[0]] and served(store, 5) != [None]

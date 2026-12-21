@@ -870,6 +870,18 @@ def run_with(args, sides, source, deployment):
         if meta.status(label, sides) == "pending":
             print(f"{label}: no manifest yet, left for a later run")
     pending = [label for label in sorted(manifests) if meta.status(label, sides) == "pending"]
+    # an update after the baseline that a newer one overtook was never applied: a
+    # manifest that arrived late (an upload sent again by hand). Not applied now,
+    # since applying it after a newer one could bring back what that one deleted;
+    # the failsafe replays them all in order
+    missed = [label for label in sorted(manifests)
+              if meta.status(label, sides) == "skipped"
+              and (meta.baseline is None or label > meta.baseline)]
+    if missed:
+        print(f"WARNING: {len(missed)} update(s) after the baseline were never applied and are "
+              f"older than the last applied ({meta.last}), so they are not applied now: "
+              f"{', '.join(missed)}. To take them in: delete the overlay and run again (the "
+              f"README's failsafe), which replays every update since the baseline in order.")
     if args.label:
         if args.label not in manifests:
             raise UpdateError(f"no manifest for update {args.label} at {source.describe()}")
