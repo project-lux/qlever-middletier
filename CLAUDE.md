@@ -23,7 +23,7 @@ python serve.py                         # production: granian, QLMT_WORKERS proc
                                         #   (files/<cert_name>.pem + -key.pem; plain HTTP if QLMT_MTPROTO=http)
 python files/tester.py [scope]          # REPL: type a query string or JSON, prints the generated SPARQL
 python preload.py [--top 5000]          # after each data load: hubs' HAL links into QLMT_HAL_STORE
-python apply_update.py --updates s3://bucket/prefix/   # the pipeline's incremental updates: records into LMDB, .ru to QLever
+python apply_update.py --updates s3://bucket/prefix/   # the pipeline's incremental updates: records into LMDB, .ru.gz to QLever
 python -m pytest tests/ -q              # SPARQL builder conformance tests (W3C + SPARQL 1.1 suites)
 ```
 
@@ -60,7 +60,7 @@ opened by the app's lifespan handler, so nothing has to remember to do it. `prel
 shim over `qleverlux/preload.py` (`python -m qleverlux.preload`).
 `apply_update.py` is one over `qleverlux/apply_update.py`: it takes the pipeline's `lux update` patch files
 from S3 (`--updates`, boto3 imported only there) or a directory (`--from`) and, oldest update first, puts the
-records into the record store's **overlay**, sends the `.ru` to QLever (the `access-token` parameter from
+records into the record store's **overlay**, sends the `.ru.gz` (or plain `.ru`) to QLever (the `access-token` parameter from
 `QLEVER_ACCESS_TOKEN`), then writes the deleted keys' tombstones, recording the label once all three are done.
 The main LMDB store is never written (read `lock=False` by both). The overlay (`clients/overlay.py`) is
 `<lmdb path>.updates.lmdb`, an LMDB directory: `data` keyed as the store (UUID bytes), values zlib JSON or

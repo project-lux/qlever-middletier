@@ -15,12 +15,13 @@ prefix with the manifest last, so an update whose manifest is there is complete:
     ``id``.
 ``update_<label>_deletes.txt``
     the URIs of the records it deleted, one a line: each key gets a tombstone in the overlay.
-``update_<label>.ru``
-    SPARQL Update for QLever: operations, each with its own PREFIX lines, separated by
+``update_<label>.ru.gz``
+    SPARQL Update for QLever, gzipped (a plain ``.ru``, as the pipeline wrote it before
+    2026-12-22, is read too): operations, each with its own PREFIX lines, separated by
     `` ;\\n``. Sent in order, several to a request up to `MAX_REQUEST_BYTES`.
 ``update_<label>.json``
     the manifest: ``files`` {what: name} and ``sizes`` {what: bytes} for ``records``,
-    ``deletes``, ``discovery`` (the ``.ru``), and ``refs`` / ``marklogic``, which are the
+    ``deletes``, ``discovery`` (the ``.ru.gz``), and ``refs`` / ``marklogic``, which are the
     pipeline's own and the MarkLogic load's and are not read here.
 
 The record store the full load made is never written: it is read only, as the server reads it.
@@ -682,9 +683,10 @@ class Deployment:
 
 
 def read_operations(path):
-    """The ``.ru`` file's operations in order. Literals hold no raw newline, so `SEPARATOR`
-    is only ever between operations."""
-    with open(path, encoding="utf-8") as fh:
+    """The ``.ru`` file's operations in order, gunzipped when the name ends ``.gz``. Literals
+    hold no raw newline, so `SEPARATOR` is only ever between operations."""
+    opener = gzip.open if path.endswith(".gz") else open
+    with opener(path, "rt", encoding="utf-8") as fh:
         text = fh.read()
     return [op.strip() for op in text.split(SEPARATOR) if op.strip()]
 

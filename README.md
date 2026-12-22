@@ -178,9 +178,9 @@ update's label, its run's time (`YYYY-MM-DD-HHMMSS`):
 | --- | --- |
 | `update_<label>_records.jsonl.gz` | Each line (a record's JSON) goes into the record store's overlay as it is, zlib-compressed, keyed by its UUID. |
 | `update_<label>_deletes.txt` | Each URI's record gets a tombstone in the overlay. |
-| `update_<label>.ru` | SPARQL Update, sent to QLever. |
+| `update_<label>.ru.gz` | SPARQL Update, gzipped, sent to QLever (a plain `.ru` from before 2026-12-22 is read too). |
 | `update_<label>.json` | The manifest, uploaded last: an update without one is not complete and is left for a later run. |
-| `update_<label>_refs.ru`, `update_<label>.jsonl.gz` | Not for the middle tier (the pipeline's reference graph, and MarkLogic). |
+| `update_<label>_refs.ru.gz`, `update_<label>.jsonl.gz` | Not for the middle tier (the pipeline's reference graph, and MarkLogic). |
 
 `apply_update.py` (the same as `python -m qleverlux.apply_update`) applies them. Run it from the
 instance directory, as the user the server runs as, with the server's `.env` (for

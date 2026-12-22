@@ -63,8 +63,10 @@ def read_lmdb(path):
     return data, about
 
 
-def write_update(directory, label, records=(), deletes=(), operations=(), manifest=True, sizes=None):
-    """One update's files as ``lux update`` writes them; returns the record lines."""
+def write_update(directory, label, records=(), deletes=(), operations=(), manifest=True, sizes=None,
+                 plain_ru=False):
+    """One update's files as ``lux update`` writes them (`plain_ru`: the ``.ru`` not gzipped,
+    as it wrote them before 2026-12-22); returns the record lines."""
     stem = directory / f"update_{label}"
     lines = [json.dumps(r, separators=(",", ":")).encode() for r in records]
     files = {}
@@ -73,11 +75,17 @@ def write_update(directory, label, records=(), deletes=(), operations=(), manife
     files["records"] = f"update_{label}_records.jsonl.gz"
     (directory / f"update_{label}_deletes.txt").write_text("".join(u + "\n" for u in deletes))
     files["deletes"] = f"update_{label}_deletes.txt"
-    (directory / f"update_{label}.ru").write_text(SEPARATOR.join(PREFIX + op for op in operations) + "\n")
-    files["discovery"] = f"update_{label}.ru"
+    ru = (SEPARATOR.join(PREFIX + op for op in operations) + "\n").encode("utf-8")
+    if plain_ru:
+        (directory / f"update_{label}.ru").write_bytes(ru)
+        files["discovery"] = f"update_{label}.ru"
+    else:
+        with gzip.open(f"{stem}.ru.gz", "wb") as fh:
+            fh.write(ru)
+        files["discovery"] = f"update_{label}.ru.gz"
     # the pipeline's own: never read here
-    (directory / f"update_{label}_refs.ru").write_text("not for the middle tier")
-    files["refs"] = f"update_{label}_refs.ru"
+    (directory / f"update_{label}_refs.ru.gz").write_text("not for the middle tier")
+    files["refs"] = f"update_{label}_refs.ru.gz"
     if manifest:
         real = {what: os.path.getsize(directory / name) for what, name in files.items()}
         (directory / f"update_{label}.json").write_text(json.dumps({
@@ -313,6 +321,16 @@ def test_label_applies_one_only_in_order(env, capsys):
     assert key(3) not in data             # the third update is not applied
 
 
+def test_a_plain_ru_from_before_the_gzip_is_read_too(env):
+    tmp, updates, store, overlay, qlever = env
+    write_update(updates, FIRST, operations=["INSERT DATA { <a> <b> <c> }"], plain_ru=True)
+    write_update(updates, SECOND, operations=["INSERT DATA { <d> <e> <f> }"])
+    assert run(store, updates) == 0
+    assert [b.split("\n")[-1] for b in qlever.bodies] == \
+        ["INSERT DATA { <a> <b> <c> }", "INSERT DATA { <d> <e> <f> }"]
+    assert read_lmdb(overlay)[1]["applied"] == [FIRST, SECOND]
+
+
 def test_one_side_at_a_time(env, capsys):
     tmp, updates, store, overlay, qlever = env
     two_updates(updates, store, qlever)
@@ -387,7 +405,7 @@ def test_from_s3(env, monkeypatch):
     assert read_lmdb(overlay)[1]["applied"] == [FIRST, SECOND, THIRD]
     assert sorted(os.listdir(work)) == sorted(  # what was fetched: never refs
         f"update_{label}{suffix}" for label in (SECOND, THIRD)
-        for suffix in ("_records.jsonl.gz", "_deletes.txt", ".ru"))
+        for suffix in ("_records.jsonl.gz", "_deletes.txt", ".ru.gz"))
 
 
 # -- the baseline ---------------------------------------------------------------------------
