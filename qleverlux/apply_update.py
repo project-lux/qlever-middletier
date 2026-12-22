@@ -385,6 +385,14 @@ class Meta:
         known = [label for label in (*self.applied, self.baseline) if label]
         return max(known) if known else None
 
+    def last_for(self, sides):
+        """The newest update applied to every one of `sides` (one side's updates count
+        when only that side is asked for), or the baseline."""
+        known = [label for label in self.labels() if set(sides) <= self.done_sides(label)]
+        known.append(self.baseline)
+        known = [label for label in known if label]
+        return max(known) if known else None
+
     def labels(self):
         """Every update the overlay holds, whole or one side."""
         return sorted(set(self.applied) | set(self.partial))
@@ -926,7 +934,9 @@ def run_with(args, sides, source, deployment):
         if not args.workdir:
             shutil.rmtree(workdir, ignore_errors=True)
     done = "checked" if args.dry_run else "applied"
-    print(f"{len(applied)} update(s) {done}; last applied {deployment.meta.last or 'none'}")
+    where = "" if set(sides) >= set(SIDES) else f" to {' and '.join(sides)}"
+    print(f"{len(applied)} update(s) {done}; last applied{where} "
+          f"{deployment.meta.last_for(sides) or 'none'}")
     return 0
 
 

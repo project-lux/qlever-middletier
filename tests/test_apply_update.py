@@ -313,12 +313,14 @@ def test_label_applies_one_only_in_order(env, capsys):
     assert key(3) not in data             # the third update is not applied
 
 
-def test_one_side_at_a_time(env):
+def test_one_side_at_a_time(env, capsys):
     tmp, updates, store, overlay, qlever = env
     two_updates(updates, store, qlever)
 
     assert run(store, updates, "--no-qlever") == 0
     assert qlever.bodies == []
+    # the summary names the newest update this side got, not the newest done on both
+    assert f"2 update(s) applied; last applied to lmdb {THIRD}" in capsys.readouterr().out
     data, about = read_lmdb(overlay)
     assert about["applied"] == [FIRST]
     assert about["partial"] == {SECOND: ["lmdb"], THIRD: ["lmdb"]}
@@ -586,8 +588,9 @@ def test_an_overlay_made_after_the_server_started_is_picked_up(env, clock, capsy
         clock[0] += 1
         assert json.loads(cache.get_bytes(str(uuid.UUID(int=1))))["v"] == "one, changed"
         assert cache.get_bytes(str(uuid.UUID(int=2))) is None
-        assert (f"LMDB overlay {overlay}: baseline 2026-11-30-000000, 0 update(s) applied, "
-                f"1 record(s), 1 tombstone(s)") in capsys.readouterr().out   # --no-qlever: one side
+        # --no-qlever: the lmdb side alone counts as applied to the records
+        assert (f"LMDB overlay {overlay}: baseline 2026-11-30-000000, 1 update(s) applied "
+                f"(last {SECOND}), 1 record(s), 1 tombstone(s)") in capsys.readouterr().out
 
         # dropped and made again (a stale one replaced): the new one is read
         write_update(updates, THIRD, deletes=[uri(1)])

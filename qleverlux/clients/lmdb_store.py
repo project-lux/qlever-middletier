@@ -136,7 +136,10 @@ class LmdbCache:
                       f"read: run apply_update")
             return
         self.overlay, self.overlay_db = env, db
-        applied = about.get("applied") or []
+        # the updates applied to the records: whole, or the lmdb side alone (--no-qlever)
+        partial = about.get("partial") or {}
+        applied = sorted(set(about.get("applied") or ())
+                         | {label for label, sides in partial.items() if "lmdb" in sides})
         self._say(("open", baseline, tuple(applied)),
                   f"LMDB overlay {path}: baseline {baseline or 'none'}, {len(applied)} update(s) "
                   f"applied{f' (last {applied[-1]})' if applied else ''}, "
