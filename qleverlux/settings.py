@@ -202,6 +202,13 @@ class Settings(BaseSettings):
     #: The vector store's path as this process sees it, to decide "more like this" HAL links by
     #: whether the record has a vector, without a similarity search. Empty asks QLever.
     vector_store: str = ""
+    #: Start the sidecar with the server and stop it with it (sidecar.py), when vector_service is
+    #: a loopback URL nothing listens on yet and vector_store is set.
+    vector_autostart: Bool = True
+    #: The sidecar's interpreter. Empty: ../vectors/.venv beside the checkout, else this one.
+    vector_python: str = ""
+    #: More flags for the sidecar, as on a command line: "--device mps --warm-gb 8".
+    vector_args: str = ""
     #: Results per `similar` / `similarRecords` clause at the top of the query (not under a
     #: relationship; booleans do not count), so also the most a similar search returns.
     vector_top_k: int = 100

@@ -24,6 +24,7 @@ import os
 
 import uvloop
 
+from qleverlux import sidecar
 from qleverlux.settings import WORKER_PROCESSES_ENV, load_settings
 
 
@@ -166,6 +167,8 @@ MODES = {"--dev": serve_dev, "--hypercorn": serve_https, "--hypercorn-workers": 
 def main(argv=None):
     """``python -m qleverlux.server [--dev | --hypercorn | --hypercorn-workers]``, granian otherwise.
 
+    Every mode also starts the vector service, if one is configured (``sidecar``).
+
     The mode flags are not settings, so ``--workers 8`` is the worker count, as anywhere else.
     """
     import sys
@@ -173,7 +176,8 @@ def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     settings = load_settings(argv)
     run = next((MODES[a] for a in argv if a in MODES), serve)
-    run(settings)
+    with sidecar.running(settings):
+        run(settings)
 
 
 if __name__ == "__main__":
