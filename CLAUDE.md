@@ -42,6 +42,13 @@ HF_HUB_OFFLINE=1 $PY -m sparql_service --store ../vectors/data/mds/vectors.lmdb 
 $PY -m pytest tests/test_lux_embed.py tests/test_facet_dump.py tests/test_labels.py tests/test_sparql_service.py tests/test_lmdb_vector_store.py -q
 ```
 
+`serve.py` also runs the sidecar (`qleverlux/sidecar.py`, a context manager around every mode in
+`server.main`): started once, in the parent of the workers, not waited for, and stopped with the server. Only
+when `QLMT_VECTOR_SERVICE` is a loopback URL nothing listens on and `QLMT_VECTOR_STORE` is set; otherwise it says
+why not. `QLMT_VECTOR_AUTOSTART=false` turns it off, `QLMT_VECTOR_PYTHON` is its interpreter (default
+`../vectors/.venv`, else the server's own), `QLMT_VECTOR_ARGS` its extra flags. It has its own process group, so
+stopping it also stops its warming child, and it is not restarted if it dies: that is logged.
+
 `serve.py` is a shim over `qleverlux/server.py`'s `main`, so it is the same as
 `python -m qleverlux.server [--dev|--hypercorn|--hypercorn-workers]`, granian when no mode is
 given (`uvicorn-serve.py` and `workers.py` were folded into it). A mode is not a setting, so `--workers 8` there is the worker count. granian replaced hypercorn as the
@@ -114,6 +121,7 @@ qleverlux/
   enums.py models.py path/query enums, pydantic response models
   errors.py          QLeverError / BadQuery + the handlers that render them
   app.py             MiddleTier (the object graph) + create_app + module-level `app`
+  sidecar.py         starts and stops sparql_service with the server, as a subprocess
   server.py          serve (granian) / serve_dev (uvicorn) / serve_https, run_workers (hypercorn)
   api/               one module per group of routes; parameters in, service call out
   services/          what each endpoint does: search, facets, related, records, hal, stats, ai_translate, cms

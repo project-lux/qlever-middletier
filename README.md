@@ -276,15 +276,26 @@ Things to know:
 - **Vector similarity** (the `similar` and `similarRecords` search terms) needs a vector store built
   offline with `lux_embed` ([lux_embed/README.md](lux_embed/README.md)) and the vector service
   running where QLever can reach it. Both use their own venv (`pip install -r
-  requirements-vectors.txt`), started from the repository root:
+  requirements-vectors.txt`). With QLever on the same machine, `serve.py` starts and stops the
+  service with the middle tier, given these two settings:
+
+  ```bash
+  QLMT_VECTOR_SERVICE=http://127.0.0.1:8081/sparql
+  QLMT_VECTOR_STORE=/data/vectors.lmdb
+  ```
+
+  It runs on `../vectors/.venv` if there is one, else the middle tier's own Python;
+  `QLMT_VECTOR_PYTHON` names another, and `QLMT_VECTOR_ARGS` adds flags. `similar` searches fail
+  until it has warmed up. One already listening is used as it is. To run it separately, set
+  `QLMT_VECTOR_AUTOSTART=false` and, from the repository root:
 
   ```bash
   HF_HUB_OFFLINE=1 ../vectors/.venv/bin/python -m sparql_service --store /data/vectors.lmdb --port 8081
   ```
 
-  Then set `QLMT_VECTOR_SERVICE=http://127.0.0.1:8081/sparql`: the URL as *QLever* sees it, so
-  loopback means QLever's machine. To skip a similarity search when deciding "more like this" HAL
-  links, also set `QLMT_VECTOR_STORE` to the store's path as the middle tier sees it. The query
+  `QLMT_VECTOR_SERVICE` is the URL as *QLever* sees it, so loopback means QLever's machine.
+  `QLMT_VECTOR_STORE`, the store's path as the middle tier sees it, also saves a similarity search
+  when deciding "more like this" HAL links, wherever the service runs. The query
   contract is in [sparql_service/README.md](sparql_service/README.md).
 - **Natural-language queries** (`/api/ai-translate`) need a model: Gemini on Vertex AI, LM Studio,
   or any OpenAI-compatible endpoint. Set `QLMT_AI_TRANSLATE_BACKEND`, `QLMT_AI_TRANSLATE_MODEL` and

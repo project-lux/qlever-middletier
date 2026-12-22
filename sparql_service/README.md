@@ -8,6 +8,8 @@ HF_HUB_OFFLINE=1 ../vectors/.venv/bin/python -m sparql_service --store ../vector
 curl -s http://127.0.0.1:8081/health      # scopes, sizes, generations, in-place serving
 ```
 
+The middle tier's `serve.py` starts this itself when `QLMT_VECTOR_SERVICE` is a loopback URL and `QLMT_VECTOR_STORE` is set (`qleverlux/sidecar.py`); run it by hand, as above, otherwise.
+
 ## Query contract
 
 ```sparql
